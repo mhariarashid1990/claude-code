@@ -1,0 +1,44 @@
+{
+ "title": "The Battle of Badr",
+ "takes": [
+  {"take": "T01_cold_open", "lines": [
+   {"id": 1, "text": "313 men. 2 horses. 70 camels.",
+    "spoken": "Three hundred and thirteen men. Two horses. Seventy camels.",
+    "hero": "counter 313 rolls up; 2 and 70 snap in under it", "typed": "313"},
+   {"id": 2, "text": "Against them, nearly a thousand from Mecca.",
+    "spoken": "Against them, nearly a thousand from Mecca.",
+    "hero": "counter ~1,000 across from 313; a line divides the two sides", "typed": "~1,000", "gap_after": 0.6}
+  ]},
+  {"take": "T02_the_day", "lines": [
+   {"id": 3, "text": "Ramadan, the year 624. The two sides meet at the wells of Badr.",
+    "spoken": "Ramadan, the year six twenty-four. The two sides meet at the wells of Badr.",
+    "hero": "map of the Hejaz: routes draw from Medina and from Mecca, landing on the Badr pin", "typed": "BADR · 17 RAMADAN 2 AH"},
+   {"id": 4, "text": "The Muslims camp by the water, and hold it.",
+    "spoken": "The Muslims camp by the water, and hold it.",
+    "hero": "the wells marker on the map, pen-circled on 'hold'", "typed": ""},
+   {"id": 5, "text": "By the end of the day, the larger army has broken.",
+    "spoken": "By the end of the day, the larger army has broken.",
+    "hero": "the ~1,000 counter; a VICTORY stamp slams on 'broken'", "typed": "VICTORY"}
+  ]},
+  {"take": "T03_toll", "lines": [
+   {"id": 6, "text": "14 Muslims fall. 70 Quraysh are killed, and 70 more captured.",
+    "spoken": "Fourteen Muslims fall. Seventy Quraysh are killed, and seventy more captured.",
+    "hero": "three counters in a row: 14 / 70 / 70", "typed": "14 · 70 · 70", "gap_after": 0.6}
+  ]},
+  {"take": "T04_close", "lines": [
+   {"id": 7, "text": "The Quran calls it the Day of the Criterion.",
+    "spoken": "The Quran calls it the Day of the Criterion.",
+    "hero": "pull back over the whole board; title YAWM AL-FURQAN sets big", "typed": "YAWM AL-FURQAN"}
+  ]}
+ ],
+ "fact_notes": [
+  "Date: 17 Ramadan 2 AH = 13 March 624 CE (Wikipedia, Battle of Badr; Ibn Ishaq / al-Waqidi).",
+  "Muslim force: ~313 men (sources give 313-317), with 2 horses and about 70 camels (Ibn Ishaq).",
+  "Quraysh force: about 950-1,000 men, led by Abu Jahl (Ibn Ishaq; Wikipedia).",
+  "Muslims set out to intercept Abu Sufyan's caravan returning from Syria; it escaped by the coast and Mecca sent an army (Ibn Ishaq).",
+  "Muslims camped by the wells and controlled the water, on the advice of al-Hubab ibn al-Mundhir (Ibn Ishaq).",
+  "Losses: 14 Muslims killed; about 70 Quraysh killed and about 70 captured, Abu Jahl among the dead (Wikipedia; Ibn Ishaq).",
+  "Quran 8:41 calls the day 'Yawm al-Furqan', the Day of the Criterion.",
+  "Visual rule: no figures are depicted - no people, prophets or companions; only maps, type, numbers and texture."
+ ]
+}

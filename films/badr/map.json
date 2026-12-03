@@ -1,0 +1,14 @@
+{
+ "maps": [{
+  "name": "hejaz",
+  "source": "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-10m.json",
+  "object": "countries",
+  "projection": {"type": "equirect", "lon0": 39.3, "lat0": 23.0},
+  "keep": ["Saudi Arabia"],
+  "clip": [35.5, 19.8, 43.0, 26.2],
+  "neighbors": {"source": "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-10m.json", "object": "countries",
+                "keep": ["Egypt", "Sudan", "Eritrea"], "clip": [35.5, 19.8, 43.0, 26.2]},
+  "frame": [37.0, 20.8, 41.4, 25.1],
+  "places": {"Medina": [24.47, 39.61], "Mecca": [21.42, 39.83], "Badr": [23.73, 38.77], "Red Sea": [22.6, 38.0]}
+ }]
+}

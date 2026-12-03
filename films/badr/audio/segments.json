@@ -1,0 +1,53 @@
+{
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01_cold_open",
+   "caption": "313 men. 2 horses. 70 camels.",
+   "vo": "Three hundred and thirteen men. Two horses. Seventy camels.",
+   "gap_after": 0.45
+  },
+  {
+   "id": 2,
+   "scene": "T01_cold_open",
+   "caption": "Against them, nearly a thousand from Mecca.",
+   "vo": "Against them, nearly a thousand from Mecca.",
+   "gap_after": 0.6
+  },
+  {
+   "id": 3,
+   "scene": "T02_the_day",
+   "caption": "Ramadan, the year 624. The two sides meet at the wells of Badr.",
+   "vo": "Ramadan, the year six twenty-four. The two sides meet at the wells of Badr.",
+   "gap_after": 0.45
+  },
+  {
+   "id": 4,
+   "scene": "T02_the_day",
+   "caption": "The Muslims camp by the water, and hold it.",
+   "vo": "The Muslims camp by the water, and hold it.",
+   "gap_after": 0.45
+  },
+  {
+   "id": 5,
+   "scene": "T02_the_day",
+   "caption": "By the end of the day, the larger army has broken.",
+   "vo": "By the end of the day, the larger army has broken.",
+   "gap_after": 1.0
+  },
+  {
+   "id": 6,
+   "scene": "T03_toll",
+   "caption": "14 Muslims fall. 70 Quraysh are killed, and 70 more captured.",
+   "vo": "Fourteen Muslims fall. Seventy Quraysh are killed, and seventy more captured.",
+   "gap_after": 0.6
+  },
+  {
+   "id": 7,
+   "scene": "T04_close",
+   "caption": "The Quran calls it the Day of the Criterion.",
+   "vo": "The Quran calls it the Day of the Criterion.",
+   "gap_after": 1.0
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# regenerable render outputs and caches
+__pycache__/
+out/*
+!out/battle_of_badr_reel.mp4
+!out/battle_of_badr_reel.srt
+assets/data/
+assets/prep/
+audio/takes/
+audio/lines/
+audio/sfx.wav
+audio/trimmed/
