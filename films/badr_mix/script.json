@@ -1,0 +1,62 @@
+{
+ "title": "The Battle of Badr",
+ "takes": [
+  {"take": "T01_march", "lines": [
+   {"id": 1, "text": "The seventeenth of Ramadan, in the second year after the Hijra.",
+    "spoken": "The seventeenth of Ramadan, in the second year after the Hijra.",
+    "hero": "the date set big, title under it", "typed": "17 RAMADAN · 2 AH"},
+   {"id": 2, "text": "313 men march out of Medina, with 2 horses and 70 camels.",
+    "spoken": "Three hundred and thirteen men march out of Medina, with two horses and seventy camels.",
+    "hero": "313 rolls up; a column of faceless silhouettes marches in, camels behind", "typed": "313"}
+  ]},
+  {"take": "T02_caravan", "lines": [
+   {"id": 3, "text": "They had set out to stop a Meccan caravan, coming home from Syria.",
+    "spoken": "They had set out to stop a Meccan caravan, coming home from Syria.",
+    "hero": "map: the caravan route draws down from the north", "typed": "FROM SYRIA"},
+   {"id": 4, "text": "But the caravan slipped away along the coast, and Mecca sent an army instead.",
+    "spoken": "But the caravan slipped away along the coast, and Mecca sent an army instead.",
+    "hero": "caravan route bends to the coast; a red route rises from Mecca", "typed": ""},
+   {"id": 5, "text": "Nearly a thousand men, with around a hundred horses.",
+    "spoken": "Nearly a thousand men, with around a hundred horses.",
+    "hero": "~1,000 rolls up near Mecca; horse silhouettes", "typed": "~1,000"}
+  ]},
+  {"take": "T03_badr", "lines": [
+   {"id": 6, "text": "The Muslims reached the wells of Badr first, and held the water.",
+    "spoken": "The Muslims reached the wells of Badr first, and held the water.",
+    "hero": "the Badr pin, circled on 'water'", "typed": "BADR"},
+   {"id": 7, "text": "That night, rain fell, and firmed the sand beneath their feet.",
+    "spoken": "That night, rain fell, and firmed the sand beneath their feet.",
+    "hero": "rain over the camp's tents", "typed": "QURAN 8:11"}
+  ]},
+  {"take": "T04_battle", "lines": [
+   {"id": 8, "text": "At dawn, the battle opened with single combat. Then the two lines met.",
+    "spoken": "At dawn, the battle opened with single combat. Then the two lines met.",
+    "hero": "two lines of silhouettes face each other, then close", "typed": "SINGLE COMBAT"},
+   {"id": 9, "text": "Before the day was out, the larger army broke, and fled.",
+    "spoken": "Before the day was out, the larger army broke, and fled.",
+    "hero": "the red line falls back and fades; VICTORY stamp on 'broke'", "typed": "VICTORY"}
+  ]},
+  {"take": "T05_toll", "lines": [
+   {"id": 10, "text": "14 Muslims were martyred. 70 of Quraysh were killed, Abu Jahl among them, and 70 more taken captive.",
+    "spoken": "Fourteen Muslims were martyred. Seventy of Quraysh were killed, Abu Jahl among them, and seventy more taken captive.",
+    "hero": "counters 14 / 70 / 70", "typed": "14 · 70 · 70"}
+  ]},
+  {"take": "T06_close", "lines": [
+   {"id": 11, "text": "The Quran calls it Yawm al-Furqan. The Day of the Criterion, when truth was set apart from falsehood.",
+    "spoken": "The Quran calls it Yawm al-Furqan. The Day of the Criterion, when truth was set apart from falsehood.",
+    "hero": "YAWM AL-FURQAN sets big; pull back over the whole column", "typed": "YAWM AL-FURQAN"}
+  ]}
+ ],
+ "fact_notes": [
+  "17 Ramadan 2 AH = 13 March 624 CE (Ibn Ishaq; Wikipedia, Battle of Badr).",
+  "Muslim force ~313 (sources 313-317), 2 horses, ~70 camels (Ibn Ishaq).",
+  "Aim: intercept Abu Sufyan's caravan returning from Syria; it escaped by the coast road; Abu Sufyan had sent to Mecca for help and an army marched (Ibn Ishaq).",
+  "Quraysh ~950-1,000 men with about 100 horses (Ibn Ishaq; some reports 200).",
+  "Muslims took the wells and controlled the water on al-Hubab ibn al-Mundhir's advice (Ibn Ishaq).",
+  "Rain the night before: Quran 8:11 ('...made firm your feet'); the sand firmed under the Muslims (tafsir).",
+  "Battle opened with single combat (mubaraza), then general engagement (Ibn Ishaq).",
+  "Losses: 14 Muslims martyred; ~70 Quraysh killed incl. Abu Jahl; ~70 captured (Ibn Ishaq; Wikipedia).",
+  "Quran 8:41: 'Yawm al-Furqan', the Day of the Criterion.",
+  "Visual rule: only faceless, unnamed silhouettes; no prophet or named companion is depicted."
+ ]
+}

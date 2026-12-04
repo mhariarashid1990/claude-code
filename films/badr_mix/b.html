@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Badr - silhouette chapters</title>
+<style>
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#000}
+</style></head><body><canvas id="c" width="1080" height="1920" style="width:540px;height:960px"></canvas>
+<script>
+{
+// Chapters: march (5.3-12s, steady pace) and night (30.4-35s, calm). Shared palette: navy, lapis, gold, cream, emerald, vermilion.
+const ch = new URLSearchParams(location.search).get('ch');
+const c = document.getElementById('c'), x = c.getContext('2d'), W = 1080, H = 1920;
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = v => { v = cl(v); return v * v * (3 - 2 * v); };
+const back = v => { v = cl(v); const s = 1.7; return 1 + (s + 1) * Math.pow(v - 1, 3) + s * Math.pow(v - 1, 2); };
+const NAVY = '#0e1d4a', LAPIS = '#1b3a86', GOLD = '#e2b84f', CREAM = '#f4ead2', EMER = '#1b7a5a', VERM = '#c8402a', INK = '#0a1030';
+let C, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const dust = Array.from({ length: 160 }, () => [rnd() * W, rnd() * H, 1 + rnd() * 4, rnd()]);
+const stars = Array.from({ length: 220 }, () => [rnd() * W, rnd() * H * .6, .6 + rnd() * 2.4, rnd() * 6]);
+const drops = Array.from({ length: 420 }, () => [rnd() * W * 1.3, rnd() * H, 30 + rnd() * 50, .6 + rnd() * .8]);
+function ridge(base, amp, freq, cam, color) {
+  x.fillStyle = color; x.beginPath(); x.moveTo(-50, H + 50);
+  for (let px = -50; px <= W + 50; px += 12) { const wx = px + cam; x.lineTo(px, base + Math.sin(wx * freq) * amp + Math.sin(wx * freq * 2.7 + 1) * amp * .35); }
+  x.lineTo(W + 50, H + 50); x.closePath(); x.fill();
+}
+function rider(px, py, s, t, ph, flag, flagCol) {      // faceless camel rider, facing right
+  x.save(); x.translate(px, py + Math.abs(Math.sin(t * 5 + ph)) * -4 * s); x.scale(s, s);
+  x.beginPath();
+  x.moveTo(-60, -60); x.quadraticCurveTo(-40, -120, 0, -125); x.quadraticCurveTo(30, -130, 40, -95);
+  x.quadraticCurveTo(70, -90, 80, -140); x.quadraticCurveTo(88, -170, 110, -165); x.lineTo(112, -155);
+  x.quadraticCurveTo(95, -150, 92, -120); x.quadraticCurveTo(85, -70, 50, -55); x.lineTo(-55, -50); x.closePath(); x.fill();
+  const sw = Math.sin(t * 5 + ph) * 10;
+  for (const [lx, k] of [[-45, 1], [-30, -1], [35, 1], [48, -1]]) x.fillRect(lx + sw * k * .3, -55, 9, 60);
+  x.beginPath(); x.moveTo(-18, -125); x.lineTo(18, -125); x.lineTo(12, -175); x.lineTo(-12, -175); x.closePath(); x.fill();
+  x.beginPath(); x.arc(0, -190, 15, 0, 7); x.fill();
+  x.fillRect(14, -260, 4, 130);
+  if (flag) { const f = x.fillStyle; x.fillStyle = flagCol; x.beginPath(); x.moveTo(18, -258); x.quadraticCurveTo(45, -250 + Math.sin(t * 8 + ph) * 8, 70, -245); x.lineTo(18, -222); x.fill(); x.fillStyle = f; }
+  x.restore();
+}
+function walker(px, py, s, t, ph) {                   // faceless man on foot with a spear
+  x.save(); x.translate(px, py + Math.abs(Math.sin(t * 6 + ph)) * -3 * s); x.scale(s, s);
+  const sw = Math.sin(t * 6 + ph) * 14;
+  x.beginPath(); x.moveTo(-16, -100); x.lineTo(16, -100); x.lineTo(24, -20); x.lineTo(-24, -20); x.closePath(); x.fill();
+  x.fillRect(-12 + sw * .4, -24, 9, 26); x.fillRect(4 - sw * .4, -24, 9, 26);
+  x.beginPath(); x.arc(0, -114, 13, 0, 7); x.fill(); x.fillRect(18, -170, 4, 150);
+  x.restore();
+}
+function vignette(a) { const v = x.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(4,8,24,${a})`); x.fillStyle = v; x.fillRect(0, 0, W, H); }
+function title(s, y, size, col, a, glow) {
+  x.save(); x.globalAlpha = a; x.fillStyle = col; x.textAlign = 'center'; x.font = `700 ${size}px Cinzel`;
+  x.shadowColor = glow; x.shadowBlur = 30; x.fillText(s, W / 2, y + (1 - a) * 40); x.restore();
+}
+
+const MARCH = t => {
+  const t0 = C.chapters[1][2], t1 = C.chapters[1][3], l = t - t0, u = ease(l / (t1 - t0)), cam = l * 90, zoom = 1.05 + u * .15;
+  const g = x.createLinearGradient(0, 0, 0, H);         // sky: navy -> lapis -> vermilion -> gold horizon (shared palette)
+  g.addColorStop(0, NAVY); g.addColorStop(.3, LAPIS); g.addColorStop(.52, VERM); g.addColorStop(.68, GOLD);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, H * .62); x.scale(zoom, zoom); x.translate(-W / 2, -H * .62);
+  const sy = H * .6 - u * 40;
+  const sg = x.createRadialGradient(W * .58, sy, 0, W * .58, sy, 520);
+  sg.addColorStop(0, 'rgba(255,246,214,1)'); sg.addColorStop(.18, 'rgba(244,234,210,.95)'); sg.addColorStop(.19, 'rgba(226,184,79,.4)'); sg.addColorStop(1, 'rgba(200,64,42,0)');
+  x.fillStyle = sg; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W * .58, sy); x.rotate(l * .06); x.globalAlpha = .12; x.fillStyle = CREAM;
+  for (let i = 0; i < 18; i++) { x.rotate(Math.PI / 9); x.beginPath(); x.moveTo(0, 0); x.lineTo(1400, -40); x.lineTo(1400, 40); x.fill(); }
+  x.restore();
+  ridge(H * .66, 40, .004, cam * .25, '#9a4a3a');
+  ridge(H * .72, 55, .006, cam * .55, '#3d2448');
+  x.fillStyle = '#1a1535';
+  for (let k = 0; k < 9; k++) { const px = ((k * 190 + l * 95) % (W + 600)) - 300; rider(px, H * .78 + Math.sin((px + cam * .8) * .006) * 30, .9, l, k, k % 3 === 0, EMER); }
+  ridge(H * .8, 70, .005, cam, INK);
+  x.fillStyle = '#060a20';
+  for (let k = 0; k < 6; k++) walker(((k * 260 + l * 120) % (W + 600)) - 300, H * .9, 1.6, l, k);
+  for (let k = 0; k < 2; k++) rider(((k * 700 + l * 170) % (W + 900)) - 450, H * .99, 2, l, k + 3, true, EMER);
+  for (const d of dust) { const px = (d[0] + l * 40 * (1 + d[3])) % W, py = d[1] - l * 15 * d[3];
+    x.globalAlpha = .25 + .35 * d[3]; x.fillStyle = '#ffe2a8'; x.beginPath(); x.arc(px, py, d[2], 0, 7); x.fill(); }
+  x.restore(); x.globalAlpha = 1;
+  vignette(.55);
+  // 313 counts up on "three hundred and thirteen", then the facts land word by word
+  const n = Math.round(313 * ease((t - C.W.three + .1) / 1.1)), a = ease((t - C.W.three) / .4);
+  title(String(n), 360, 220, CREAM, a, 'rgba(200,64,42,.9)');
+  title('MARCH OUT OF MEDINA', 450, 46, GOLD, ease((t - C.W.march) / .5), 'rgba(0,0,0,.6)');
+  const pill = (s, y, k, col) => { if (k <= 0) return; x.save(); x.translate(W / 2, y); x.scale(k, k); x.fillStyle = col; x.beginPath(); x.roundRect(-230, -48, 460, 80, 40); x.fill();
+    x.fillStyle = CREAM; x.font = '700 42px Cinzel'; x.textAlign = 'center'; x.fillText(s, 0, 8); x.restore(); };
+  pill('2 HORSES', 560, back((t - C.W.two) / .35), EMER);
+  pill('70 CAMELS', 660, back((t - C.W.seventy) / .35), EMER);
+};
+
+const NIGHT = t => {
+  const t0 = C.chapters[5][2], l = t - t0, zoom = 1 + l * .02;   // calm: slow push-in, gentle rain
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#050b24'); g.addColorStop(.55, NAVY); g.addColorStop(.75, LAPIS);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, H * .7); x.scale(zoom, zoom); x.translate(-W / 2, -H * .7);
+  const rainK = ease((t - C.W.rain) / 1.2);
+  for (const s of stars) { x.globalAlpha = (.4 + .5 * Math.sin(l * 2 + s[3])) * (1 - rainK * .8); x.fillStyle = CREAM; x.beginPath(); x.arc(s[0], s[1], s[2], 0, 7); x.fill(); }
+  x.globalAlpha = 1;
+  const mx = W * .76, my = H * .31;                      // crescent moon
+  const mg = x.createRadialGradient(mx, my, 0, mx, my, 360); mg.addColorStop(0, 'rgba(244,234,210,.35)'); mg.addColorStop(1, 'rgba(244,234,210,0)');
+  x.fillStyle = mg; x.fillRect(0, 0, W, H);
+  x.fillStyle = GOLD; x.beginPath(); x.arc(mx, my, 90, 0, 7); x.fill();
+  x.fillStyle = '#0a1638'; x.beginPath(); x.arc(mx + 38, my - 22, 82, 0, 7); x.fill();
+  // clouds roll in for the rain
+  x.fillStyle = `rgba(30,44,90,${.85 * rainK})`;
+  for (let i = 0; i < 8; i++) { const cx = ((i * 180 + l * 25) % (W + 400)) - 200; x.beginPath(); x.ellipse(cx, 180 + (i % 3) * 70, 220, 70, 0, 0, 7); x.fill(); }
+  ridge(H * .7, 30, .004, l * 8, '#1a2a5a');
+  ridge(H * .76, 40, .006, l * 15, '#101a44');
+  // the camp: tents lit from inside by small gold fires
+  for (let i = 0; i < 7; i++) {
+    const tx = 90 + i * 150, ty = H * .82 + (i % 2) * 40, s = 1 + (i % 2) * .2;
+    const fg = x.createRadialGradient(tx, ty - 20, 0, tx, ty - 20, 160); fg.addColorStop(0, `rgba(226,184,79,${.35 + .1 * Math.sin(l * 9 + i)})`); fg.addColorStop(1, 'rgba(226,184,79,0)');
+    x.fillStyle = fg; x.fillRect(tx - 160, ty - 180, 320, 320);
+    x.fillStyle = '#060c26'; x.beginPath(); x.moveTo(tx - 80 * s, ty); x.lineTo(tx, ty - 120 * s); x.lineTo(tx + 80 * s, ty); x.closePath(); x.fill();
+    x.fillStyle = GOLD; x.beginPath(); x.moveTo(tx - 14 * s, ty); x.lineTo(tx, ty - 40 * s); x.lineTo(tx + 14 * s, ty); x.closePath(); x.fill();
+  }
+  ridge(H * .9, 30, .005, l * 25, '#040820');
+  x.fillStyle = '#040820'; for (let k = 0; k < 4; k++) walker(160 + k * 250, H * .93, 1.3, 0, k);   // still, sleeping sentries
+  // rain: cream streaks, slanting
+  x.strokeStyle = CREAM; x.lineWidth = 2.2;
+  for (const d of drops) { const y = (d[1] + l * 1500 * d[3]) % (H + 100) - 100, xx = d[0] - (y * .18) - 100;
+    x.globalAlpha = .35 * rainK * d[3]; x.beginPath(); x.moveTo(xx, y); x.lineTo(xx - d[2] * .18, y + d[2]); x.stroke(); }
+  x.globalAlpha = 1; x.restore();
+  // the sand firms: a ripple of gold across the ground
+  const fk = ease((t - C.W.firmed) / 1.2);
+  if (fk > 0 && fk < 1) { x.strokeStyle = GOLD; x.lineWidth = 6; x.globalAlpha = 1 - fk; x.beginPath(); x.ellipse(W / 2, H * .9, 80 + fk * 700, 20 + fk * 120, 0, 0, 7); x.stroke(); x.globalAlpha = 1; }
+  vignette(.6);
+  title('THE NIGHT BEFORE', 330, 54, GOLD, ease((t - C.W.night + .2) / .7), 'rgba(0,0,0,.7)');
+  title('RAIN FIRMS THE SAND', 420, 40, CREAM, ease((t - C.W.firmed) / .7), 'rgba(0,0,0,.7)');
+  title('QURAN 8:11', 480, 30, GOLD, ease((t - C.W.firmed - .6) / .7), 'rgba(0,0,0,.7)');
+};
+
+window.renderAt = t => { x.setTransform(1, 0, 0, 1, 0, 0); ({ march: MARCH, night: NIGHT })[ch](t); };
+window.ready = Promise.all([fetch('cues.json').then(r => r.json()).then(j => C = j), document.fonts.load('700 44px Cinzel')]).then(() => renderAt(C.chapters[ch === 'march' ? 1 : 5][2]));
+}
+</script></body></html>

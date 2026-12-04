@@ -1,0 +1,4 @@
+out/*
+!out/badr_mix.mp4
+!out/badr_mix.srt
+audio/sfx.wav

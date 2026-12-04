@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Badr - 3D diorama chapters</title>
+<style>
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#0e1d4a}
+canvas{display:block}
+.t{position:absolute;left:0;right:0;text-align:center;font:700 44px Cinzel;color:#e2b84f;letter-spacing:3px;text-shadow:0 4px 22px rgba(14,29,74,.85);opacity:0}
+.s{font-size:20px;color:#f4ead2;letter-spacing:5px}
+.big{font-size:54px}
+#flash{position:absolute;inset:0;background:#f4ead2;opacity:0}
+</style></head><body>
+<div id="shade" style="position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(rgba(14,29,74,.6),rgba(14,29,74,0))"></div><div id="flash"></div>
+<div class="t" id="t1" style="top:110px"></div><div class="t s" id="t2" style="top:180px"></div>
+<script type="module">
+// Chapters: wells (26-30.4s, calm orbit) and battle (35-45s, fast). Shared palette: emerald (Muslims) vs vermilion (Quraysh), lapis sky, gold light.
+import * as THREE from './vendor/three.module.js';
+const ch = new URLSearchParams(location.search).get('ch');
+const W = 540, H = 960;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(2); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+document.body.prepend(R.domElement);
+const S = new THREE.Scene();
+S.fog = new THREE.Fog('#e9a868', 70, 220);
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 500);
+S.add(new THREE.HemisphereLight('#ffe2b0', '#4a3a6a', 0.9));
+const sun = new THREE.DirectionalLight('#ffd48a', 2.6); sun.position.set(-40, 22, -30); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 200 });
+S.add(sun);
+// sky: lapis overhead to gold at the horizon (matches the manuscript and silhouette chapters)
+const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, fog: false,
+  vertexShader: 'varying vec3 p; void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `varying vec3 p; void main(){float h=clamp(p.y*1.8,0.,1.);
+    vec3 gold=vec3(.95,.72,.36), verm=vec3(.82,.38,.25), lapis=vec3(.11,.23,.53);
+    vec3 c=mix(gold,verm,smoothstep(0.,.25,h)); c=mix(c,lapis,smoothstep(.2,.8,h));
+    float s=max(0.,dot(p,normalize(vec3(-.8,.12,-.6)))); c+=vec3(1.,.9,.7)*pow(s,200.)*3.+vec3(1.,.7,.35)*pow(s,8.)*.45;
+    gl_FragColor=vec4(c,1.);}` }));
+S.add(sky);
+const dune = (x, z) => 2.2 * Math.sin(x * 0.07 + z * 0.03) + 1.4 * Math.sin(z * 0.11 - x * 0.05) + 0.5 * Math.sin(x * 0.3 + z * 0.21);
+const flatF = (x, z) => 0.15 + 0.85 * Math.min(1, Math.hypot(x, z) / 40);
+const g = new THREE.PlaneGeometry(400, 400, 160, 160); g.rotateX(-Math.PI / 2);
+const pos = g.attributes.position;
+for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); pos.setY(i, dune(x, z) * flatF(x, z)); }
+g.computeVertexNormals();
+const ground = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#d9a066', roughness: 1, flatShading: true }));
+ground.receiveShadow = true; S.add(ground);
+const hAt = (x, z) => dune(x, z) * flatF(x, z);
+let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// faceless figures: robe, plain head, head wrap, spear; some carry banners
+const robeG = new THREE.ConeGeometry(0.38, 1.35, 7), headG = new THREE.SphereGeometry(0.17, 10, 8), wrapG = new THREE.SphereGeometry(0.2, 10, 6, 0, 6.3, 0, 1.4);
+const spearG = new THREE.CylinderGeometry(0.02, 0.02, 2.4, 5), tipG = new THREE.ConeGeometry(0.06, 0.2, 5), flagG = new THREE.PlaneGeometry(0.9, 0.55, 8, 2);
+const skin = new THREE.MeshStandardMaterial({ color: '#8a6040', roughness: 1 }), wood = new THREE.MeshStandardMaterial({ color: '#3a2a1c' });
+function army(cloth, flagC, rows, cols, x0, dir) {
+  const grp = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: cloth, roughness: .9, flatShading: true }),
+    fm = new THREE.MeshStandardMaterial({ color: flagC, side: THREE.DoubleSide, flatShading: true }), flags = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const f = new THREE.Group(), z = (c - (cols - 1) / 2) * 1.15 + (r % 2) * 0.5, x = x0 - dir * r * 1.3;
+    const robe = new THREE.Mesh(robeG, m); robe.position.y = 0.68; const head = new THREE.Mesh(headG, skin); head.position.y = 1.5;
+    const wrap = new THREE.Mesh(wrapG, m); wrap.position.y = 1.55;
+    const sp = new THREE.Mesh(spearG, wood); sp.position.set(0.32 * dir, 1.2, 0.18); const tip = new THREE.Mesh(tipG, wood); tip.position.set(0.32 * dir, 2.5, 0.18);
+    for (const o of [robe, head, wrap, sp, tip]) { o.castShadow = true; f.add(o); }
+    if ((c + r * 3) % 7 === 0) { const fl = new THREE.Mesh(flagG.clone(), fm); fl.position.set(0.77 * dir, 2.2, 0.18); fl.castShadow = true; f.add(fl); flags.push(fl); }
+    f.position.set(x, 0, z); f.userData = { x, z, r, ph: rnd() * 6, jit: rnd() }; grp.add(f);
+  }
+  S.add(grp); return { grp, flags, dir };
+}
+const A = army('#1b7a5a', '#f4ead2', 3, 12, -6, 1), B = army('#c8402a', '#0e1d4a', 5, 18, 8, -1);
+// the wells and the camp, behind the Muslim line
+const tentG = new THREE.ConeGeometry(1.6, 1.8, 4), tm = new THREE.MeshStandardMaterial({ color: '#f4ead2', flatShading: true });
+for (let i = 0; i < 7; i++) { const t = new THREE.Mesh(tentG, tm), tx = -22 - (i % 3) * 3.5, tz = -10 + i * 3.2; t.position.set(tx, hAt(tx, tz) + 0.9, tz); t.rotation.y = i; t.castShadow = true; S.add(t); }
+const wells = [];
+for (const [wx, wz] of [[-14, 2], [-16, -4], [-13, 8]]) {
+  const w = new THREE.Group();
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.2, 0.8, 14, 1, true), new THREE.MeshStandardMaterial({ color: '#9b7a58', flatShading: true, side: THREE.DoubleSide }));
+  const water = new THREE.Mesh(new THREE.CircleGeometry(1.05, 20), new THREE.MeshStandardMaterial({ color: '#2a6fb0', emissive: '#1b3a86', emissiveIntensity: .5, roughness: .2 }));
+  water.rotation.x = -Math.PI / 2; water.position.y = .25; ring.position.y = .4; ring.castShadow = true;
+  w.add(ring, water); w.position.set(wx, hAt(wx, wz), wz); S.add(w); wells.push(water);
+}
+// soft round sprite for dust
+const spr = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const q = cv.getContext('2d'); const gr = q.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = gr; q.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); })();
+// drifting dust + a battle dust cloud
+const N = 900, dg = new THREE.BufferGeometry(), dp = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) dp[i] = (rnd() - .5) * 60;
+dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+const dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: spr, color: '#ffe2b0', size: 0.25, transparent: true, opacity: .5, depthWrite: false })); S.add(dust);
+const M = 1400, cg = new THREE.BufferGeometry(), cp = new Float32Array(M * 3), cv = [];
+for (let i = 0; i < M; i++) cv.push([(rnd() - .5) * 2, rnd() * .8 + .1, (rnd() - .5) * 2, rnd()]);
+cg.setAttribute('position', new THREE.BufferAttribute(cp, 3));
+const cloudM = new THREE.PointsMaterial({ map: spr, color: '#f0c890', size: 1.4, transparent: true, opacity: 0, depthWrite: false });
+S.add(new THREE.Points(cg, cloudM));
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const t1 = document.getElementById('t1'), t2 = document.getElementById('t2'), flash = document.getElementById('flash');
+const show = (el, txt, a, big) => { el.textContent = txt; el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * 24}px) scale(${.9 + .1 * a})`; el.classList.toggle('big', !!big); };
+let C;
+function wave(a, t) { a.flags.forEach((fl, i) => { const p = fl.geometry.attributes.position; for (let k = 0; k < p.count; k++) { const xx = (k % 9) / 8; p.setZ(k, Math.sin(t * 9 + xx * 5 + i) * 0.12 * xx); } p.needsUpdate = true; }); }
+function place(a, fx) { a.grp.children.forEach(f => { const u = f.userData, [x, z, bob, rot] = fx(u); f.position.set(x, hAt(x, z) + bob, z); f.rotation.y = rot || 0; }); }
+
+const WELLS = t => {
+  const t0 = C.chapters[4][2], te = C.chapters[4][3], l = t - t0, u = ease(l / (te - t0));
+  B.grp.visible = false; cloudM.opacity = 0;
+  // the Muslim line settles in front of the wells: a slow, calm arrival
+  place(A, u0 => { const x = u0.x - 6 * (1 - ease(l / 3)); return [x, u0.z, Math.abs(Math.sin(t * 5 + u0.ph)) * .05 * (1 - ease(l / 3)), 0]; });
+  wave(A, t);
+  wells.forEach((w, i) => w.material.emissiveIntensity = .4 + .25 * Math.sin(t * 3 + i) + .4 * ease((t - C.W.water) / .6));
+  dust.position.set(l * .8, 1, 0);
+  // camera: slow orbit around the wells, low and close
+  const ang = 1.2 + u * .8, rad = 19 - u * 4, ht = 8 - u * 3;
+  cam.position.set(-12 + Math.sin(ang) * rad, ht, 1 + Math.cos(ang) * rad); cam.lookAt(-11, 1, 1); cam.fov = 44; cam.updateProjectionMatrix();
+  show(t1, 'THE WELLS OF BADR', ease((t - C.W.Badr + .2) / .6));
+  show(t2, 'THEY HELD THE WATER', ease((t - C.W.water) / .6));
+  flash.style.opacity = 0;
+  R.render(S, cam);
+};
+
+const BATTLE = t => {
+  B.grp.visible = true;
+  const Ws = C.W.single, Wm = C.W.met, Wb = C.W.broke;
+  // champions: the front file of each army steps forward for single combat, then the lines charge
+  const duel = ease((t - Ws) / 1.0), charge = ease((t - Wm + .4) / .7), flee = ease((t - Wb) / 1.6);
+  place(A, u => { const champ = u.r === 0 && Math.abs(u.z) < 2;
+    const x = u.x + (champ ? duel * 4 : 0) + charge * 4.8 * (champ ? .2 : 1) + flee * 3;
+    return [x, u.z, Math.abs(Math.sin(t * (charge > 0 && charge < 1 ? 16 : 6) + u.ph)) * (.04 + .2 * charge * (1 - flee)), 0]; });
+  place(B, u => { const champ = u.r === 0 && Math.abs(u.z) < 2;
+    const x = u.x - (champ ? duel * 4 : 0) - charge * 6.8 * (champ ? .2 : 1) + flee * (14 + u.jit * 10);
+    return [x, u.z + flee * (u.jit - .5) * 6, Math.abs(Math.sin(t * (flee > 0 ? 18 : 16) + u.ph)) * (.04 + .2 * charge), flee > .05 ? Math.PI : 0]; });
+  wave(A, t); wave(B, t);
+  // dust cloud bursts where the lines meet
+  const cK = ease((t - Wm) / .5) * (1 - ease((t - Wb - 1.2) / 1.5));
+  cloudM.opacity = .5 * cK;
+  for (let i = 0; i < M; i++) { const v = cv[i], dt = Math.max(0, t - Wm), sp = 1 + dt * 4 * v[3]; cp[i * 3] = v[0] * sp * 2.5; cp[i * 3 + 1] = v[1] * (1 + dt * 1.2) * 2.5; cp[i * 3 + 2] = v[2] * 12; }
+  cg.attributes.position.needsUpdate = true;
+  dust.position.set(t * 1.5, 1, 0);
+  // camera from the side (Muslims left, Quraysh right): pan across both lines, push in on the duel, shake on impact, crane up for the rout
+  const t0 = C.chapters[6][2], pan = ease((t - t0) / 2.6);
+  const shake = t > Wm - .1 && t < Wm + .6 ? Math.sin(t * 80) * .3 * (Wm + .6 - t) : 0;
+  const push = ease((t - Ws + .3) / 1.0), rush = ease((t - Wm + .4) / .6), up = ease((t - Wb + .2) / 1.4);
+  const L = (a, b, k) => a + (b - a) * k;
+  // over the Muslim shoulders toward Quraysh: slow creep, push in on the duel, rush forward with the charge, crane up over the rout
+  let px = L(-19, -16, pan), py = L(6, 4.5, pan), pz = L(9, 5, pan);
+  px = L(px, -11, push); py = L(py, 3, push); pz = L(pz, 3.5, push);
+  px = L(px, -6, rush); py = L(py, 3.2, rush); pz = L(pz, 4, rush);
+  px = L(px, -8, up); py = L(py, 17, up); pz = L(pz, 15, up);
+  cam.position.set(px + shake, py + shake * .6, pz);
+  cam.lookAt(L(L(4, 1, push), 8, up), L(1.4, 0, up), 0); cam.fov = 44 + 8 * up; cam.updateProjectionMatrix();
+  flash.style.opacity = t > Wm - .05 && t < Wm + .25 ? .6 * (1 - (t - Wm + .05) / .3) : 0;
+  if (t < Wm - .3) { show(t1, 'SINGLE COMBAT', ease((t - Ws) / .4), false); show(t2, 'CHAMPIONS STEP FORWARD', ease((t - Ws - .5) / .4)); }
+  else if (t < Wb - .2) { show(t1, 'THE LINES MEET', ease((t - Wm) / .25), true); show(t2, '', 0); }
+  else { show(t1, 'QURAYSH BREAK', ease((t - Wb) / .3), true); show(t2, 'AND FLEE THE FIELD', ease((t - C.W.fled) / .4)); }
+  R.render(S, cam);
+};
+
+window.renderAt = t => (ch === 'wells' ? WELLS : BATTLE)(t);
+window.ready = Promise.all([fetch('cues.json').then(r => r.json()).then(j => C = j), document.fonts.load('700 44px Cinzel')])
+  .then(() => renderAt(C.chapters[ch === 'wells' ? 4 : 6][2]));
+</script></body></html>

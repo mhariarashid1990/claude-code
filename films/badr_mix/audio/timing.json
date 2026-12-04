@@ -1,0 +1,107 @@
+{
+  "total_duration": 63.521,
+  "lead_in": 0.9,
+  "tail_out": 3.0,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01_march",
+      "caption": "The seventeenth of Ramadan, in the second year after the Hijra.",
+      "vo": "The seventeenth of Ramadan, in the second year after the Hijra.",
+      "start": 0.9,
+      "end": 5.19,
+      "duration": 4.29
+    },
+    {
+      "id": 2,
+      "scene": "T01_march",
+      "caption": "313 men march out of Medina, with 2 horses and 70 camels.",
+      "vo": "Three hundred and thirteen men march out of Medina, with two horses and seventy camels.",
+      "start": 5.64,
+      "end": 11.28,
+      "duration": 5.64
+    },
+    {
+      "id": 3,
+      "scene": "T02_caravan",
+      "caption": "They had set out to stop a Meccan caravan, coming home from Syria.",
+      "vo": "They had set out to stop a Meccan caravan, coming home from Syria.",
+      "start": 12.28,
+      "end": 16.381,
+      "duration": 4.101
+    },
+    {
+      "id": 4,
+      "scene": "T02_caravan",
+      "caption": "But the caravan slipped away along the coast, and Mecca sent an army instead.",
+      "vo": "But the caravan slipped away along the coast, and Mecca sent an army instead.",
+      "start": 16.831,
+      "end": 21.479,
+      "duration": 4.649
+    },
+    {
+      "id": 5,
+      "scene": "T02_caravan",
+      "caption": "Nearly a thousand men, with around a hundred horses.",
+      "vo": "Nearly a thousand men, with around a hundred horses.",
+      "start": 21.929,
+      "end": 25.258,
+      "duration": 3.329
+    },
+    {
+      "id": 6,
+      "scene": "T03_badr",
+      "caption": "The Muslims reached the wells of Badr first, and held the water.",
+      "vo": "The Muslims reached the wells of Badr first, and held the water.",
+      "start": 26.258,
+      "end": 30.257,
+      "duration": 3.999
+    },
+    {
+      "id": 7,
+      "scene": "T03_badr",
+      "caption": "That night, rain fell, and firmed the sand beneath their feet.",
+      "vo": "That night, rain fell, and firmed the sand beneath their feet.",
+      "start": 30.707,
+      "end": 34.376,
+      "duration": 3.669
+    },
+    {
+      "id": 8,
+      "scene": "T04_battle",
+      "caption": "At dawn, the battle opened with single combat. Then the two lines met.",
+      "vo": "At dawn, the battle opened with single combat. Then the two lines met.",
+      "start": 35.376,
+      "end": 40.125,
+      "duration": 4.749
+    },
+    {
+      "id": 9,
+      "scene": "T04_battle",
+      "caption": "Before the day was out, the larger army broke, and fled.",
+      "vo": "Before the day was out, the larger army broke, and fled.",
+      "start": 40.575,
+      "end": 44.279,
+      "duration": 3.703
+    },
+    {
+      "id": 10,
+      "scene": "T05_toll",
+      "caption": "14 Muslims were martyred. 70 of Quraysh were killed, Abu Jahl among them, and 70 more taken captive.",
+      "vo": "Fourteen Muslims were martyred. Seventy of Quraysh were killed, Abu Jahl among them, and seventy more taken captive.",
+      "start": 45.279,
+      "end": 52.897,
+      "duration": 7.618
+    },
+    {
+      "id": 11,
+      "scene": "T06_close",
+      "caption": "The Quran calls it Yawm al-Furqan. The Day of the Criterion, when truth was set apart from falsehood.",
+      "vo": "The Quran calls it Yawm al-Furqan. The Day of the Criterion, when truth was set apart from falsehood.",
+      "start": 53.897,
+      "end": 60.521,
+      "duration": 6.624
+    }
+  ]
+}

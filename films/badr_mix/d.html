@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Badr - manuscript chapters</title>
+<style>
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+@font-face{font-family:Amiri;src:url(vendor/amiri-arabic-700-normal.woff2)}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#13285e}
+</style></head><body><canvas id="c" width="1080" height="1920" style="width:540px;height:960px"></canvas>
+<script>
+{
+// Chapters: open (0-5.3s), map (12-21.6s), close (53.6s-end). renderAt(t) takes absolute film time.
+const ch = new URLSearchParams(location.search).get('ch');
+const c = document.getElementById('c'), x = c.getContext('2d'), W = 1080, H = 1920;
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = v => { v = cl(v); return v * v * (3 - 2 * v); };
+const back = v => { v = cl(v); const s = 1.7; return 1 + (s + 1) * Math.pow(v - 1, 3) + s * Math.pow(v - 1, 2); };
+const GOLD = '#e2b84f', CREAM = '#f4ead2', VERM = '#c8402a', EMER = '#1b7a5a', INKB = '#3a2a18';
+let C;
+function star(cx, cy, r, n = 8) {
+  x.beginPath();
+  for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + Math.PI / n, rr = i % 2 ? r * .62 : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+  x.closePath();
+}
+function arch(w, h) {
+  x.beginPath(); x.moveTo(-w / 2, 0); x.lineTo(-w / 2, -h + w * .45);
+  x.quadraticCurveTo(-w / 2, -h, 0, -h - w * .18); x.quadraticCurveTo(w / 2, -h, w / 2, -h + w * .45); x.lineTo(w / 2, 0); x.closePath();
+}
+function lattice(t, p, spin) {                       // gold star lattice that draws outward from the centre
+  const bg = x.createRadialGradient(W / 2, H * .45, 100, W / 2, H / 2, H * .8); bg.addColorStop(0, '#2c52ad'); bg.addColorStop(1, '#0c1b46');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, H / 2); x.rotate(spin); x.strokeStyle = GOLD; x.lineWidth = 3;
+  for (let gy = -10; gy <= 10; gy++) for (let gx = -7; gx <= 7; gx++) {
+    const d = Math.hypot(gx, gy * .9) / 10, k = cl((p - d * .8) / .25); if (k <= 0) continue;
+    x.globalAlpha = .5 * k; star(gx * 180, gy * 180, 70 * k); x.stroke();
+    x.globalAlpha = .22 * k; x.strokeRect(gx * 180 + 70, gy * 180 + 70, 40, 40);
+  }
+  x.restore(); x.globalAlpha = 1;
+}
+function rosette(r, t, k) {                          // rotating 16-point rosette, drawn on
+  x.save(); x.rotate(t * .25); x.strokeStyle = GOLD; x.lineWidth = 5; x.globalAlpha = k;
+  for (let i = 0; i < 3; i++) { star(0, 0, r * (1 - i * .28), 16 - i * 4); x.stroke(); }
+  x.fillStyle = VERM; star(0, 0, r * .18, 8); x.fill(); x.restore(); x.globalAlpha = 1;
+}
+function txt(s, y, font, col, a, dy = 0) { x.globalAlpha = a; x.fillStyle = col; x.font = font; x.textAlign = 'center'; x.fillText(s, 0, y + (1 - a) * dy); x.globalAlpha = 1; }
+function arabic(s, y, size, a) {
+  x.save(); x.globalAlpha = a; x.direction = 'rtl'; x.textAlign = 'center'; x.font = `700 ${size}px Amiri`;
+  x.shadowColor = 'rgba(80,40,0,.55)'; x.shadowBlur = 24; x.fillStyle = GOLD; x.fillText(s, 0, y + (1 - a) * 50); x.restore();
+}
+function frame(tilt, s) { x.transform(1, 0, tilt, 1, 0, 0); x.scale(s, s); }
+
+const OPEN = t => {
+  lattice(t, ease(t / 1.8), t * .03);
+  const a = back((t - .3) / 1.1), z = 1 + t * .025;
+  x.save(); x.translate(W / 2, H * .75 + (1 - a) * 900); frame(Math.sin(t * .9) * .035, (.78 + .1 * a) * z);
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 60; arch(880, 1380); x.fillStyle = CREAM; x.fill(); x.shadowBlur = 0;
+  x.lineWidth = 18; x.strokeStyle = GOLD; x.stroke(); x.lineWidth = 4; arch(820, 1320); x.stroke();
+  x.save(); x.translate(0, -560); rosette(300, t, ease((t - .9) / .8)); x.restore();
+  arabic('بدر', -1120, 260, ease((t - C.W.seventeenth) / .7));
+  txt('THE BATTLE OF BADR', -980, '700 50px Cinzel', INKB, ease((t - C.W.Ramadan + .3) / .6), 30);
+  txt('17 RAMADAN', -200, '700 64px Cinzel', VERM, ease((t - C.W.Ramadan) / .5), 40);
+  txt('2 AH  ·  624 CE', -120, '700 40px Cinzel', INKB, ease((t - C.W.Hijra) / .5), 30);
+  x.restore();
+};
+
+const MAP = t => {
+  const t0 = C.chapters[2][2], t1 = C.chapters[2][3], u = ease((t - t0) / (t1 - t0));
+  lattice(t, 1, t * .03);
+  // camera: start close on the north (the caravan), widen down to the whole map by the army line
+  const k = ease((t - C.W.coast + .6) / 2.4), zoom = 1.12 - .3 * k, oy = 1000 - 360 * k;   // calm push from the north to the whole map
+  x.save(); x.translate(W / 2, H / 2); x.scale(zoom, zoom); x.rotate(Math.sin(t * .5) * .015); x.translate(0, oy);
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 60; arch(900, 1500); x.fillStyle = CREAM; x.fill(); x.shadowBlur = 0;
+  x.lineWidth = 18; x.strokeStyle = GOLD; x.stroke();
+  x.save(); arch(860, 1460); x.clip();
+  x.fillStyle = '#9fc4c0'; x.beginPath(); x.moveTo(-460, -1700);                       // Red Sea
+  const coastX = yy => -300 + Math.sin(yy * .005) * 60 + yy * -.09;
+  for (let yy = -1700; yy <= 0; yy += 30) x.lineTo(coastX(yy), yy); x.lineTo(-460, 0); x.closePath(); x.fill();
+  x.strokeStyle = 'rgba(40,80,80,.25)'; x.lineWidth = 3; for (let k = 1; k < 5; k++) { x.beginPath(); for (let yy = -1700; yy <= 0; yy += 30) x.lineTo(coastX(yy) - k * 26, yy); x.stroke(); }
+  x.save(); x.translate(-330, -900); x.rotate(-1.45); txt('RED SEA', 0, '700 34px Cinzel', '#3e6a66', 1); x.restore();
+  const medina = [240, -1050], mecca = [160, -180], badr = [-40, -700], syria = [-120, -1700], coastPt = [-150, -650];
+  const path = (pts, k, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.setLineDash([3200]); x.lineDashOffset = 3200 * (1 - k);
+    x.beginPath(); pts.forEach((q, i) => i ? x.lineTo(...q) : x.moveTo(...q)); x.stroke(); x.setLineDash([]); };
+  const kC = ease((t - C.W.caravan) / 1.6), kS = ease((t - C.W.coast + .2) / 1.4), kA = ease((t - C.W.army + .1) / 1.2);
+  path([syria, [-170, -1300], coastPt], kC, GOLD, 16);
+  path([coastPt, [-120, -400], mecca], kS, GOLD, 16);
+  path([mecca, [60, -420], badr], kA, VERM, 20);
+  // the caravan: a string of gold beads riding the route
+  const along = (pts, k) => { const segs = pts.slice(1).map((q, i) => [pts[i], q, Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])]); let L = segs.reduce((s, g) => s + g[2], 0) * k;
+    for (const [a, b, l] of segs) { if (L <= l) return [a[0] + (b[0] - a[0]) * L / l, a[1] + (b[1] - a[1]) * L / l]; L -= l; } return pts[pts.length - 1]; };
+  const full = [syria, [-170, -1300], coastPt, [-120, -400], mecca];
+  const kk = kC * .5 + kS * .5;
+  for (let i = 0; i < 6; i++) { const q = along(full, Math.max(0, kk - i * .025)); if (kk - i * .025 <= 0) continue; x.fillStyle = '#b8861c'; x.beginPath(); x.arc(q[0], q[1], 14, 0, 7); x.fill(); }
+  for (const [q, n, k] of [[medina, 'MEDINA', 1], [mecca, 'MECCA', ease((t - C.W.army + .4) / .4) || .6]]) {
+    x.fillStyle = GOLD; star(q[0], q[1], 26); x.fill(); x.globalAlpha = 1; x.fillStyle = INKB; x.font = '700 40px Cinzel'; x.textAlign = 'right'; x.fillText(n, q[0] - 36, q[1] + 14);
+  }
+  const bk = back((t - C.W.army - .7) / .5);
+  if (bk > 0) { x.fillStyle = VERM; star(badr[0], badr[1], 44 * bk); x.fill(); x.fillStyle = INKB; x.font = '700 44px Cinzel'; x.textAlign = 'right'; x.fillText('BADR', badr[0] - 50, badr[1] + 16); }
+  x.restore();
+  // "FROM SYRIA" ribbon near the top of the arch
+  const ra = back((t - C.W.Syria + .2) / .5);
+  x.save(); x.translate(60, -1480); x.scale(ra, ra); x.fillStyle = VERM; x.fillRect(-230, -50, 460, 76); x.fillStyle = CREAM; x.font = '700 44px Cinzel'; x.textAlign = 'center'; x.fillText('FROM SYRIA', 0, 4); x.restore();
+  const aa = back((t - C.W.army) / .5);
+  x.save(); x.translate(260, -300); x.rotate(-.06); x.scale(aa, aa); x.fillStyle = INKB; x.fillRect(-310, -50, 620, 76); x.fillStyle = '#ffd98a'; x.font = '700 40px Cinzel'; x.textAlign = 'center'; x.fillText('MECCA SENDS AN ARMY', 0, 2); x.restore();
+  x.restore();
+};
+
+const CLOSE = t => {
+  const t0 = C.chapters[8][2];
+  lattice(t, ease((t - t0) / 2), t * .03);
+  const a = back((t - t0 - .1) / 1.0), z = 1 + (t - t0) * .02;
+  x.save(); x.translate(W / 2, H * .75 + (1 - a) * 900); frame(Math.sin(t * .9) * .03, (.78 + .1 * a) * z);
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 60; arch(880, 1380); x.fillStyle = CREAM; x.fill(); x.shadowBlur = 0;
+  x.lineWidth = 18; x.strokeStyle = GOLD; x.stroke(); x.lineWidth = 4; arch(820, 1320); x.stroke();
+  x.save(); x.translate(0, -420); rosette(240, t, ease((t - t0 - .6) / .8) * .5); x.restore();
+  arabic('يوم الفرقان', -1060, 170, ease((t - C.W.Yawm + .2) / .7));
+  txt('YAWM AL-FURQAN', -880, '700 62px Cinzel', VERM, ease((t - C.W.Furqan) / .5), 30);
+  txt('THE DAY OF THE CRITERION', -800, '700 40px Cinzel', INKB, ease((t - C.W.Criterion) / .5), 20);
+  txt('TRUTH · SET APART · FROM FALSEHOOD', -160, '700 32px Cinzel', EMER, ease((t - C.W.truth) / .6), 20);
+  txt('QURAN 8:41', -100, '700 30px Cinzel', VERM, ease((t - C.W.truth - .5) / .6));
+  x.restore();
+  const f = ease((t - (C.duration - 1.6)) / 1.4); x.fillStyle = `rgba(6,10,26,${f})`; x.fillRect(0, 0, W, H);   // fade out
+};
+
+window.renderAt = t => { x.setTransform(1, 0, 0, 1, 0, 0); ({ open: OPEN, map: MAP, close: CLOSE })[ch](t); };
+window.ready = Promise.all([fetch('cues.json').then(r => r.json()).then(j => C = j), document.fonts.load('700 44px Cinzel'),
+  document.fonts.load('700 230px Amiri', 'بدر يوم الفرقان')]).then(() => renderAt(0));
+}
+</script></body></html>

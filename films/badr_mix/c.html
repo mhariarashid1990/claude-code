@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Badr - kinetic type chapters</title>
+<style>
+@font-face{font-family:Bebas;src:url(vendor/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#0e1d4a}
+#stage{position:absolute;inset:0;perspective:900px;overflow:hidden}
+.bg{position:absolute;inset:0}
+.w{position:absolute;left:50%;top:50%;font:400 220px/0.85 Bebas;color:#f4ead2;white-space:nowrap;transform-style:preserve-3d;opacity:0}
+.lab{font:700 30px Cinzel;letter-spacing:5px}
+.card{font:400 120px/1 Bebas;padding:18px 50px 10px;min-width:260px;border-radius:18px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.card small{display:block;font:700 30px Cinzel;letter-spacing:4px;margin-top:6px}
+#dots{position:absolute;inset:0}
+</style></head><body>
+<div id="stage">
+  <div class="bg" id="bg0" style="background:#1b7a5a"></div>
+  <div class="bg" id="bg1" style="background:#c8402a"></div>
+  <div class="bg" id="bg2" style="background:#0e1d4a"></div>
+  <svg id="dots" viewBox="0 0 540 960"></svg>
+  <!-- thousand -->
+  <div class="w" id="n313">313</div>
+  <div class="w" id="n1000" style="color:#f4ead2">~1,000</div>
+  <div class="w lab" id="labM" style="color:#e2b84f">THE ARMY OF MECCA</div>
+  <div class="w card" id="hund" style="background:#0e1d4a;color:#e2b84f">100<small style="color:#f4ead2">HORSES</small></div>
+  <div class="w card" id="vs313" style="background:#1b7a5a;color:#f4ead2;font-size:64px">313 vs 1,000<small style="color:#e2b84f">THREE TO ONE</small></div>
+  <!-- toll -->
+  <div class="w lab" id="labT" style="color:#e2b84f;font-size:34px">THE TOLL</div>
+  <div class="w card" id="c14" style="background:#1b7a5a;color:#f4ead2">14<small style="color:#e2b84f">MARTYRED</small></div>
+  <div class="w card" id="c70a" style="background:#c8402a;color:#f4ead2">70<small style="color:#0e1d4a">KILLED</small></div>
+  <div class="w card" id="c70b" style="background:#f4ead2;color:#c8402a">70<small style="color:#0e1d4a">TAKEN CAPTIVE</small></div>
+  <div class="w lab" id="abu" style="color:#f4ead2;background:#c8402a;padding:12px 18px;font-size:23px;letter-spacing:3px">ABU JAHL AMONG THE DEAD</div>
+</div>
+<script>
+{
+// Chapters: thousand (21.6-26s) and toll (45-53.6s): fast, punchy tempo. Shared palette.
+const ch = new URLSearchParams(location.search).get('ch');
+const $ = id => document.getElementById(id);
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, out = v => 1 - Math.pow(1 - cl(v), 3);
+const back = v => { v = cl(v); const s = 1.9; return 1 + (s + 1) * Math.pow(v - 1, 3) + s * Math.pow(v - 1, 2); };
+const set = (el, o, tr) => { el.style.opacity = o; el.style.transform = 'translate(-50%,-50%) ' + tr; };
+const shake = (t, t0, amp) => t > t0 && t < t0 + .3 ? Math.sin(t * 95) * amp * (t0 + .3 - t) / .3 : 0;
+const dots = $('dots'); dots.innerHTML = Array.from({ length: 40 }, () => '<circle r="5" fill="#e2b84f"/>').join('');
+let C;
+function ringDots(t, t0, r0, show) { [...dots.children].forEach((d, i) => { const a = i / 40 * 6.283 + t * 1.6, r = r0 * out((t - t0) / .5);
+  d.setAttribute('cx', 270 + Math.cos(a) * r); d.setAttribute('cy', 480 + Math.sin(a) * r * 1.3); d.setAttribute('opacity', show ? .7 : 0); }); }
+
+const THOUSAND = t => {
+  const t0 = C.chapters[3][2], T = C.W.thousand;
+  $('bg0').style.opacity = 1; $('bg2').style.opacity = 0;
+  // 313 on emerald shrinks back into the distance...
+  const away = out((t - t0 - .25) / .8);
+  set($('n313'), t > T ? 0 : 1 - cl((t - T + .1) / .3), `translate3d(0,-40px,${-away * 1400}px) rotateY(${away * 30}deg)`);
+  // ...the page wipes to vermilion and ~1,000 slams in from the camera, with a hit-shake
+  const f = out((t - T + .25) / .35);
+  $('bg1').style.opacity = 1; $('bg1').style.clipPath = `circle(${f * 120}% at 50% 50%)`;
+  const s = back((t - T) / .4), sh = shake(t, T + .35, 14);
+  set($('n1000'), t > T - .05 ? 1 : 0, `translate3d(${sh}px,${-120 + sh}px,${(1 - s) * 900}px) rotateX(${(1 - s) * -40}deg) scale(${.9 + .1 * s})`);
+  set($('labM'), out((t - T - .4) / .3), `translate3d(0,${30 + (1 - out((t - T - .4) / .3)) * 40}px,0)`);
+  // "a hundred horses": a navy card flips up
+  const h = back((t - C.W.hundred) / .4);
+  set($('hund'), t > C.W.hundred - .05 ? 1 : 0, `translate3d(0,${190 + shake(t, C.W.hundred + .3, 10)}px,0) rotateX(${(1 - h) * 90}deg) scale(${.6 + .4 * h})`);
+  const v = back((t - C.W.hundred - .9) / .4);
+  set($('vs313'), t > C.W.hundred + .85 ? 1 : 0, `translate3d(0,-370px,0) rotateZ(${(1 - v) * -8}deg) scale(${v})`);
+  ringDots(t, T, 230, t > T);
+};
+
+const TOLL = t => {
+  const t0 = C.chapters[7][2];
+  for (const b of ['bg0', 'bg1']) $(b).style.opacity = 0;
+  $('bg2').style.opacity = 1;
+  set($('labT'), out((t - t0 - .1) / .4), `translate3d(0,-455px,0)`);
+  const card = (id, w, y, rz) => { const k = back((w - .05 > t ? -1 : (t - w) / .45)); const sh = shake(t, w + .4, 9);
+    set($(id), t > w - .05 ? 1 : 0, `translate3d(${sh}px,${y + (1 - k) * 600}px,0) rotateX(${(1 - k) * -80}deg) rotateZ(${rz * k}deg)`); };
+  card('c14', C.W.fourteen, -340, -3);
+  card('c70a', C.W.seventy1, -135, 2);
+  card('c70b', C.W.seventy2, 70, -2);
+  const a = out((t - C.W.Abu) / .35);
+  set($('abu'), a, `translate3d(${(1 - a) * -300}px,180px,0) rotateZ(-3deg)`);
+  // calm-down at the end of the line: everything drifts slightly, then fades for the close
+  const fade = 1 - cl((t - C.chapters[7][3] + .35) / .35);
+  $('stage').style.opacity = fade;
+  ringDots(t, t0, 0, false);
+};
+
+window.renderAt = t => ({ thousand: THOUSAND, toll: TOLL })[ch](t);
+window.ready = Promise.all([fetch('cues.json').then(r => r.json()).then(j => C = j), document.fonts.load('220px Bebas'), document.fonts.load('700 30px Cinzel')])
+  .then(() => renderAt(C.chapters[ch === 'thousand' ? 3 : 7][2]));
+}
+</script></body></html>
