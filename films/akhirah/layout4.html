@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Akhirah: 1-minute demo (Vox animation alternating with paper-cut lightbox, chapter rail, pause toast)</title>
+<style>
+@font-face{font-family:Amiri;src:url(vendor/amiri-arabic-700-normal.woff2)}
+@font-face{font-family:ISerif;font-style:italic;src:url(vendor/instrument-serif-latin-400-italic.woff2)}
+:root{--red:#C00000;--w:#f4f1ec;--m:#8d8890;--gold:#e2b84f}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b0a0c;font-family:Inter,sans-serif;color:var(--w)}
+/* story mode: the film stage scaled up to full height (80% of the width), slim notes rail on the right */
+#stage{position:absolute;left:0;top:0;width:1340px;height:953px;overflow:hidden;background:#0b0a0c;transform:scale(1.13326);transform-origin:0 0}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(192,0,0,.13),transparent 60%),radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px) 0 0/26px 26px}
+#world{position:absolute;left:0;top:0;width:1340px;height:953px;transform-origin:0 0}
+#world>svg{position:absolute;left:0;top:0;overflow:visible}
+#grain,#vig{position:absolute;inset:0;pointer-events:none}
+#grain{width:1340px;height:953px;opacity:.08;mix-blend-mode:screen}
+#vig{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+#cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font:700 31px Inter;white-space:nowrap;text-shadow:0 2px 12px #000,0 0 3px #000;z-index:3}
+#cap span{padding:0 5px;border-radius:5px;margin:0 1px} #cap .k{background:var(--red)} #cap .f{opacity:.45}
+.card{position:absolute;background:#f1ece3;border-radius:16px;color:#141217;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.card .hd{height:54px;background:#1a181d;border-radius:16px 16px 0 0;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:800 18px Inter;letter-spacing:3px}
+.card .q{padding:30px 36px 24px;font:600 38px/1.5 Inter}
+.wd{display:inline-block;margin-right:10px;padding:0 3px;border-radius:4px;background-repeat:no-repeat}
+.qc{position:absolute;left:670px;top:450px;width:1060px;transform:translate(-50%,-50%);background:#141217;border:2px solid rgba(255,255,255,.22);border-radius:18px}
+.qc .qh{font:800 18px Inter;letter-spacing:5px;color:var(--m);padding:30px 44px 0}
+.qc .qt{padding:16px 44px 34px;font:400 42px/1.38 ISerif;font-style:italic;color:#fff}
+/* small corner tag + watermark replace the header and bottom bar */
+#tag{position:absolute;left:30px;top:26px;font:800 17px Inter;letter-spacing:3px;color:#fff;z-index:6;display:flex;gap:10px;align-items:center}
+#tag b{background:var(--red);padding:5px 10px;border-radius:5px;font-weight:800} #tag span{color:var(--m)}
+#wm{position:absolute;left:1380px;bottom:28px;transform:translateX(-100%);font:800 18px Inter;letter-spacing:2px;color:rgba(255,255,255,.55);z-index:6;white-space:nowrap}
+#wm em{font:400 24px ISerif;font-style:italic;color:#fff}
+/* slim rail: only the current chapter, big type */
+#rail{position:absolute;left:1519px;top:0;width:401px;height:1080px;background:#111014;border-left:1px solid #2a2730;box-sizing:border-box;padding:54px 30px}
+#rail .k{font:800 15px Inter;letter-spacing:4px;color:var(--red)}
+#rail .c{font:900 34px/1.12 Inter;margin:12px 0 6px} #rail .c em{font:400 38px ISerif;font-style:italic}
+#rail .n{font:700 15px Inter;letter-spacing:3px;color:var(--m);margin-bottom:26px}
+#rail .p{font:600 25px/1.35 Inter;padding:14px 14px 14px 34px;border-radius:10px;position:relative;margin-bottom:10px;color:#e8e4de}
+#rail .p:before{content:"";position:absolute;left:13px;top:25px;width:9px;height:9px;border-radius:50%;background:#55505a}
+#rail .p.now{background:rgba(192,0,0,.2);box-shadow:inset 4px 0 0 var(--red);color:#fff;font-weight:800}
+#rail .p.now:before{background:var(--red);box-shadow:0 0 10px var(--red)}
+#rail .p.todo{color:transparent} #rail .p.todo:after{content:"";position:absolute;left:34px;right:30px;top:24px;height:10px;border-radius:5px;background:#24212a}
+#rail .ft{position:absolute;left:30px;right:30px;bottom:34px;font:600 15px/1.5 Inter;color:#6d6870}
+#paper{position:absolute;left:0;top:0;width:1340px;height:953px;z-index:1;display:none;filter:drop-shadow(0 0 30px rgba(0,0,0,.8))}
+#paper canvas{position:absolute;left:0;top:0;width:1340px;height:953px;display:none}
+#grain,#vig{z-index:2}
+#rail .body{position:absolute;left:30px;right:30px;top:54px}
+#rail .p.done{color:#fff} #rail .p.done:before{content:"✓";background:none;color:#ff4a4a;font:900 18px Inter;left:9px;top:15px;width:auto;height:auto}
+#toast{position:absolute;left:22px;right:22px;bottom:110px;background:#1b1418;border:2px solid var(--red);border-radius:16px;padding:24px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(192,0,0,.25);opacity:0}
+#toast .ic{display:flex;gap:9px;align-items:center;margin-bottom:12px} #toast .ic i{display:block;width:12px;height:40px;background:var(--red);border-radius:3px}
+#toast .ic b{font:900 34px Inter;letter-spacing:1px;margin-left:12px}
+#toast .tx{font:600 22px/1.35 Inter;color:#e8e4de} #toast .tx em{font:400 26px ISerif;font-style:italic;color:#fff}
+#toast .bar{height:6px;background:#2f2a32;border-radius:3px;margin-top:16px;overflow:hidden} #toast .bar div{height:100%;background:var(--red)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage"><div id="bg"></div><div id="world"></div>
+ <div id="paper"><canvas id="cq" width="1519" height="1080"></canvas><canvas id="clb" width="1519" height="1080"></canvas><canvas id="csky" width="1519" height="1080"></canvas></div>
+ <canvas id="grain" width="335" height="238"></canvas><div id="vig"></div><div id="cap"></div></div>
+<div id="tag"><b>ISLAMIYAT P2</b><span>2058 · 0493</span></div>
+<div id="wm">Learn with <em>Haris</em></div>
+<div id="rail"><div class="body"><div class="k" id="rk"></div><div class="c" id="rc"></div><div class="n" id="rn"></div><div id="pts"></div></div>
+ <div id="toast"><div class="ic"><i></i><i></i><b>PAUSE HERE</b></div><div class="tx">Copy <em>chapter 2</em>'s three points into your notebook, then press play.</div><div class="bar"><div id="tb"></div></div></div>
+ <div class="ft">Notes build point by point as the story goes.</div></div>
+<div id="notes" style="display:none"></div>
+<script src="engine.js"></script><script src="scenes_a.js"></script><script src="scenes_b.js"></script><script src="scenes_c.js"></script><script src="boot.js"></script>
+<script src="lightbox.js"></script><script src="papercut2.js"></script>
+<script>
+const A0 = 115.2, DURS = 61.1;
+// what fills the stage: the Vox animation, or one of three paper-cut lightbox scenes
+const SEG = [['vox', 115.2, 122.0], ['cq', 122.0, 131.35], ['vox', 131.35, 142.0], ['clb', 142.0, 154.0], ['vox', 154.0, 167.4], ['csky', 167.4, 176.4]];
+const TOAST = [133.6, 139.4];                       // pause toast; the rail turns to chapter 3 when it leaves
+const CHN = { 2: ['NOTES · CHAPTER 2 OF 4', 'The <em>lesser</em> Judgement', 'BARZAKH'], 3: ['NOTES · CHAPTER 3 OF 4', 'The <em>Resurrection</em>', 'THE TRUMPET'] };
+const cl1 = x => Math.max(0, Math.min(1, x)), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, backO = x => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+function notes(t) {
+  let o = -1; LN.forEach(l => { if ('o' in l && t >= l.start - .2) o = l.o; }); if (t < TOAST[1] && o > 6) o = 6;
+  const ch = o < 0 ? 2 : OUTLINE[o][0], pausing = t >= TOAST[0] && t < TOAST[1];
+  const ks = OUTLINE.map((x, k) => k).filter(k => OUTLINE[k][0] == ch);
+  document.getElementById('rk').textContent = CHN[ch][0]; document.getElementById('rc').innerHTML = CHN[ch][1]; document.getElementById('rn').textContent = CHN[ch][2];
+  document.getElementById('pts').innerHTML = ks.map(k => `<div class="p ${pausing || k < o ? 'done' : k == o ? 'now' : 'todo'}">${esc(OUTLINE[k][1])}</div>`).join('');
+  // chapter change: the old page lifts away, the new one settles in
+  const u = cl1((t - TOAST[1]) / .55), b = document.querySelector('#rail .body');
+  b.style.cssText = t >= TOAST[1] && u < 1 ? `opacity:${u};transform:translateY(${(1 - ease(u)) * 40}px)` : '';
+  // toast: slides in from the right with a little overshoot, a bar runs down, slides out
+  const ts = document.getElementById('toast'), ui = cl1((t - TOAST[0]) / .45), uo = cl1((t - TOAST[1] + .4) / .4);
+  if (t < TOAST[0] || t > TOAST[1]) ts.style.opacity = 0;
+  else { const x = (1 - backO(ui)) * 420 + ease(uo) * 420; ts.style.opacity = 1 - uo; ts.style.transform = `translateX(${x}px)`;
+    ts.querySelector('.ic').style.opacity = .75 + .25 * Math.cos((t - TOAST[0]) * 5);
+    document.getElementById('tb').style.width = (100 * (1 - (t - TOAST[0]) / (TOAST[1] - TOAST[0]))).toFixed(1) + '%'; }
+}
+const film = window.renderAt; let DRW = {};
+window.ready = window.ready.then(() => { DRW = { cq: makePaperQuestions(cq, LB_PAL.B), clb: makeLightbox(clb, LB_PAL.B, true), csky: makePaperSky(csky, LB_PAL.B) }; return document.fonts.ready; }).then(() => true);
+// torn edge for the paper as it slides
+const JAG = Array.from({ length: 24 }, (_, i) => [((i * 37) % 11) - 5, i / 23 * 100]);
+function tornClip(lead, trail) { // lead/trail: x of the right/left edges in px, ragged
+  const L = JAG.map(([j, y]) => `${(trail + j).toFixed(1)}px ${y.toFixed(1)}%`), Rr = JAG.slice().reverse().map(([j, y]) => `${(lead - j).toFixed(1)}px ${y.toFixed(1)}%`);
+  return `polygon(${L.join(',')},${Rr.join(',')})`; }
+window.renderAt = function (tau) {
+  const ft = A0 + tau; film(ft); notes(ft);
+  const pp = document.getElementById('paper'); let on = null;
+  for (const s of SEG) if (s[0] != 'vox' && ft >= s[1] - .02 && ft < s[2] + .45) on = s;
+  ['cq', 'clb', 'csky'].forEach(id => document.getElementById(id).style.display = on && on[0] == id ? 'block' : 'none');
+  if (!on) { pp.style.display = 'none'; return; }
+  pp.style.display = 'block'; DRW[on[0]](Math.min(ft, on[2] + .45));
+  // enter: slides in from the right over .42 s; leave: slides off to the left over .42 s (both move the same way)
+  const ui = ease(cl1((ft - on[1]) / .42)), uo = ease(cl1((ft - on[2]) / .42)), x = (1 - ui) * 1340 - uo * 1340;
+  pp.style.transform = `translateX(${x.toFixed(1)}px)`; pp.style.clipPath = ui < 1 || uo > 0 ? tornClip(1346, -6) : 'none';
+};
+</script></body></html>

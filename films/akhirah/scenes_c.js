@@ -33,8 +33,10 @@ DRAW.trumpet2 = t => {
     const yy = 780 - (((t - ra) * 90 * sp + ph * 400) % 520); const op = Math.min(1, (t - ra) * 2) * (yy > 300 ? 1 : (yy - 260) / 40);
     if (op > 0) o += `<line x1="${x.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(yy + 18 + sp * 20).toFixed(1)}" stroke="#ffe8a8" stroke-opacity="${(op * .8).toFixed(2)}" stroke-width="2"/>`; } }
   o += SX(t, cr, CX, 300, 'all creation', 54, '#fff');
-  o += CALL(t, hu, 320, 560, 180, 420, 'HUMANS AND JINN', 'start', 26);
-  o += CALL(t, ori, 860, 600, 700, 450, 'IN THEIR ORIGINAL BODIES', 'start', 26);
+  // callouts land on a grave rim (the place they rise from), and that grave lights up
+  const ring = (x, a) => t > a ? `<ellipse cx="${x}" cy="780" rx="${52 + 8 * pr(t, a, .5)}" ry="${12 + 3 * pr(t, a, .5)}" fill="none" stroke="#ffe8a8" stroke-width="3" opacity="${(.9 * pr(t, a, .4)).toFixed(2)}" filter="url(#glow)"/>` : '';
+  o += ring(242, hu) + CALL(t, hu, 242, 768, 130, 520, 'HUMANS AND JINN', 'start', 26);
+  o += ring(952, ori) + CALL(t, ori, 952, 768, 800, 560, 'IN THEIR ORIGINAL BODIES', 'start', 26);
   o += G(pr(t, gr, .4), T(CX, 840, 'RAISED FROM THEIR GRAVES', 24, 800, '#e2b84f', 'middle', 'letter-spacing="5"'));
   return o;
 };
