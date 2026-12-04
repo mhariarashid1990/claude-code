@@ -44,7 +44,7 @@
   DRAW.death = t => {
     const t0 = s(15), tn = w(15, 'next life'), te = w(15, 'this earth'), tf = w(15, 'finishes'), td = w(15, 'death');
     const sp = 420, x0p = (k) => 670 - k * sp;
-    const mv = (tt) => io(cl((tt - tf) / Math.max(.4, td - tf)));
+    const mv = (tt) => io(cl((tt - te) / Math.max(.5, tf + .3 - te)));
     const u = mv(t), x0 = lerp(x0p(0), x0p(1), u), vel = Math.abs(mv(t) - mv(t - 1 / 24)) * sp;
     let o = SX(t, t0, 670, 190, 'where the next life begins', 46, '#cfcac4');
     o += G(pr(t, tn, .4), `<circle cx="670" cy="610" r="90" fill="url(#wg)" opacity=".5"/>`);
@@ -79,8 +79,8 @@
     o += SX(t, twp, 880, 535, 'the waiting period', 34, '#cfcac4');
     const du = pr(t, tbe, 1.2);
     if (du) o += `<line x1="682" y1="560" x2="${682 + 396 * du}" y2="560" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 9"/>`;
-    o += TX(t, tde, 250, 700, 'DEATH', 22, 800, '#ff6a6a', 'middle', 'letter-spacing="4"');
-    o += TX(t, tre, 1090, 700, 'RESURRECTION', 22, 800, '#ff6a6a', 'middle', 'letter-spacing="4"');
+    o += TX(t, tde, 670, 705, 'DEATH', 22, 800, '#ff6a6a', 'middle', 'letter-spacing="4"');
+    o += TX(t, tre, 1090, 705, 'RESURRECTION', 22, 800, '#ff6a6a', 'middle', 'letter-spacing="4"');
     if (t > tq) o += G(pr(t, tq, .6), PTS(40, 670, 470, 60, 380, '#fff', .5, 1.2));
     return o;
   };
@@ -142,7 +142,7 @@
     cal += `<g style="filter:blur(5px)">${dates}</g>`;
     if (hot) snd('pop', ta, .5);
     let o = G(cu, `<g style="transform-box:fill-box;transform-origin:center;transform:scale(${br.toFixed(4)})">${cal}</g>`, { pop: 1 });
-    o += CALL(t, ta + .2, 840, 380, 1000, 300, 'THE APPOINTED HOUR', 'start', 24);
+    o += CALL(t, ta + .2, 738, 395, 950, 300, 'THE APPOINTED HOUR', 'start', 22);
     o += DIM(1 - pr(t, tk, .25), SX(t, th, 670, 690, 'and that hour is…', 44, '#cfcac4'));
     o += BOX(t, tk, 320, 640, 700, 110);
     o += TX(t, tk + .1, 670, 715, 'KNOWN ONLY TO ALLAH', 48, 900);
