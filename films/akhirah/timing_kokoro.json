@@ -1,0 +1,495 @@
+{
+ "duration": 415.017,
+ "lines": [
+  {
+   "i": 0,
+   "scene": "welcome",
+   "sec": 0,
+   "text": "Assalamu alaikum, and welcome back!",
+   "start": 0.8,
+   "end": 3.561
+  },
+  {
+   "i": 1,
+   "scene": "title",
+   "sec": 0,
+   "text": "In today's episode, we're covering one of the most important topics in Paper 2: Muslim belief in Life after Death and the Day of Judgement.",
+   "start": 4.411,
+   "end": 14.33
+  },
+  {
+   "i": 2,
+   "scene": "hook",
+   "sec": 0,
+   "text": "October, November 2022 asked:",
+   "start": 15.18,
+   "end": 18.582
+  },
+  {
+   "i": 3,
+   "scene": "hook",
+   "sec": 0,
+   "text": "\"Give a descriptive account of Muslim belief in life after death and the Day of Judgement.\"",
+   "start": 19.032,
+   "end": 25.163
+  },
+  {
+   "i": 4,
+   "scene": "hook",
+   "sec": 0,
+   "text": "Ten marks.",
+   "start": 25.613,
+   "end": 26.67
+  },
+  {
+   "i": 5,
+   "scene": "years",
+   "sec": 0,
+   "text": "Learn this one answer, and you've also solved the questions from May, June 2018 and October, November 2018.",
+   "start": 27.52,
+   "end": 36.152
+  },
+  {
+   "i": 6,
+   "scene": "years",
+   "sec": 0,
+   "text": "So let's learn it as a story.",
+   "start": 36.602,
+   "end": 38.854
+  },
+  {
+   "i": 7,
+   "scene": "arch",
+   "sec": 1,
+   "text": "Belief in the Day of Resurrection, Yawm al-Qiyamah, and in life after death, al-Akhirah, is an article of faith.",
+   "start": 39.854,
+   "end": 47.439,
+   "o": 0
+  },
+  {
+   "i": 8,
+   "scene": "arch",
+   "sec": 1,
+   "text": "Iman-e-Mufassal says: \"I believe in God, in His angels, in His books, in His prophets, in the last day and in the fact that everything good or bad, is decided by God Almighty and in the life after death.\"",
+   "start": 47.889,
+   "end": 62.236,
+   "o": 1,
+   "q": "I believe in God, in His angels, in His books, in His prophets, in the last day and in the fact that everything good or bad, is decided by God Almighty and in the life after death.",
+   "qh": "Iman-e-Mufassal"
+  },
+  {
+   "i": 9,
+   "scene": "pillars",
+   "sec": 1,
+   "text": "This shows that this belief is imperative for Muslims. Without it, faith is incomplete, and all the other beliefs become meaningless.",
+   "start": 63.086,
+   "end": 71.744
+  },
+  {
+   "i": 10,
+   "scene": "pillars",
+   "sec": 1,
+   "text": "The Holy Quran says: \"It is righteousness to believe in Allah and the Last day...\"",
+   "start": 72.194,
+   "end": 77.386,
+   "o": 2,
+   "q": "It is righteousness to believe in Allah and the Last day..."
+  },
+  {
+   "i": 11,
+   "scene": "taqwa",
+   "sec": 1,
+   "text": "This means that believing in resurrection and the Last Day is itself an act of piety, taqwa.",
+   "start": 78.236,
+   "end": 84.936
+  },
+  {
+   "i": 12,
+   "scene": "test",
+   "sec": 1,
+   "text": "Muslims believe that this world is temporary. It is a test, a trial for mankind, and a preparation for the next life. And one day, it will come to an end.",
+   "start": 85.786,
+   "end": 96.283,
+   "o": 3
+  },
+  {
+   "i": 13,
+   "scene": "account",
+   "sec": 1,
+   "text": "Then people will be resurrected, and they will have to give an account of their deeds in this world to Allah, who is the Master of the Day of Judgement.",
+   "start": 97.133,
+   "end": 106.204
+  },
+  {
+   "i": 14,
+   "scene": "account",
+   "sec": 1,
+   "text": "As the Holy Quran says: \"Every soul must taste of death, then to Us you shall be brought back.\"",
+   "start": 106.654,
+   "end": 112.612,
+   "q": "Every soul must taste of death, then to Us you shall be brought back."
+  },
+  {
+   "i": 15,
+   "scene": "barzakh",
+   "sec": 2,
+   "text": "The story of the next life begins where life on this earth finishes: with death.",
+   "start": 113.612,
+   "end": 118.757,
+   "o": 4
+  },
+  {
+   "i": 16,
+   "scene": "barzakh",
+   "sec": 2,
+   "text": "The soul enters Barzakh, a barrier. This is the second phase of life: the waiting period between death and resurrection.",
+   "start": 119.207,
+   "end": 127.452
+  },
+  {
+   "i": 17,
+   "scene": "barzakh",
+   "sec": 2,
+   "text": "As the Holy Quran says: \"And in front of them, there is a barrier (Barzakh) till the day when they'll be resurrected.\"",
+   "start": 127.902,
+   "end": 134.989,
+   "q": "And in front of them, there is a barrier (Barzakh) till the day when they'll be resurrected."
+  },
+  {
+   "i": 18,
+   "scene": "munkar",
+   "sec": 2,
+   "text": "In the grave, a lesser judgement takes place. Two angels, Munkar and Nakir, will question the dead.",
+   "start": 135.839,
+   "end": 142.669,
+   "o": 5
+  },
+  {
+   "i": 19,
+   "scene": "munkar",
+   "sec": 2,
+   "text": "They will ask three questions. Who is your Lord? What is your religion? And who is this man, Muhammad, peace be upon him, who was sent among you?",
+   "start": 143.119,
+   "end": 152.127
+  },
+  {
+   "i": 20,
+   "scene": "wait",
+   "sec": 2,
+   "text": "And there the souls will remain, in Barzakh, until the Day of Judgement.",
+   "start": 152.977,
+   "end": 157.56,
+   "o": 6
+  },
+  {
+   "i": 21,
+   "scene": "hour",
+   "sec": 3,
+   "text": "Then the Day of Judgement will come, at the appointed hour. And that hour is known only to Allah.",
+   "start": 158.56,
+   "end": 164.836,
+   "o": 7
+  },
+  {
+   "i": 22,
+   "scene": "trumpet",
+   "sec": 3,
+   "text": "The angel Israfil will blow the trumpet, two times.",
+   "start": 165.686,
+   "end": 169.588,
+   "o": 8
+  },
+  {
+   "i": 23,
+   "scene": "trumpet1",
+   "sec": 3,
+   "text": "At the first trumpet, all living things will die. All landmarks on earth will vanish. Mountains will be flying in the air.",
+   "start": 170.438,
+   "end": 178.278,
+   "o": 9
+  },
+  {
+   "i": 24,
+   "scene": "trumpet1",
+   "sec": 3,
+   "text": "As the Holy Quran says: \"The Calamity; what is the calamity; and what do you know what the calamity is; It is the day when man will be like scattered moths; and mountains will be like carded wool…\"",
+   "start": 178.728,
+   "end": 191.167,
+   "q": "The Calamity; what is the calamity; and what do you know what the calamity is; It is the day when man will be like scattered moths; and mountains will be like carded wool…"
+  },
+  {
+   "i": 25,
+   "scene": "cosmos",
+   "sec": 3,
+   "text": "Even the celestial bodies, like the sun and the stars, will be eliminated. And because of the horror of that day, nature will be highly upset.",
+   "start": 192.017,
+   "end": 201.319
+  },
+  {
+   "i": 26,
+   "scene": "cosmos",
+   "sec": 3,
+   "text": "As the Holy Quran says: \"When the sun is folded up; when the stars fall, losing their lustre; when mountains vanish….\"",
+   "start": 201.769,
+   "end": 209.594,
+   "q": "When the sun is folded up; when the stars fall, losing their lustre; when mountains vanish…."
+  },
+  {
+   "i": 27,
+   "scene": "cosmos",
+   "sec": 3,
+   "text": "And in another place, the Holy Quran describes that day in these words: \"And when the sky is split open; and when the stars fall scattering; and when the seas are made to burst forth….\"",
+   "start": 210.444,
+   "end": 221.928,
+   "q": "And when the sky is split open; and when the stars fall scattering; and when the seas are made to burst forth…."
+  },
+  {
+   "i": 28,
+   "scene": "void",
+   "sec": 3,
+   "text": "This shows that after the first trumpet, the entire universe will come to an end, by the orders of Allah.",
+   "start": 222.778,
+   "end": 229.729
+  },
+  {
+   "i": 29,
+   "scene": "trumpet2",
+   "sec": 3,
+   "text": "Then the angel Israfil will blow the second trumpet. And all creation, including humans and jinn, will be raised from their graves, in their original bodies.",
+   "start": 230.579,
+   "end": 241.482,
+   "o": 10
+  },
+  {
+   "i": 30,
+   "scene": "phases",
+   "sec": 3,
+   "text": "This is the third and final phase of life. They will be resurrected to give an account of their deeds.",
+   "start": 242.332,
+   "end": 249.166
+  },
+  {
+   "i": 31,
+   "scene": "phases",
+   "sec": 3,
+   "text": "The Holy Quran says in this regard: \"And on that day, will all men come forward; separated from each other; to be shown their past records.\"",
+   "start": 249.616,
+   "end": 258.881,
+   "q": "And on that day, will all men come forward; separated from each other; to be shown their past records."
+  },
+  {
+   "i": 32,
+   "scene": "arafat",
+   "sec": 4,
+   "text": "Now the people will gather in the court of Allah. Muslims believe it will be the plain of Arafat.",
+   "start": 259.881,
+   "end": 266.139,
+   "o": 11
+  },
+  {
+   "i": 33,
+   "scene": "atom",
+   "sec": 4,
+   "text": "They will be given a record of their deeds. And even the slightest good, and the slightest bad, will be measured.",
+   "start": 266.989,
+   "end": 273.742,
+   "o": 12
+  },
+  {
+   "i": 34,
+   "scene": "atom",
+   "sec": 4,
+   "text": "As the Holy Quran says: \"So he who has done an atom's weight of good shall see it, and he who has done an atom's weight of evil shall see it.\"",
+   "start": 274.192,
+   "end": 282.68,
+   "q": "So he who has done an atom's weight of good shall see it, and he who has done an atom's weight of evil shall see it."
+  },
+  {
+   "i": 35,
+   "scene": "records",
+   "sec": 4,
+   "text": "The righteous will be given their records in their right hands, and they will be rejoicing. The sinners will be given their records in their left hands, or from behind their backs, and they will be sad.",
+   "start": 283.53,
+   "end": 295.186,
+   "o": 13
+  },
+  {
+   "i": 36,
+   "scene": "justice",
+   "sec": 4,
+   "text": "Some of the sinners will ask for a second chance. But Allah will refuse. No injustice will be done to anyone on that Day. And people will not be able to deny the divine justice, because even their own hands and feet will testify against them.",
+   "start": 296.036,
+   "end": 311.509,
+   "o": 14
+  },
+  {
+   "i": 37,
+   "scene": "siraat",
+   "sec": 4,
+   "text": "Then a bridge called Siraat will be set up over Hell, leading to Paradise. It is described as thinner than a hair, and sharper than a sword.",
+   "start": 312.359,
+   "end": 321.169,
+   "o": 15
+  },
+  {
+   "i": 38,
+   "scene": "siraat",
+   "sec": 4,
+   "text": "The pious ones, who lived their lives according to the orders of Allah, will be able to cross Siraat easily, some as fast as lightning. While the sinners will slip, and fall into Hell.",
+   "start": 321.619,
+   "end": 333.474
+  },
+  {
+   "i": 39,
+   "scene": "ph",
+   "sec": 4,
+   "text": "The righteous will be blessed with Paradise: a permanent bliss, a pleasure where all wishes will be fulfilled. The sinners, who disobeyed Allah, will be punished in Hell: a place of torture, pain and misery.",
+   "start": 334.324,
+   "end": 347.561,
+   "o": 16
+  },
+  {
+   "i": 40,
+   "scene": "ph",
+   "sec": 4,
+   "text": "Paradise and Hell will be the final resting places.",
+   "start": 348.011,
+   "end": 351.622
+  },
+  {
+   "i": 41,
+   "scene": "ph",
+   "sec": 4,
+   "text": "The Holy Quran mentions this in the following words: \"So the one whose scale of good deeds will be heavier; he will be in a safe life of permanent pleasure; and the one whose scale of good deeds will be lighter; he will be thrown in a bottomless pit; And what do you know what it is! It is a fire blazing fiercely.\"",
+   "start": 352.072,
+   "end": 370.559,
+   "q": "So the one whose scale of good deeds will be heavier; he will be in a safe life of permanent pleasure; and the one whose scale of good deeds will be lighter; he will be thrown in a bottomless pit; And what do you know what it is! It is a fire blazing fiercely."
+  },
+  {
+   "i": 42,
+   "scene": "pp",
+   "sec": 5,
+   "text": "So which questions does this one answer cover? Here they are on your screen.",
+   "start": 371.559,
+   "end": 376.564
+  },
+  {
+   "i": 43,
+   "scene": "pp",
+   "sec": 5,
+   "text": "It has been asked as: \"Write in detail about Muslim belief in Life after Death and the Day of Judgement.\"",
+   "start": 377.014,
+   "end": 384.197
+  },
+  {
+   "i": 44,
+   "scene": "pp",
+   "sec": 5,
+   "text": "And as: \"Give a descriptive account of Muslim belief in life after death and the Day of Judgement.\"",
+   "start": 384.647,
+   "end": 391.232
+  },
+  {
+   "i": 45,
+   "scene": "pp",
+   "sec": 5,
+   "text": "And it also covers one of the two articles in: \"List the Six Articles of Faith and give an account of what any two of them teach.\"",
+   "start": 391.682,
+   "end": 399.918
+  },
+  {
+   "i": 46,
+   "scene": "pp",
+   "sec": 5,
+   "text": "Write this one answer well, and you have covered every one of these questions.",
+   "start": 400.368,
+   "end": 404.783
+  },
+  {
+   "i": 47,
+   "scene": "end",
+   "sec": 6,
+   "text": "Want this full answer? Comment DAY, and I'll send it to you.",
+   "start": 405.783,
+   "end": 410.06
+  },
+  {
+   "i": 48,
+   "scene": "end",
+   "sec": 6,
+   "text": "Follow for more, and I'll see you in the next one.",
+   "start": 410.51,
+   "end": 413.417
+  }
+ ],
+ "outline": [
+  [
+   1,
+   "Article of faith: Yawm al-Qiyamah & al-Akhirah"
+  ],
+  [
+   1,
+   "Iman-e-Mufassal: faith incomplete without it"
+  ],
+  [
+   1,
+   "Belief is an act of piety (taqwa)"
+  ],
+  [
+   1,
+   "World temporary, a test; account to Allah"
+  ],
+  [
+   2,
+   "Death → Barzakh (2nd phase of life)"
+  ],
+  [
+   2,
+   "Munkar & Nakir ask 3 questions"
+  ],
+  [
+   2,
+   "Souls wait in Barzakh till Judgement"
+  ],
+  [
+   3,
+   "Hour known only to Allah"
+  ],
+  [
+   3,
+   "Israfil blows the trumpet twice"
+  ],
+  [
+   3,
+   "1st trumpet: all die, mountains fly, universe ends"
+  ],
+  [
+   3,
+   "2nd trumpet: all raised in original bodies (3rd phase)"
+  ],
+  [
+   4,
+   "Gathering in the court of Allah (plain of Arafat)"
+  ],
+  [
+   4,
+   "Record of deeds; atom's weight measured"
+  ],
+  [
+   4,
+   "Right hand: righteous; left / behind back: sinners"
+  ],
+  [
+   4,
+   "No second chance; hands & feet testify"
+  ],
+  [
+   4,
+   "Siraat over Hell: thinner than hair, sharper than sword"
+  ],
+  [
+   4,
+   "Paradise and Hell: the final resting places"
+  ]
+ ]
+}
