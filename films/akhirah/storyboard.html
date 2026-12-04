@@ -19,7 +19,7 @@ h1{margin:0 0 4px;font-size:34px;color:#e2b84f;letter-spacing:3px}
 <div class="sub">16:9 horizontal · 1920×1080 · one video for YouTube and Instagram · teacher's own voice · palette: navy, lapis, gold, cream, emerald, vermilion · no people, angels or prophets shown</div>
 <div class="grid" id="g"></div>
 <div class="legend">
-<b>On every frame:</b> brand bar along the bottom-left (YouTube · Instagram · WhatsApp, placeholders until you send them); chapter tracker top-left during the story (1 Introduction · 2 Barzakh · 3 Resurrection · 4 Last Day); burned-in captions bottom-centre; Quran quotes appear as gold-framed cards with the surah reference in small text.<br>
+<b>On every frame:</b> brand bar along the bottom-left (YouTube · Instagram · WhatsApp, WhatsApp number still a placeholder); chapter tracker top-left during the story (1 Introduction · 2 Barzakh · 3 Resurrection · 4 Last Day); burned-in captions bottom-centre; Quran quotes appear as gold-framed cards with the surah reference in small text.<br>
 <b>Pace:</b> calm for introduction, Barzakh, Arafat and Paradise; fast for the hook, the trumpets, the universe ending and the Siraat; still and quiet for every Quran quote so students can read it.
 </div>
 <script>
@@ -29,7 +29,7 @@ let gid=0;
 const T=(x,y,s,txt,col=C,size=16,font='Cinzel',anchor='middle',extra='')=>`<text x="${x}" y="${y}" fill="${col}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" ${extra}>${txt}</text>`;
 const star=(cx,cy,r,col=G,fill='none')=>{let p='';for(let i=0;i<16;i++){const a=i*Math.PI/8+Math.PI/8,rr=i%2?r*.62:r;p+=`${cx+Math.cos(a)*rr},${cy+Math.sin(a)*rr} `}return `<polygon points="${p}" fill="${fill}" stroke="${col}" stroke-width="1.2"/>`};
 const lattice=(op=.25)=>{let s='';for(let y=-10;y<300;y+=46)for(let x=-10;x<500;x+=46)s+=star(x,y,14,G);return `<g opacity="${op}">${s}</g>`};
-const brand=`<g><rect x="0" y="252" width="480" height="18" fill="rgba(6,10,30,.75)"/>${T(8,264,0,'▶ YouTube: @yourchannel   ◉ Instagram: @yourhandle   ✆ WhatsApp: +00 000 0000000',C,8.5,'Georgia','start')}</g>`;
+const brand=`<g><rect x="0" y="252" width="480" height="18" fill="rgba(6,10,30,.75)"/>${T(8,264,0,'▶ YouTube: Learn with Haris   ◉ Instagram: @muhammadharisrashid   ✆ WhatsApp: +92 3XX XXXXXXX',C,8.5,'Georgia','start')}</g>`;
 const chap=n=>{const names=['INTRO','BARZAKH','RESURRECTION','LAST DAY'];let s='';names.forEach((t,i)=>{s+=`<rect x="${8+i*72}" y="8" width="68" height="13" rx="6" fill="${i+1==n?G:'rgba(244,234,210,.18)'}"/>`+T(42+i*72,17.5,0,t,i+1==n?N:C,6.5)});return s};
 const capt=t=>`<rect x="90" y="226" width="300" height="20" rx="4" fill="rgba(0,0,0,.55)"/>${T(240,240,0,t,C,8.5,'Georgia')}`;
 const quote=(q,ref,y=70)=>`<rect x="70" y="${y}" width="340" height="96" rx="8" fill="${C}" stroke="${G}" stroke-width="4"/>${q.map((l,i)=>T(240,y+30+i*18,0,l,N,11.5,'Georgia')).join('')}${T(240,y+84,0,ref,V,9)}`;
@@ -37,7 +37,7 @@ const mounds=(y,n=6,col='#5a3e2a')=>{let s='';for(let i=0;i<n;i++)s+=`<ellipse c
 const desert=(top,bot)=>`<path d="M0 ${top} Q120 ${top-25} 240 ${top} T480 ${top} V270 H0Z" fill="${bot}"/>`;
 const P=[];
 // 1 welcome
-P.push([bg(L,N)+lattice(.3)+`<circle cx="240" cy="110" r="62" fill="none" stroke="${G}" stroke-width="3"/>`+T(240,104,0,'ISLAMIYAT',G,20)+T(240,126,0,'PAPER 2',C,12)+T(240,205,0,'Assalamu alaikum · welcome back',C,13,'Georgia')+brand,
+P.push([bg(L,N)+lattice(.3)+`<circle cx="240" cy="110" r="62" fill="none" stroke="${G}" stroke-width="3"/>`+T(240,100,0,'LEARN WITH',C,11)+T(240,122,0,'HARIS',G,24)+T(240,142,0,'Clarity · Confidence · Distinction',C,6.5,'Georgia')+T(240,205,0,'Assalamu alaikum · welcome back',C,13,'Georgia')+brand,
  '0:00 · Welcome','Gold lattice draws outward; your logo / channel name lands in the ring with a soft shimmer.','"Assalamu alaikum, and welcome back! In today\'s episode…"']);
 // 2 hook question card
 P.push([bg('#14286a',N)+`<rect x="40" y="50" width="400" height="120" rx="10" fill="${C}"/>`+T(60,76,0,'OCTOBER, NOVEMBER 2022 · IGCSE 0493/22 Q5a',V,10,'Cinzel','start')+T(60,106,0,'Give a descriptive account of Muslim belief',N,14,'Georgia','start')+T(60,126,0,'in life after death and the Day of Judgement.',N,14,'Georgia','start')+`<g transform="rotate(-8 380 150)"><rect x="330" y="132" width="100" height="36" rx="6" fill="${V}"/>${T(380,157,0,'10 MARKS',C,18,'Bebas')}</g>`+capt('"…Ten marks."')+brand,
@@ -88,7 +88,7 @@ P.push([`<defs><linearGradient id="pa" x1="0" x2="0" y1="0" y2="1"><stop offset=
 P.push([bg(N,'#0a1438')+T(240,36,0,'PAST PAPER QUESTIONS',G,16)+[['M/J 2018 · 2058/22 Q4a','Write in detail about Muslim belief…',E],['O/N 2018 · 2058/21 Q5a','Write in detail about Muslim belief…',L],['O/N 2022 · 0493/22 Q5a','Give a descriptive account of…',V],['M/J 2018 · 2058/22','List the Six Articles of Faith…',G]].map(([y,q,c],i)=>`<rect x="${20+(i%2)*225}" y="${50+Math.floor(i/2)*95}" width="215" height="85" rx="8" fill="${c}"/>${T(127+(i%2)*225,76+Math.floor(i/2)*95,0,y,i==3?N:C,10)}${T(127+(i%2)*225,100+Math.floor(i/2)*95,0,q,i==3?N:C,9,'Georgia')}`).join('')+brand,
  '6:30 · Past papers','All four questions appear on screen with years; you read only the unique wordings. Each card stamps in; ticks appear as you say "covered".','"So which questions does this one answer cover?…"']);
 // 18 end card
-P.push([bg(V,'#8a2a1c')+T(240,70,0,'COMMENT',C,22)+`<rect x="160" y="85" width="160" height="62" rx="10" fill="${C}"/>`+T(240,134,0,'DAY',V,52,'Bebas')+T(240,172,0,"and I'll send you the full answer",C,12,'Georgia')+`<rect x="40" y="190" width="400" height="50" rx="8" fill="rgba(14,29,74,.85)"/>`+T(240,210,0,'▶ @yourchannel     ◉ @yourhandle',G,12)+T(240,230,0,'✆ +00 000 0000000',C,11)+'',
+P.push([bg(V,'#8a2a1c')+T(240,70,0,'COMMENT',C,22)+`<rect x="160" y="85" width="160" height="62" rx="10" fill="${C}"/>`+T(240,134,0,'DAY',V,52,'Bebas')+T(240,172,0,"and I'll send you the full answer",C,12,'Georgia')+`<rect x="40" y="190" width="400" height="50" rx="8" fill="rgba(14,29,74,.85)"/>`+T(240,210,0,'▶ Learn with Haris     ◉ @muhammadharisrashid',G,12)+T(240,230,0,'✆ WhatsApp +92 3XX XXXXXXX',C,11)+'',
  '7:00 · End card','Big "Comment DAY" with a pulsing cursor; all three handles large. Same card on YouTube and Instagram.','"Want this full answer? Comment DAY…"']);
 document.getElementById('g').innerHTML=P.map(([svg,head,how,said],i)=>`<div class="p"><svg viewBox="0 0 480 270">${svg}</svg><div class="cap"><b>${i+1} · ${head}</b><br>${how}<br><i>${said}</i></div></div>`).join('');
 window.ready=document.fonts.ready;
