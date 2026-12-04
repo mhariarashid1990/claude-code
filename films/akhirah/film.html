@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Life after Death and the Day of Judgement</title>
+<style>
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+@font-face{font-family:Amiri;src:url(vendor/amiri-arabic-700-normal.woff2)}
+@font-face{font-family:Bebas;src:url(vendor/bebas-neue-latin-400-normal.woff2)}
+:root{--n:#0e1d4a;--l:#1b3a86;--g:#e2b84f;--c:#f4ead2;--e:#1b7a5a;--v:#c8402a}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--n);font-family:Georgia,serif;color:var(--c)}
+#top{position:absolute;left:0;right:0;top:0;height:72px;background:#081232;display:flex;align-items:center;justify-content:space-between;padding:0 36px;box-sizing:border-box;border-bottom:3px solid var(--g);z-index:5}
+#top .lft{display:flex;align-items:center;gap:22px}
+#top .l{font:700 24px Cinzel;letter-spacing:3px;color:var(--g)}
+#top .l span{color:var(--c)}
+#top .r{display:flex;gap:12px}
+#top .r div{font:700 18px Cinzel;letter-spacing:2px;padding:8px 16px;border-radius:8px}
+.tag{font:bold 21px Georgia;color:var(--c);background:#081232;border:2px solid var(--g);border-radius:26px;padding:8px 20px}
+.tag i,#bar i{font-style:normal;color:var(--g);margin-right:10px}
+#stage{position:absolute;left:0;top:75px;width:1340px;height:953px;overflow:hidden}
+#cv{position:absolute;left:0;top:0}
+#dim{position:absolute;inset:0;background:#050b24;opacity:0}
+#chap{position:absolute;left:28px;top:22px;display:flex;gap:10px}
+#chap div{font:700 15px Cinzel;letter-spacing:2px;padding:7px 16px;border-radius:20px;background:rgba(8,18,50,.55);color:var(--c)}
+#chap .on{background:var(--g);color:var(--n)}
+#cap{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(4,8,24,.72);padding:12px 26px;border-radius:8px;font:30px/1.3 Georgia;white-space:nowrap;opacity:0}
+#quote{position:absolute;left:50%;top:50%;width:1120px;transform:translate(-50%,-50%);background:var(--c);color:var(--n);border:7px solid var(--g);border-radius:18px;padding:34px 50px 38px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0;text-align:center}
+#quote .h{font:700 22px Cinzel;letter-spacing:4px;color:var(--v);margin-bottom:16px}
+#quote .q{font-family:Georgia;line-height:1.42}
+#quote .q span{opacity:.28}
+#quote .q span.on{opacity:1}
+#quote .q span.hl{color:var(--v);font-weight:bold}
+#notes{position:absolute;right:0;top:75px;width:580px;height:953px;background:var(--c);color:var(--n);box-sizing:border-box;border-left:6px solid var(--g);overflow:hidden}
+#nhead{position:absolute;left:0;right:0;top:0;padding:28px 34px 14px;background:var(--c);z-index:2;box-shadow:0 8px 14px -10px rgba(14,29,74,.35)}
+#nhead h2{margin:0;font:700 22px Cinzel;letter-spacing:3px;color:var(--v)}
+#nhead h3{margin:2px 0 0;font:700 25px/1.25 Cinzel;color:var(--n)}
+#nlist{position:absolute;left:0;right:0;top:150px;padding:0 34px}
+.sec{font:700 19px Cinzel;letter-spacing:1.5px;margin:16px 0 6px;color:var(--l);opacity:0}
+.pt{font:22px/1.35 Georgia;padding:5px 12px 5px 30px;position:relative;border-radius:6px;opacity:0}
+.pt:before{content:"";position:absolute;left:12px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--g)}
+.pt.now{background:var(--g);font-weight:bold}
+.pt.now:before{background:var(--n)}
+#fc{position:absolute;left:0;top:75px;opacity:0;z-index:3}
+#bar{position:absolute;left:0;right:0;bottom:0;height:52px;background:#081232;border-top:3px solid var(--g);display:flex;align-items:center;justify-content:space-between;padding:0 30px;font:bold 22px Georgia;color:var(--c);z-index:5}
+</style></head><body>
+<div id="top"><div class="lft"><div class="l">ISLAMIYAT <span>· PAPER 2 ·</span> ARTICLES OF FAITH</div>
+<div class="r"><div style="background:var(--e)">O LEVEL 2058</div><div style="background:var(--v)">IGCSE 0493</div></div></div>
+<div class="tag"><i>✆</i>WhatsApp 0327 505 9815</div></div>
+<div id="stage"><canvas id="cv" width="1340" height="953"></canvas><div id="dim"></div>
+<div id="chap"><div>1 INTRODUCTION</div><div>2 BARZAKH</div><div>3 RESURRECTION</div><div>4 LAST DAY</div></div>
+<div id="quote"><div class="h"></div><div class="q"></div></div><div id="cap"></div></div>
+<div id="notes"><div id="nhead"><h2>NOTES OUTLINE</h2><h3>Life after Death &amp; the Day of Judgement</h3></div><div id="nlist"></div></div>
+<canvas id="fc" width="1920" height="953"></canvas>
+<div id="bar"><span><i>▶</i>YouTube: Learn with Haris · @learnwithHY</span><span><i>◉</i>Instagram: @muhammadharisrashid</span></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const cv = $('cv'), x = cv.getContext('2d'), fc = $('fc'), y = fc.getContext('2d');
+const N = '#0e1d4a', L = '#1b3a86', G = '#e2b84f', C = '#f4ead2', E = '#1b7a5a', V = '#c8402a', INK = '#081232';
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = v => { v = cl(v); return v * v * (3 - 2 * v); };
+const back = v => { v = cl(v); const s = 1.7; return 1 + (s + 1) * Math.pow(v - 1, 3) + s * Math.pow(v - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STARS = Array.from({ length: 260 }, () => [rnd(), rnd(), .6 + rnd() * 2.2, rnd() * 6]);
+const PTS = Array.from({ length: 500 }, () => [rnd(), rnd(), rnd(), rnd()]);
+let D, LN, SC = {}, GROUPS = [];
+const S = i => LN[i].start, En = i => LN[i].end;
+const wt = (i, sub) => { const l = LN[i], k = l.text.indexOf(sub); return k < 0 ? l.start : l.start + (l.end - l.start) * k / l.text.length; };
+const li = (scene, n = 0) => SC[scene][n];
+const FULL = new Set(['welcome', 'title', 'hook', 'years', 'pp', 'end']);
+
+// ---------- drawing helpers ----------
+function T(c, s, X, Y, size, col = C, a = 1, font = 'Cinzel', align = 'center', dy = 0) {
+  if (a <= 0) return; c.save(); c.globalAlpha *= cl(a); c.fillStyle = col; c.textAlign = align; c.textBaseline = 'alphabetic';
+  c.font = (font === 'Georgia' ? '' : '700 ') + size + 'px ' + font; c.fillText(s, X, Y + (1 - cl(a)) * dy); c.restore();
+}
+function AR(c, s, X, Y, size, col = G, a = 1) {
+  if (a <= 0) return; c.save(); c.globalAlpha *= cl(a); c.direction = 'rtl'; c.textAlign = 'center'; c.font = `700 ${size}px Amiri`;
+  c.shadowColor = 'rgba(60,30,0,.5)'; c.shadowBlur = 24; c.fillStyle = col; c.fillText(s, X, Y + (1 - cl(a)) * 30); c.restore();
+}
+function star(c, cx, cy, r, n = 8) { c.beginPath(); for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + Math.PI / n, rr = i % 2 ? r * .62 : r; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); }
+function bg(c, W, H, a, b, radial = true) {
+  const g = radial ? c.createRadialGradient(W / 2, H * .42, 50, W / 2, H / 2, Math.max(W, H) * .75) : c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, W, H);
+}
+function lattice(c, W, H, p, spin, al = .4) {
+  c.save(); c.translate(W / 2, H / 2); c.rotate(spin); c.strokeStyle = G; c.lineWidth = 2.5;
+  for (let gy = -6; gy <= 6; gy++) for (let gx = -9; gx <= 9; gx++) {
+    const d = Math.hypot(gx * .7, gy) / 7, k = cl((p - d * .8) / .25); if (k <= 0) continue;
+    c.globalAlpha = al * k; star(c, gx * 160, gy * 160, 60 * k); c.stroke();
+  }
+  c.restore();
+}
+function arch(c, w, h) { c.beginPath(); c.moveTo(-w / 2, 0); c.lineTo(-w / 2, -h + w * .45); c.quadraticCurveTo(-w / 2, -h, 0, -h - w * .18); c.quadraticCurveTo(w / 2, -h, w / 2, -h + w * .45); c.lineTo(w / 2, 0); c.closePath(); }
+function rr(c, X, Y, w, h, r) { c.beginPath(); c.roundRect(X, Y, w, h, r); }
+function stamp(c, s, X, Y, k, fill, col, size = 44, rot = -4, w) {
+  if (k <= 0) return; const kk = back(k); c.save(); c.translate(X, Y); c.rotate(rot * Math.PI / 180); c.scale(kk, kk);
+  c.font = `${size}px Bebas`; const tw = w || c.measureText(s).width + 60;
+  c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 24; c.shadowOffsetY = 10; c.fillStyle = fill; rr(c, -tw / 2, -size * .78, tw, size * 1.36, 12); c.fill();
+  c.shadowColor = 'transparent'; c.fillStyle = col; c.textAlign = 'center'; c.fillText(s, 0, size * .3); c.restore();
+}
+function label(c, s, X, Y, a, col = C, size = 34) { T(c, s, X, Y, size, col, a, 'Cinzel', 'center', 24); }
+function mounds(c, W, Y, n, col, glow = 0, t = 0) {
+  for (let i = 0; i < n; i++) {
+    const mx = W * (i + .5) / n + (i % 2 ? 18 : -18), my = Y + (i % 3) * 16;
+    if (glow > 0) { const g = c.createRadialGradient(mx, my, 0, mx, my, 170); g.addColorStop(0, `rgba(255,236,180,${.55 * glow})`); g.addColorStop(1, 'rgba(255,236,180,0)'); c.fillStyle = g; c.fillRect(mx - 170, my - 170, 340, 340); }
+    c.fillStyle = col; c.beginPath(); c.ellipse(mx, my, 105, 24, 0, Math.PI, 0); c.fill();
+  }
+}
+function starsBg(c, W, H, t, a = 1, fall = 0) {
+  for (const s of STARS) { const yy = s[1] * H * .75 + fall * (200 + s[3] * 120) * cl(fall); c.globalAlpha = a * (.35 + .5 * Math.abs(Math.sin(t * 1.3 + s[3]))); c.fillStyle = C; c.beginPath(); c.arc(s[0] * W, yy, s[2], 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+}
+function ripples(c, X, Y, t0, t, n = 4, col = C, sx = 1) {
+  const l = t - t0; if (l < 0) return;
+  for (let k = 0; k < n; k++) { const r = (l * 520 - k * 140); if (r <= 0) continue; c.globalAlpha = cl(1 - r / 1500) * .7; c.strokeStyle = col; c.lineWidth = 5; c.beginPath(); c.ellipse(X, Y, r * sx, r * .32, 0, 0, 7); c.stroke(); }
+  c.globalAlpha = 1;
+}
+function hourglass(c, X, Y, s, k, rot = 0) {
+  c.save(); c.translate(X, Y); c.rotate(rot); c.scale(s, s); c.lineWidth = 10; c.strokeStyle = C; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(-90, -150); c.lineTo(90, -150); c.lineTo(14, 0); c.lineTo(90, 150); c.lineTo(-90, 150); c.lineTo(-14, 0); c.closePath(); c.stroke();
+  c.fillStyle = G; const top = 1 - k;
+  c.beginPath(); c.moveTo(-74 * top, -12 - 120 * top); c.lineTo(74 * top, -12 - 120 * top); c.lineTo(0, -8); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(-76, 140); c.lineTo(76, 140); c.lineTo(76 * (1 - k * .8), 140 - 110 * k); c.lineTo(-76 * (1 - k * .8), 140 - 110 * k); c.closePath(); c.fill();
+  if (k < 1) { c.fillRect(-2.5, -6, 5, 146 - 110 * k); }
+  c.fillStyle = '#7a5a2a'; c.fillRect(-110, -170, 220, 20); c.fillRect(-110, 150, 220, 20); c.restore();
+}
+function balance(c, X, Y, s, tilt, atomL = 0, atomR = 0) {
+  c.save(); c.translate(X, Y); c.scale(s, s); c.strokeStyle = G; c.fillStyle = G; c.lineWidth = 8;
+  c.beginPath(); c.moveTo(0, -150); c.lineTo(0, 170); c.stroke(); c.fillRect(-80, 165, 160, 16);
+  c.save(); c.translate(0, -150); c.rotate(tilt); c.beginPath(); c.moveTo(-230, 0); c.lineTo(230, 0); c.stroke();
+  for (const [sx, at] of [[-230, atomL], [230, atomR]]) {
+    c.save(); c.translate(sx, 0); c.rotate(-tilt); c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(-70, 130); c.moveTo(0, 0); c.lineTo(70, 130); c.stroke();
+    c.beginPath(); c.ellipse(0, 132, 85, 18, 0, 0, Math.PI); c.fill();
+    if (at > 0) { const g = c.createRadialGradient(0, 118, 0, 0, 118, 40); g.addColorStop(0, `rgba(255,255,230,${at})`); g.addColorStop(1, 'rgba(255,255,230,0)'); c.fillStyle = g; c.fillRect(-40, 78, 80, 80); c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 118, 6, 0, 7); c.fill(); c.fillStyle = G; }
+    c.restore();
+  }
+  c.restore(); c.beginPath(); c.arc(0, -150, 14, 0, 7); c.fill(); c.restore();
+}
+function book(c, X, Y, w, h, col, k, txt) {
+  if (k <= 0) return; c.save(); c.translate(X, Y); const kk = back(k); c.scale(kk, kk);
+  c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = col; rr(c, -w / 2, -h / 2, w, h, 14); c.fill();
+  c.shadowColor = 'transparent'; c.strokeStyle = G; c.lineWidth = 5; rr(c, -w / 2 + 16, -h / 2 + 16, w - 32, h - 32, 8); c.stroke();
+  c.fillStyle = 'rgba(244,234,210,.85)'; c.fillRect(-w / 2 + 8, -h / 2 + 12, 10, h - 24);
+  if (txt) T(c, txt, 0, 12, 34, C); c.restore();
+}
+function sky(c, W, H, stops) { const g = c.createLinearGradient(0, 0, 0, H); stops.forEach(([o, col]) => g.addColorStop(o, col)); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+function dunes(c, W, H, base, amp, col, shift = 0) { c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let px = 0; px <= W + 20; px += 20) c.lineTo(px, base + Math.sin((px + shift) * .006) * amp + Math.sin((px + shift) * .017) * amp * .3); c.lineTo(W, H); c.closePath(); c.fill(); }
+
+// ---------- scenes: (c, W, H, t, l = time since scene start) ----------
+const SCN = {
+ welcome(c, W, H, t, l) {
+  bg(c, W, H, '#22449a', '#0a1638'); lattice(c, W, H, ease(l / 1.8), t * .02, .35);
+  const a = back((l - .2) / .8); c.save(); c.translate(W / 2, H * .43); c.scale(a, a);
+  c.strokeStyle = G; c.lineWidth = 8; c.beginPath(); c.arc(0, 0, 210, 0, 7); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 186, 0, 7); c.stroke(); c.restore();
+  T(c, 'LEARN WITH', W / 2, H * .43 - 40, 40, C, ease((l - .5) / .5)); T(c, 'HARIS', W / 2, H * .43 + 40, 96, G, ease((l - .7) / .5));
+  T(c, 'Clarity · Confidence · Distinction', W / 2, H * .43 + 96, 26, C, ease((l - 1) / .5), 'Georgia');
+  T(c, 'Assalamu alaikum', W / 2, H * .85, 54, C, ease((l - .1) / .6), 'Cinzel', 'center', 30);
+ },
+ title(c, W, H, t, l) {
+  bg(c, W, H, '#22449a', '#0a1638'); lattice(c, W, H, 1, t * .02, .3);
+  const a = back(l / .9); c.save(); c.translate(W / 2, H * .97 + (1 - a) * 700);
+  c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 60; arch(c, 760, 690); c.fillStyle = C; c.fill(); c.shadowBlur = 0;
+  c.lineWidth = 14; c.strokeStyle = G; c.stroke(); c.lineWidth = 3; arch(c, 712, 650); c.stroke();
+  AR(c, 'الآخرة', 0, -560, 120, G, ease((l - .5) / .7));
+  T(c, 'LIFE AFTER DEATH', 0, -380, 50, N, ease((l - .9) / .5)); T(c, '& THE DAY OF JUDGEMENT', 0, -318, 38, V, ease((l - 1.1) / .5));
+  AR(c, 'يوم القيامة', 0, -190, 70, G, ease((l - 1.4) / .6));
+  T(c, 'ISLAMIYAT · PAPER 2 · ARTICLES OF FAITH', 0, -80, 22, N, ease((l - 1.7) / .5)); c.restore();
+ },
+ hook(c, W, H, t, l) {
+  bg(c, W, H, '#1d3a8a', '#0a1638'); lattice(c, W, H, 1, t * .02, .15);
+  const i3 = li('hook', 1), k = back((l - .1) / .5);
+  c.save(); c.translate(W / 2, H * .45); c.scale(k, k); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 50; c.shadowOffsetY = 20; c.fillStyle = C; rr(c, -720, -210, 1440, 420, 22); c.fill(); c.shadowColor = 'transparent';
+  c.fillStyle = V; c.fillRect(-720, -210, 16, 420);
+  T(c, 'OCTOBER, NOVEMBER 2022 · IGCSE 0493/22 · Q5a', -660, -130, 30, V, 1, 'Cinzel', 'left');
+  const q = 'Give a descriptive account of Muslim belief in life after death and the Day of Judgement.';
+  const n = Math.floor(q.length * cl((t - S(i3)) / (En(i3) - S(i3) + .01)));
+  const words = q.slice(0, n); const l1 = 'Give a descriptive account of Muslim belief in life', l2 = 'after death and the Day of Judgement.';
+  T(c, words.slice(0, l1.length), -660, -30, 52, N, 1, 'Georgia', 'left'); if (n > l1.length) T(c, words.slice(l1.length + 1), -660, 50, 52, N, 1, 'Georgia', 'left');
+  c.restore();
+  const k2 = (t - S(li('hook', 2))) / .35, sh = k2 > 0 && k2 < 1.2 ? Math.sin(t * 90) * 10 * (1.2 - k2) : 0;
+  stamp(c, '10 MARKS', W / 2 + 560 + sh, H * .45 + 200, k2, V, C, 84, -7);
+ },
+ years(c, W, H, t, l) {
+  bg(c, W, H, '#d24a30', '#7a1f14'); lattice(c, W, H, 1, t * .02, .12);
+  const i = li('years');
+  T(c, 'ONE ANSWER', W / 2, H * .25, 150, C, back(l / .5), 'Bebas');
+  stamp(c, 'OCT, NOV 2022', W / 2 + 440, H * .55, (l - .3) / .4, C, V, 70, 4, 380);
+  stamp(c, 'MAY, JUNE 2018', W / 2 - 440, H * .55, (t - wt(i, 'May')) / .4, E, C, 70, -5, 380);
+  stamp(c, 'OCT, NOV 2018', W / 2, H * .55, (t - wt(i, 'October')) / .4, N, G, 70, 2, 380);
+  T(c, "LET'S LEARN IT AS A STORY", W / 2, H * .83, 52, G, ease((t - S(li('years', 1))) / .4), 'Cinzel', 'center', 30);
+ },
+ arch(c, W, H, t, l) {
+  bg(c, W, H, '#22449a', '#0a1638'); lattice(c, W, H, ease(l / 2), t * .02, .25);
+  const i = li('arch'), a = back(l / .9); c.save(); c.translate(W / 2, H * .98 + (1 - a) * 700);
+  c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 50; arch(c, 640, 700); c.fillStyle = C; c.fill(); c.shadowBlur = 0; c.lineWidth = 12; c.strokeStyle = G; c.stroke();
+  AR(c, 'يوم القيامة', 0, -560, 84, G, ease((t - wt(i, 'Yawm')) / .5)); T(c, 'YAWM AL-QIYAMAH', 0, -490, 30, N, ease((t - wt(i, 'Yawm') - .2) / .5));
+  T(c, 'the Day of Resurrection', 0, -452, 24, V, ease((t - wt(i, 'Yawm') - .3) / .5), 'Georgia');
+  AR(c, 'الآخرة', 0, -330, 90, G, ease((t - wt(i, 'al-Akhirah')) / .5)); T(c, 'AL-AKHIRAH', 0, -262, 30, N, ease((t - wt(i, 'al-Akhirah') - .2) / .5));
+  T(c, 'life after death', 0, -224, 24, V, ease((t - wt(i, 'al-Akhirah') - .3) / .5), 'Georgia');
+  c.restore();
+  stamp(c, 'AN ARTICLE OF FAITH', W / 2, H * .87, (t - wt(i, 'article')) / .4, V, C, 48, -3);
+ },
+ pillars(c, W, H, t, l) {
+  bg(c, W, H, '#1d3a8a', '#0a1638');
+  const i = li('pillars'), drop = ease((t - wt(i, 'Without it')) / .9), mean = ease((t - wt(i, 'meaningless')) / .8);
+  const names = ['ONE GOD', 'ANGELS', 'BOOKS', 'PROPHETS', 'LAST DAY', 'DIVINE DECREE'], bx = W / 2 - 5 * 95, base = H * .8;
+  c.save(); c.translate(W / 2, base - 470); c.rotate(drop * .05); c.fillStyle = G; c.beginPath(); c.moveTo(-560, 40); c.lineTo(0, -60); c.lineTo(560, 40); c.closePath(); c.fill();
+  c.fillRect(-560, 40, 1120, 26); T(c, 'FAITH (IMAN)', 0, 22, 34, N); c.restore();
+  names.forEach((nm, k) => {
+    const isLD = k === 4, px = bx + k * 190, a = ease((l - .2 - k * .12) / .4), dy = isLD ? drop * 600 : 0;
+    c.save(); c.globalAlpha = a * (isLD ? 1 - drop * .6 : 1 - mean * .6); c.fillStyle = isLD ? V : C; c.fillRect(px - 48, base - 400 + dy, 96, 400); c.fillStyle = isLD ? '#a83420' : '#d9ccae';
+    for (let f = 0; f < 3; f++) c.fillRect(px - 30 + f * 24, base - 380 + dy, 8, 360);
+    c.restore();
+    c.save(); c.globalAlpha = a * (isLD ? 1 - drop : 1 - mean * .5); c.translate(px, base + 40 + dy); T(c, nm, 0, 0, 22, isLD ? G : C); c.restore();
+  });
+  c.fillStyle = '#081232'; c.fillRect(W / 2 - 600, base, 1200, 18);
+  label(c, 'FAITH IS INCOMPLETE', W / 2, H * .13, ease((t - wt(i, 'incomplete')) / .5), G, 50);
+  label(c, 'all other beliefs become meaningless', W / 2, H * .19, mean, C, 28);
+ },
+ taqwa(c, W, H, t, l) {
+  bg(c, W, H, '#1b7a5a', '#06301f');
+  for (let k = 0; k < 5; k++) { const r = 160 + ((l * 60 + k * 90) % 450); c.globalAlpha = .25 * (1 - r / 610); c.strokeStyle = G; c.lineWidth = 3; c.beginPath(); c.arc(W / 2, H * .44, r, 0, 7); c.stroke(); }
+  c.globalAlpha = 1; AR(c, 'تقوى', W / 2, H * .52, 230, G, ease(l / .8));
+  const i = li('taqwa'); label(c, 'AN ACT OF PIETY', W / 2, H * .76, ease((t - wt(i, 'piety')) / .5), C, 52);
+  T(c, 'TAQWA', W / 2, H * .85, 40, G, ease((t - wt(i, 'taqwa')) / .4));
+ },
+ test(c, W, H, t, l) {
+  const i = li('test'), end = ease((t - wt(i, 'come to an end')) / 1.6);
+  sky(c, W, H, [[0, lerp(0, 1, end) > .5 ? '#0e1d4a' : '#1b3a86'], [.45, end > .5 ? '#5a2038' : V], [.7, G]]);
+  const sy = H * .6 + end * 260; const g = c.createRadialGradient(W * .7, sy, 0, W * .7, sy, 420); g.addColorStop(0, 'rgba(255,244,210,1)'); g.addColorStop(.2, 'rgba(244,234,210,.9)'); g.addColorStop(.21, 'rgba(226,184,79,.35)'); g.addColorStop(1, 'rgba(200,64,42,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  dunes(c, W, H, H * .7, 30, '#7a3a3a', l * 10); dunes(c, W, H, H * .78, 40, '#3d2448', l * 20); dunes(c, W, H, H * .88, 30, '#160f2a', l * 30);
+  if (end > 0) { c.fillStyle = `rgba(5,10,30,${end * .6})`; c.fillRect(0, 0, W, H); }
+  hourglass(c, W * .3, H * .5, 1.25, cl(l / ((En(i) - S(i)) + .5)));
+  [['TEMPORARY', 'temporary'], ['A TEST', 'test'], ['A PREPARATION', 'preparation']].forEach(([s, w], k) => stamp(c, s, W * .68, H * (.22 + k * .14), (t - wt(i, w)) / .35, [N, V, E][k], C, 52, [-3, 2, -2][k], 460));
+  label(c, 'ONE DAY, IT WILL END', W * .68, H * .72, ease((t - wt(i, 'come to an end')) / .5), G, 40);
+ },
+ account(c, W, H, t, l) {
+  bg(c, W, H, '#1d3a8a', '#0a1638'); lattice(c, W, H, 1, t * .02, .12);
+  const i = li('account');
+  balance(c, W / 2, H * .58, 1.05, Math.sin(l * 1.2) * .06);
+  for (let k = 0; k < 4; k++) book(c, W / 2 - 430, H * .72 - k * 46, 230, 54, [E, N, V, L][k], (t - wt(i, 'account') - k * .12) / .4);
+  label(c, 'AN ACCOUNT OF DEEDS', W / 2, H * .14, ease((t - wt(i, 'account')) / .5), C, 44);
+  label(c, 'TO ALLAH, MASTER OF THE DAY OF JUDGEMENT', W / 2, H * .21, ease((t - wt(i, 'Master')) / .5), G, 34);
+ },
+ barzakh(c, W, H, t, l) {
+  sky(c, W, H, [[0, '#050b24'], [.7, '#14245a'], [1, '#1b2a5a']]); starsBg(c, W, H, t, .7);
+  const veil = c.createLinearGradient(0, 0, W, 0); const ph = (l * .08) % 1;
+  veil.addColorStop(0, 'rgba(244,234,210,0)'); veil.addColorStop(cl(.3 + ph * .4), 'rgba(244,234,210,.32)'); veil.addColorStop(1, 'rgba(244,234,210,0)');
+  c.fillStyle = veil; c.fillRect(0, H * .2, W, H * .36);
+  mounds(c, W, H * .86, 6, '#262848', 0);
+  const i0 = li('barzakh'), i1 = li('barzakh', 1);
+  label(c, 'DEATH', W / 2, H * .17, ease((t - wt(i0, 'with death')) / .6) * (1 - ease((t - S(i1)) / .5)), C, 60);
+  AR(c, 'برزخ', W / 2, H * .44, 170, G, ease((t - wt(i1, 'Barzakh')) / .6));
+  label(c, 'BARZAKH · A BARRIER', W / 2, H * .53, ease((t - wt(i1, 'barrier')) / .5), C, 40);
+  const pk = ease((t - wt(i1, 'second phase')) / .5);
+  [['1 THIS LIFE', E], ['2 BARZAKH', G], ['3 AKHIRAH', V]].forEach(([s, col], k) => { c.save(); c.globalAlpha = pk * (k === 1 ? 1 : .45); c.fillStyle = col; rr(c, W / 2 - 480 + k * 330, H * .62, 300, 64, 32); c.fill(); T(c, s, W / 2 - 330 + k * 330, H * .62 + 44, 28, k === 1 ? N : C); c.restore(); });
+  label(c, 'between death and resurrection', W / 2, H * .74, ease((t - wt(i1, 'waiting')) / .5), C, 28);
+ },
+ munkar(c, W, H, t, l) {
+  sky(c, W, H, [[0, '#0a1438'], [1, '#1b3a86']]);
+  const veil = c.createLinearGradient(0, 0, W, 0); veil.addColorStop(0, 'rgba(244,234,210,0)'); veil.addColorStop(.5, 'rgba(244,234,210,.25)'); veil.addColorStop(1, 'rgba(244,234,210,0)');
+  c.fillStyle = veil; c.fillRect(0, H * .13, W, H * .33);
+  const i0 = li('munkar'), i1 = li('munkar', 1), nm = ease((t - wt(i0, 'Munkar')) / .6);
+  AR(c, 'منكر', W * .3, H * .33, 140, G, nm); AR(c, 'نكير', W * .7, H * .33, 140, G, ease((t - wt(i0, 'Nakir')) / .6));
+  T(c, 'MUNKAR', W * .3, H * .41, 36, C, nm); T(c, 'NAKIR', W * .7, H * .41, 36, C, ease((t - wt(i0, 'Nakir')) / .6));
+  label(c, 'THE LESSER JUDGEMENT · IN THE GRAVE', W / 2, H * .1, ease((t - wt(i0, 'lesser')) / .5), G, 30);
+  [['WHO IS', 'YOUR LORD?', E, 'Who is your Lord'], ['WHAT IS YOUR', 'RELIGION?', N, 'What is your religion'], ['WHO IS THIS', 'MAN? ﷺ', V, 'And who is this man']].forEach(([a1, a2, col, w], k) => {
+    const kk = (t - wt(i1, w)) / .4; if (kk <= 0) return; const s = back(kk);
+    c.save(); c.translate(W * (.2 + k * .3), H * .66); c.rotate([-.03, .02, -.02][k]); c.scale(s, s); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetY = 12;
+    c.fillStyle = col; rr(c, -185, -95, 370, 190, 20); c.fill(); c.shadowColor = 'transparent'; if (col === N) { c.strokeStyle = G; c.lineWidth = 5; c.stroke(); }
+    T(c, a1, 0, -12, 34, C); if (a2.includes('ﷺ')) { T(c, 'MAN?', -24, 36, 34, C); c.font = '700 40px Amiri'; c.fillStyle = C; c.fillText('ﷺ', 52, 38); } else T(c, a2, 0, 36, 34, C); c.restore();
+  });
+  mounds(c, W, H * .93, 5, '#1a2250');
+ },
+ wait(c, W, H, t, l) {
+  sky(c, W, H, [[0, '#040922'], [.8, '#0e1d4a'], [1, '#14245a']]); starsBg(c, W, H, t);
+  c.fillStyle = G; c.beginPath(); c.arc(W * .78, H * .24, 70, 0, 7); c.fill(); c.fillStyle = '#060c2a'; c.beginPath(); c.arc(W * .78 + 30, H * .24 - 18, 64, 0, 7); c.fill();
+  dunes(c, W, H, H * .78, 20, '#101a44', l * 6); mounds(c, W, H * .88, 7, '#0a1236', .35 + .15 * Math.sin(l * 1.5));
+  const i = li('wait'); label(c, 'THE SOULS WAIT IN BARZAKH', W / 2, H * .45, ease(l / .7), C, 46);
+  label(c, 'UNTIL THE DAY OF JUDGEMENT', W / 2, H * .53, ease((t - wt(i, 'until')) / .5), G, 36);
+ },
+ hour(c, W, H, t, l) {
+  bg(c, W, H, '#22449a', '#060c28'); lattice(c, W, H, 1, -t * .02, .12);
+  const i = li('hour'); hourglass(c, W / 2, H * .5, 1.3, cl(l / 6), Math.sin(l * .8) * .05);
+  label(c, 'THE APPOINTED HOUR', W / 2, H * .12, ease((t - wt(i, 'appointed')) / .5), C, 48);
+  label(c, 'KNOWN ONLY TO ALLAH', W / 2, H * .9, ease((t - wt(i, 'known')) / .5), G, 50);
+ },
+ trumpet(c, W, H, t, l) {
+  sky(c, W, H, [[0, '#1a0a30'], [.6, '#5a1f3c'], [1, '#9c2a3c']]); starsBg(c, W, H, t, .5);
+  ripples(c, W / 2, H * .18, S(li('trumpet')) + .2, t, 5, C, 1.6);
+  dunes(c, W, H, H * .78, 50, '#2a0f20', 0);
+  c.fillStyle = '#1a0812'; c.beginPath(); c.moveTo(0, H * .8); [[.15, .52], [.28, .66], [.42, .45], [.58, .62], [.72, .48], [.88, .64], [1, .58]].forEach(([a, b]) => c.lineTo(W * a, H * b)); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+  const i = li('trumpet'); label(c, 'THE TRUMPET', W / 2, H * .38, ease(l / .5), G, 56);
+  stamp(c, '1', W / 2 - 110, H * .52, (t - wt(i, 'two times')) / .3, C, V, 90, -6, 140); stamp(c, '2', W / 2 + 110, H * .52, (t - wt(i, 'two times') - .35) / .3, C, V, 90, 6, 140);
+ },
+ trumpet1(c, W, H, t, l) {
+  const i = li('trumpet1'), mt = (t - wt(i, 'Mountains')), sh = l < .8 ? Math.sin(t * 70) * 14 * (.8 - l) : 0;
+  c.save(); c.translate(sh, sh * .5);
+  sky(c, W, H, [[0, '#14061e'], [.6, '#4a1430'], [1, '#8a2030']]);
+  ripples(c, W / 2, H * .15, S(i), t, 5, '#ffd0a0', 1.6);
+  const lift = cl(mt / 3);
+  [[.18, .5, 260], [.45, .4, 330], [.72, .48, 280], [.92, .55, 220]].forEach(([mx, my, w], k) => {
+    const up = ease(lift - k * .08) * (420 + k * 60);
+    c.save(); c.globalAlpha = 1 - ease(lift * 1.3 - .3); c.fillStyle = '#1a0812'; c.beginPath(); c.moveTo(W * mx - w, H * .82 - up); c.lineTo(W * mx, H * my - up); c.lineTo(W * mx + w, H * .82 - up); c.closePath(); c.fill(); c.restore();
+  });
+  if (mt > 0) for (const p of PTS.slice(0, 260)) { const k = cl(mt / 3 - p[3] * .3); if (k <= 0) continue; const px = W * p[0] + Math.sin(t + p[2] * 6) * 40, py = H * (.75 - p[1] * .2) - k * 500 * (.5 + p[2]);
+    c.globalAlpha = .75 * (1 - k * .6); c.fillStyle = C; c.beginPath(); c.arc(px, py, 6 + p[2] * 14, 0, 7); c.fill(); }
+  c.globalAlpha = 1; dunes(c, W, H, H * .84, 18, '#14060e', 0);
+  label(c, 'THE FIRST TRUMPET', W / 2, H * .12, ease(l / .4), G, 50);
+  stamp(c, 'ALL LIVING THINGS DIE', W / 2, H * .3, (t - wt(i, 'die')) / .35, C, V, 50, -2);
+  stamp(c, 'LANDMARKS VANISH', W / 2 - 250, H * .44, (t - wt(i, 'landmarks')) / .35, N, G, 46, 3);
+  stamp(c, 'MOUNTAINS FLY', W / 2 + 260, H * .56, (t - wt(i, 'Mountains')) / .35, V, C, 46, -3);
+  c.restore();
+ },
+ cosmos(c, W, H, t, l) {
+  const i = li('cosmos'), u = cl(l / 4);
+  sky(c, W, H, [[0, '#02040f'], [1, '#0e1d4a']]); starsBg(c, W, H, t, 1 - u * .5, ease((t - wt(i, 'stars')) / 3));
+  const sr = 150 * (1 - .75 * ease((t - wt(i, 'sun')) / 3.5)); const g = c.createRadialGradient(W * .3, H * .32, 0, W * .3, H * .32, sr * 2.2);
+  g.addColorStop(0, 'rgba(255,220,150,.9)'); g.addColorStop(.45, 'rgba(226,184,79,.6)'); g.addColorStop(1, 'rgba(226,184,79,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = G; c.beginPath(); c.arc(W * .3, H * .32, sr, 0, 7); c.fill();
+  c.fillStyle = '#02040f'; c.globalAlpha = ease((t - wt(i, 'sun')) / 3.5) * .85; c.beginPath(); c.arc(W * .3 + sr * .6, H * .32, sr * 1.02, 0, 7); c.fill(); c.globalAlpha = 1;
+  for (let k = 0; k < 14; k++) { const st = wt(i, 'stars') + k * .25, d = (t - st); if (d < 0) continue; const p = (d * .9) % 1.6;
+    const sx = W * (.5 + (k * .037) % .45), sy = -40 + p * 700; c.strokeStyle = C; c.globalAlpha = cl(1.4 - p); c.lineWidth = 3; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx - 40, sy - 110); c.stroke(); }
+  c.globalAlpha = 1;
+  const surge = ease((t - wt(i, 'nature')) / 2.5) + (SC.cosmos.length > 2 ? ease((t - wt(li('cosmos', 2), 'seas')) / 2) * .8 : 0);
+  for (let k = 0; k < 3; k++) { c.fillStyle = [L, '#14306e', '#0b1f52'][k]; c.beginPath(); c.moveTo(0, H);
+    for (let px = 0; px <= W + 20; px += 20) c.lineTo(px, H * (.86 - k * .04) - surge * (90 + k * 40) + Math.sin(px * .01 + t * (2 + k) + k) * (16 + surge * 40)); c.lineTo(W, H); c.fill(); }
+  label(c, 'SUN AND STARS ELIMINATED', W * .68, H * .16, ease((t - wt(i, 'eliminated')) / .5), C, 34);
+  label(c, 'NATURE HIGHLY UPSET', W * .68, H * .23, ease((t - wt(i, 'upset')) / .5), G, 34);
+ },
+ void(c, W, H, t, l) {
+  const i = li('void'), k = ease(l / 3.2);
+  c.fillStyle = '#02040f'; c.fillRect(0, 0, W, H);
+  for (const s of STARS) { const sx = lerp(s[0] * W, W / 2, k), sy = lerp(s[1] * H, H / 2, k); c.globalAlpha = (1 - k) * .8; c.fillStyle = C; c.beginPath(); c.arc(sx, sy, s[2], 0, 7); c.fill(); }
+  c.globalAlpha = 1; const g = c.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 60 * (1 - k) + 6); g.addColorStop(0, `rgba(255,240,200,${1 - k * .7})`); g.addColorStop(1, 'rgba(255,240,200,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  label(c, 'THE ENTIRE UNIVERSE COMES TO AN END', W / 2, H * .3, ease((t - wt(i, 'entire')) / .6), C, 44);
+  label(c, 'BY THE ORDERS OF ALLAH', W / 2, H * .74, ease((t - wt(i, 'orders')) / .6), G, 44);
+ },
+ trumpet2(c, W, H, t, l) {
+  const i = li('trumpet2'), dawn = ease(l / 5), rise = (t - wt(i, 'raised'));
+  sky(c, W, H, [[0, dawn > .5 ? '#1b3a86' : '#060c28'], [.65, lerp(0, 1, dawn) > .4 ? '#d98a50' : '#14245a'], [1, dawn > .3 ? '#f6d590' : '#1b2a5a']]);
+  if (dawn < 1) { c.fillStyle = `rgba(6,12,40,${1 - dawn})`; c.fillRect(0, 0, W, H); }
+  ripples(c, W / 2, H * .15, S(i) + .1, t, 5, C, 1.6);
+  dunes(c, W, H, H * .8, 20, '#b0703c', 0); mounds(c, W, H * .88, 6, '#8a5a32', cl(rise / 1.5));
+  if (rise > 0) for (const p of PTS.slice(0, 300)) { const k = cl(rise / 3.5 - p[3] * .4); if (k <= 0) continue; const m = Math.floor(p[0] * 6); const px = W * (m + .5) / 6 + (p[1] - .5) * 160 + Math.sin(t * 2 + p[2] * 9) * 12, py = H * .87 - k * H * (.5 + p[2] * .3);
+    c.globalAlpha = .9 * (1 - k * .5); c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(px, py, 2 + p[2] * 4, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+  label(c, 'THE SECOND TRUMPET', W / 2, H * .14, ease(l / .4), N === '' ? C : C, 52);
+  stamp(c, 'HUMANS AND JINN', W / 2 - 260, H * .34, (t - wt(i, 'humans')) / .35, N, G, 48, -3);
+  stamp(c, 'IN THEIR ORIGINAL BODIES', W / 2 + 200, H * .48, (t - wt(i, 'original')) / .35, V, C, 48, 2);
+ },
+ phases(c, W, H, t, l) {
+  bg(c, W, H, '#22449a', '#0a1638'); lattice(c, W, H, 1, t * .02, .12);
+  const i = li('phases'), k3 = ease((t - wt(i, 'third')) / .5);
+  c.strokeStyle = G; c.lineWidth = 6; c.beginPath(); c.moveTo(W * .15, H * .42); c.lineTo(W * .85, H * .42); c.stroke();
+  [['1', 'THIS LIFE', E], ['2', 'BARZAKH', L], ['3', 'AKHIRAH', V]].forEach(([n, s, col], k) => {
+    const X = W * (.2 + k * .3), on = k === 2 ? k3 : 0, a = ease((l - k * .2) / .4);
+    c.save(); c.globalAlpha = a * (k === 2 ? .5 + .5 * k3 : .55); c.fillStyle = col; c.beginPath(); c.arc(X, H * .42, 90 + on * 20, 0, 7); c.fill();
+    if (k === 2) { c.strokeStyle = G; c.lineWidth = 8; c.stroke(); } T(c, n, X, H * .42 + 34, 96, C, 1, 'Bebas'); T(c, s, X, H * .62, 36, k === 2 && k3 > 0 ? G : C); c.restore();
+  });
+  label(c, 'THE THIRD AND FINAL PHASE', W / 2, H * .15, k3, G, 46);
+  label(c, 'RESURRECTED TO GIVE AN ACCOUNT OF THEIR DEEDS', W / 2, H * .8, ease((t - wt(i, 'account')) / .5), C, 32);
+ },
+ arafat(c, W, H, t, l) {
+  const i = li('arafat');
+  sky(c, W, H, [[0, '#f8e2b0'], [.5, '#f0c27a'], [1, '#d9a066']]);
+  const g = c.createRadialGradient(W / 2, H * .25, 0, W / 2, H * .25, 600); g.addColorStop(0, 'rgba(255,255,240,.9)'); g.addColorStop(1, 'rgba(255,255,240,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  dunes(c, W, H, H * .5, 14, '#e0a868', l * 8); dunes(c, W, H, H * .6, 18, '#cf9358', l * 14); dunes(c, W, H, H * .72, 22, '#b8783f', l * 22);
+  for (const p of PTS) { const k = ease(l / 6), tx = W / 2 + (p[0] - .5) * W * .5 * (1 - k * .4), ty = H * (.55 + p[1] * .3); const sx = p[0] * W, sy = H * (.6 + p[1] * .38);
+    c.globalAlpha = .55 * ease(l / 1.5); c.fillStyle = '#fffbe8'; c.beginPath(); c.arc(lerp(sx, tx, k), lerp(sy, ty, k), 1.6 + p[2] * 2.4, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+  const pk = (t - wt(i, 'Arafat')) / .5, py = H * .42 - (1 - back(pk)) * 300;
+  if (pk > 0) { c.fillStyle = V; c.beginPath(); c.moveTo(W / 2, py + 70); c.bezierCurveTo(W / 2 - 60, py, W / 2 - 60, py - 60, W / 2, py - 60); c.bezierCurveTo(W / 2 + 60, py - 60, W / 2 + 60, py, W / 2, py + 70); c.fill(); c.fillStyle = C; c.beginPath(); c.arc(W / 2, py - 14, 20, 0, 7); c.fill(); }
+  label(c, 'THE COURT OF ALLAH', W / 2, H * .14, ease((t - wt(i, 'court')) / .5), N, 50);
+  stamp(c, 'THE PLAIN OF ARAFAT', W / 2, H * .62, (t - wt(i, 'Arafat') - .3) / .4, N, G, 50, -2);
+ },
+ atom(c, W, H, t, l) {
+  bg(c, W, H, '#1d3a8a', '#0a1638'); lattice(c, W, H, 1, t * .02, .1);
+  const i = li('atom'), ag = (t - wt(i, 'slightest good')), ab = (t - wt(i, 'slightest bad'));
+  book(c, W * .18, H * .3, 220, 280, E, l / .5, 'RECORD');
+  const tilt = .12 * ease(ag / .8) - .2 * ease(ab / .8) + Math.sin(t * 2) * .01;
+  balance(c, W * .58, H * .55, 1.1, tilt, cl(ag / .5), cl(ab / .5));
+  if (ag > 0 && ag < 1) { c.fillStyle = '#fff'; c.beginPath(); c.arc(W * .58 - 253, H * .2 + ag * 160, 7, 0, 7); c.fill(); }
+  label(c, "EVEN AN ATOM'S WEIGHT IS MEASURED", W * .58, H * .1, ease((t - wt(i, 'measured')) / .5), G, 38);
+  T(c, 'GOOD', W * .58 - 253, H * .86, 30, C, cl(ag / .5)); T(c, 'BAD', W * .58 + 253, H * .86, 30, C, cl(ab / .5));
+ },
+ records(c, W, H, t, l) {
+  bg(c, W, H, '#1d3a8a', '#0a1638');
+  const i = li('records'), r = (t - wt(i, 'righteous')) / .5, s = (t - wt(i, 'sinners')) / .5;
+  book(c, W * .27, H * .42, 340, 420, E, r, ''); book(c, W * .73, H * .42, 340, 420, V, s, '');
+  T(c, 'RIGHT HAND', W * .27, H * .36, 40, C, cl(r)); T(c, 'the righteous', W * .27, H * .44, 30, G, cl(r), 'Georgia'); T(c, 'rejoicing', W * .27, H * .5, 30, C, ease((t - wt(i, 'rejoicing')) / .4), 'Georgia');
+  T(c, 'LEFT HAND', W * .73, H * .33, 40, C, cl(s)); T(c, 'or behind the back', W * .73, H * .39, 26, C, ease((t - wt(i, 'behind')) / .4), 'Georgia'); T(c, 'the sinners', W * .73, H * .46, 30, G, cl(s), 'Georgia'); T(c, 'sad', W * .73, H * .52, 30, C, ease((t - wt(i, 'sad')) / .4), 'Georgia');
+  label(c, 'THE RECORD OF DEEDS', W / 2, H * .82, ease(l / .5), G, 40);
+ },
+ justice(c, W, H, t, l) {
+  bg(c, W, H, '#22449a', '#0a1638'); balance(c, W / 2, H * .55, .9, Math.sin(l) * .03); c.fillStyle = 'rgba(10,22,56,.55)'; c.fillRect(0, 0, W, H);
+  const i = li('justice');
+  stamp(c, 'NO SECOND CHANCE', W / 2, H * .22, (t - wt(i, 'refuse')) / .35, V, C, 64, -3);
+  stamp(c, 'NO INJUSTICE', W / 2 - 200, H * .48, (t - wt(i, 'No injustice')) / .35, C, N, 60, 2);
+  stamp(c, 'HANDS AND FEET WILL TESTIFY', W / 2 + 60, H * .74, (t - wt(i, 'hands')) / .35, G, N, 58, -2);
+  label(c, 'a second chance is asked for', W / 2, H * .1, ease((t - wt(i, 'second chance')) / .4) * (1 - ease((t - wt(i, 'refuse')) / .3)), C, 30);
+ },
+ siraat(c, W, H, t, l) {
+  const i0 = li('siraat'), i1 = li('siraat', 1);
+  sky(c, W, H, [[0, '#04060f'], [.55, '#1a0606'], [1, '#5a0f0a']]);
+  const g = c.createRadialGradient(W / 2, H * 1.15, 0, W / 2, H * 1.15, 700); g.addColorStop(0, `rgba(255,90,40,${.75 + .15 * Math.sin(t * 3)})`); g.addColorStop(1, 'rgba(120,10,10,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const pg = c.createRadialGradient(W * .97, H * .4, 0, W * .97, H * .4, 260); pg.addColorStop(0, 'rgba(180,240,210,.75)'); pg.addColorStop(1, 'rgba(27,122,90,0)'); c.fillStyle = pg; c.fillRect(0, 0, W, H);
+  const lk = ease((t - wt(i0, 'bridge')) / 1.2); c.strokeStyle = C; c.lineWidth = 2; c.beginPath(); c.moveTo(W * .03, H * .5); c.lineTo(W * .03 + (W * .94) * lk, H * .5 - 60 * lk); c.stroke();
+  T(c, 'PARADISE', W * .93, H * .34, 26, '#bff0d8', lk); T(c, 'HELL BELOW', W / 2, H * .9, 26, '#ffb090', lk);
+  label(c, 'SIRAAT', W / 2, H * .17, ease((t - wt(i0, 'Siraat')) / .5), G, 64);
+  label(c, 'THINNER THAN A HAIR', W * .3, H * .7, ease((t - wt(i0, 'thinner')) / .5), C, 34);
+  label(c, 'SHARPER THAN A SWORD', W * .7, H * .7, ease((t - wt(i0, 'sharper')) / .5), C, 34);
+  const lt = t - wt(i1, 'lightning'); if (lt > 0 && lt < 1.2) { const p = ease(lt / .6); c.strokeStyle = '#fff6c0'; c.lineWidth = 6; c.shadowColor = '#fff6c0'; c.shadowBlur = 30;
+    c.beginPath(); const x0 = W * .03 + W * .94 * Math.max(0, p - .25), x1 = W * .03 + W * .94 * p; c.moveTo(x0, H * .5 - 60 * (x0 - W * .03) / (W * .94) - 6); c.lineTo(x1, H * .5 - 60 * (x1 - W * .03) / (W * .94) - 6); c.stroke(); c.shadowBlur = 0; }
+  label(c, 'THE PIOUS CROSS EASILY', W / 2, H * .3, ease((t - wt(i1, 'pious')) / .5), '#bff0d8', 34);
+  const sl = t - wt(i1, 'slip'); if (sl > 0) for (let k = 0; k < 12; k++) { const d = sl - k * .15; if (d < 0) continue; const px = W * (.25 + k * .045), py = H * .5 - 60 * (px - W * .03) / (W * .94) + d * d * 300;
+    c.globalAlpha = cl(1.5 - d * .5); c.fillStyle = '#ffb070'; c.beginPath(); c.arc(px, py, 4, 0, 7); c.fill(); }
+  c.globalAlpha = 1; label(c, 'THE SINNERS SLIP AND FALL', W / 2, H * .8, ease((t - wt(i1, 'slip')) / .5), '#ffb090', 32);
+ },
+ ph(c, W, H, t, l) {
+  const i0 = li('ph'), i1 = li('ph', 1), pa = ease((t - wt(i0, 'Paradise')) / .8), he = ease((t - wt(i0, 'Hell')) / .8);
+  c.fillStyle = '#0a1638'; c.fillRect(0, 0, W, H);
+  c.save(); c.globalAlpha = pa; sky(c, W / 2, H, [[0, '#cfeee0'], [.6, '#7cc6a2'], [1, E]]);
+  dunes(c, W / 2, H, H * .72, 20, '#2a8a5a', 0); c.strokeStyle = '#d8f4ff'; c.lineWidth = 10; c.beginPath(); c.moveTo(20, H * .84); c.bezierCurveTo(W * .15, H * .78, W * .3, H * .92, W * .5, H * .86); c.stroke();
+  for (let k = 0; k < 7; k++) { c.fillStyle = '#1e6b47'; c.beginPath(); c.arc(60 + k * 90, H * .7 - (k % 2) * 30, 40, 0, 7); c.fill(); }
+  c.restore();
+  c.save(); c.globalAlpha = he; c.translate(W / 2, 0); const hg = c.createLinearGradient(0, 0, 0, H); hg.addColorStop(0, '#120404'); hg.addColorStop(1, '#3a0a06'); c.fillStyle = hg; c.fillRect(0, 0, W / 2, H);
+  const fg = c.createRadialGradient(W / 4, H * 1.05, 0, W / 4, H * 1.05, 420); fg.addColorStop(0, `rgba(255,90,30,${.8 + .15 * Math.sin(t * 4)})`); fg.addColorStop(1, 'rgba(120,10,10,0)'); c.fillStyle = fg; c.fillRect(0, 0, W / 2, H); c.restore();
+  c.fillStyle = G; c.fillRect(W / 2 - 3, 0, 6, H);
+  T(c, 'PARADISE', W * .25, H * .2, 54, N, pa); T(c, 'permanent bliss', W * .25, H * .27, 30, N, pa, 'Georgia'); T(c, 'all wishes fulfilled', W * .25, H * .32, 26, N, ease((t - wt(i0, 'wishes')) / .4), 'Georgia');
+  T(c, 'HELL', W * .75, H * .2, 54, C, he); T(c, 'torture · pain · misery', W * .75, H * .27, 30, C, ease((t - wt(i0, 'torture')) / .4), 'Georgia');
+  stamp(c, 'THE FINAL RESTING PLACES', W / 2, H * .5, (t - S(i1)) / .4, G, N, 56, -2);
+ },
+ pp(c, W, H, t, l) {
+  bg(c, W, H, '#1d3a8a', '#0a1638'); lattice(c, W, H, 1, t * .02, .1);
+  T(c, 'PAST PAPER QUESTIONS', W / 2, 90, 52, G, ease(l / .4));
+  const lines = SC.pp, Q = [
+    ['MAY, JUNE 2018 · 2058/22 · Q4a', 'Write in detail about Muslim belief in Life after', 'Death and the Day of Judgement. [10]', E, 1],
+    ['OCTOBER, NOVEMBER 2018 · 2058/21 · Q5a', 'Write in detail about Muslim belief in Life after', 'Death and the Day of Judgement. [10]', L, 1],
+    ['OCTOBER, NOVEMBER 2022 · IGCSE 0493/22 · Q5a', 'Give a descriptive account of Muslim belief in life', 'after death and the Day of Judgement. [10]', V, 2],
+    ['MAY, JUNE 2018 · 2058/22', 'List the Six Articles of Faith and give an account', 'of what any two of them teach. [10]', G, 3]];
+  Q.forEach(([h, a, b, col, ln], k) => {
+    const X = k % 2 ? W * .74 : W * .26, Y = 300 + Math.floor(k / 2) * 300, ap = (l - .3 - k * .25) / .4; if (ap <= 0) return;
+    const hl = t > S(lines[ln]) && t < S(lines[Math.min(ln + 1, 4)]) ? 1 : 0, s = back(ap) * (1 + hl * .04);
+    c.save(); c.translate(X, Y); c.scale(s, s); c.shadowColor = hl ? 'rgba(226,184,79,.9)' : 'rgba(0,0,0,.45)'; c.shadowBlur = hl ? 50 : 30; c.fillStyle = col; rr(c, -440, -120, 880, 240, 18); c.fill(); c.shadowColor = 'transparent';
+    const tc = col === G ? N : C; T(c, h, 0, -55, 26, col === G ? V : G); T(c, a, 0, 10, 30, tc, 1, 'Georgia'); T(c, b, 0, 52, 30, tc, 1, 'Georgia');
+    const tk = (t - S(lines[4]) - k * .25) / .3; if (tk > 0) { c.fillStyle = C; c.beginPath(); c.arc(400, -100, 44 * back(tk), 0, 7); c.fill(); T(c, '✓', 400, -84, 50 * back(tk), E, 1, 'Georgia'); }
+    c.restore();
+  });
+  label(c, 'ONE ANSWER COVERS THEM ALL', W / 2, H - 40, ease((t - S(lines[4])) / .5), G, 40);
+ },
+ end(c, W, H, t, l) {
+  bg(c, W, H, '#d24a30', '#6a1a10'); lattice(c, W, H, 1, t * .02, .12);
+  T(c, 'COMMENT', W / 2, H * .2, 70, C, ease(l / .4));
+  const p = 1 + .03 * Math.sin(t * 5); c.save(); c.translate(W / 2, H * .38); c.scale(back((l - .2) / .5) * p, back((l - .2) / .5) * p); c.fillStyle = C; rr(c, -230, -110, 460, 220, 26); c.fill(); T(c, 'DAY', 0, 72, 200, V, 1, 'Bebas'); c.restore();
+  T(c, "and I'll send you the full answer", W / 2, H * .6, 40, C, ease((l - .6) / .5), 'Georgia');
+  const k = ease((t - S(li('end', 1))) / .5);
+  c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(8,18,50,.85)'; rr(c, W / 2 - 700, H * .67, 1400, 230, 20); c.fill(); c.restore();
+  T(c, '▶ YouTube: Learn with Haris · @learnwithHY', W / 2, H * .67 + 70, 40, G, k, 'Georgia');
+  T(c, '◉ Instagram: @muhammadharisrashid', W / 2, H * .67 + 130, 40, C, k, 'Georgia');
+  T(c, '✆ WhatsApp 0327 505 9815', W / 2, H * .67 + 190, 40, C, k, 'Georgia');
+ },
+};
+
+// ---------- timeline ----------
+let QSPANS = [], CAPS = [], NOTEAT = [], NOFF = [];
+function build() {
+  LN = D.lines; LN.forEach((l, i) => (SC[l.scene] = SC[l.scene] || []).push(i));
+  LN.forEach((l, i) => { if (!i || LN[i - 1].scene !== l.scene) GROUPS.push({ scene: l.scene, start: i ? (LN[i - 1].end + l.start) / 2 : 0, li: i }); });
+  GROUPS.forEach((g, k) => g.end = k + 1 < GROUPS.length ? GROUPS[k + 1].start : D.duration + 5);
+  // captions: words before any quote, chunked
+  LN.forEach((l, i) => {
+    const qi = l.text.indexOf('"'), sp = qi < 0 ? l.text : l.text.slice(0, qi).trim(); if (!sp) return;
+    const words = sp.split(' '); let chunk = [], from = 0;
+    const flush = () => { if (!chunk.length) return; const s = chunk.join(' '), a = l.text.indexOf(s, from); CAPS.push([l.start + (l.end - l.start) * a / l.text.length, l.start + (l.end - l.start) * (a + s.length) / l.text.length + .25, s]); from = a + s.length; chunk = []; };
+    words.forEach(w => { chunk.push(w); if (chunk.join(' ').length > 46 || /[.,:;?!]$/.test(w) && chunk.join(' ').length > 22) flush(); }); flush();
+  });
+  for (let k = 0; k < CAPS.length - 1; k++) CAPS[k][1] = Math.min(CAPS[k][1], CAPS[k + 1][0]);
+  // quotes
+  LN.forEach((l, i) => { if (!l.q) return; const qs = wt(i, l.q.slice(0, 12)); QSPANS.push({ i, from: qs - .25, to: i + 1 < LN.length ? LN[i + 1].start - .3 : l.end + 1, q: l.q, h: l.qh || 'THE HOLY QURAN' }); });
+  // notes
+  const nl = $('nlist'); let lastSec = 0;
+  D.outline.forEach(([sec, s], k) => {
+    if (sec !== lastSec) { const h = document.createElement('div'); h.className = 'sec'; h.dataset.k = k; h.textContent = sec + ' · ' + ['', 'INTRODUCTION', 'LESSER JUDGEMENT', 'RESURRECTION', 'THE LAST DAY'][sec]; nl.appendChild(h); lastSec = sec; }
+    const p = document.createElement('div'); p.className = 'pt'; p.dataset.k = k; p.textContent = s; nl.appendChild(p);
+  });
+  LN.forEach((l, i) => { if (l.o !== undefined) NOTEAT[l.o] = l.start - .2; });
+  const view = 953 - 150 - 24; [...nl.querySelectorAll('.pt')].forEach(p => { const b = p.offsetTop + p.offsetHeight; NOFF[+p.dataset.k] = Math.max(0, b - view); });
+}
+function setQuote(t) {
+  const Q = QSPANS.find(q => t > q.from - .4 && t < q.to + .4), qe = $('quote'), dim = $('dim');
+  if (!Q) { qe.style.opacity = 0; dim.style.opacity = 0; return; }
+  const a = ease((t - Q.from) / .4) * (1 - ease((t - Q.to) / .4));
+  qe.style.opacity = a; dim.style.opacity = a * .6; qe.style.transform = `translate(-50%,-50%) scale(${.94 + .06 * a})`;
+  if (qe.dataset.i != Q.i) {
+    qe.dataset.i = Q.i; qe.querySelector('.h').textContent = Q.h.toUpperCase();
+    const size = Q.q.length < 90 ? 46 : Q.q.length < 150 ? 40 : Q.q.length < 200 ? 35 : 31; const qq = qe.querySelector('.q'); qq.style.fontSize = size + 'px';
+    const hl = Q.h === 'Iman-e-Mufassal' ? ['in the last day', 'in the life after death'] : [];
+    let html = '', pos = 0; const words = ('“' + Q.q + '”').split(' ');
+    words.forEach(w => { const k = Q.q.indexOf(w.replace(/[“”]/g, ''), Math.max(0, pos - 2)); pos = k < 0 ? pos : k + 1;
+      const isH = hl.some(h => { const s = Q.q.indexOf(h); return s >= 0 && k >= s && k < s + h.length; });
+      html += `<span data-p="${k < 0 ? pos : k}" class="${isH ? 'k' : ''}">${w}</span> `; });
+    qq.innerHTML = html;
+  }
+  const l = LN[Q.i], qs = l.text.indexOf(Q.q.slice(0, 12));
+  qe.querySelectorAll('.q span').forEach(s => { const at = l.start + (l.end - l.start) * (qs + +s.dataset.p) / l.text.length; s.classList.toggle('on', t >= at - .05); if (s.classList.contains('k')) s.classList.toggle('hl', t >= at - .05); });
+}
+function setNotes(t) {
+  let cur = -1; NOTEAT.forEach((a, k) => { if (t >= a) cur = k; });
+  document.querySelectorAll('#nlist .pt').forEach(p => { const k = +p.dataset.k; p.style.opacity = k <= cur ? ease((t - NOTEAT[k]) / .4) : 0; p.classList.toggle('now', k === cur); p.style.transform = `translateX(${(1 - ease((t - NOTEAT[k]) / .4)) * 30}px)`; });
+  document.querySelectorAll('#nlist .sec').forEach(h => { const k = +h.dataset.k; h.style.opacity = k <= cur ? ease((t - NOTEAT[k]) / .4) : 0; });
+  const prev = cur > 0 ? NOFF[cur - 1] : 0, off = cur >= 0 ? lerp(prev, NOFF[cur], ease((t - NOTEAT[cur]) / .6)) : 0;
+  $('nlist').style.transform = `translateY(${-off}px)`;
+}
+function drawGroup(c, W, H, g, t, alpha) { c.save(); c.globalAlpha = alpha; SCN[g.scene](c, W, H, t, t - g.start); c.restore(); }
+window.renderAt = t => {
+  const gi = Math.max(0, GROUPS.findIndex(g => t >= g.start && t < g.end)), g = GROUPS[gi], pg = GROUPS[gi - 1];
+  const full = FULL.has(g.scene), k = ease((t - g.start) / .5);
+  const ctxW = full ? [y, 1920, 953] : [x, 1340, 953];
+  if (full) { y.setTransform(1, 0, 0, 1, 0, 0); if (pg && FULL.has(pg.scene) && k < 1) drawGroup(y, 1920, 953, pg, t, 1); drawGroup(y, 1920, 953, g, t, pg && FULL.has(pg.scene) ? k : 1); }
+  else { x.setTransform(1, 0, 0, 1, 0, 0); if (pg && !FULL.has(pg.scene) && k < 1) drawGroup(x, 1340, 953, pg, t, 1); drawGroup(x, 1340, 953, g, t, pg && !FULL.has(pg.scene) ? k : 1); }
+  // full-frame layer fades in/out at the boundaries between full and story scenes
+  let fo = full ? 1 : 0; if (pg && FULL.has(pg.scene) !== full) fo = full ? k : 1 - k;
+  if (!full && pg && FULL.has(pg.scene) && k < 1) { y.setTransform(1, 0, 0, 1, 0, 0); drawGroup(y, 1920, 953, pg, t, 1); }
+  if (full && pg && !FULL.has(pg.scene) && k < 1) { x.setTransform(1, 0, 0, 1, 0, 0); drawGroup(x, 1340, 953, pg, t, 1); }
+  fc.style.opacity = fo;
+  const sec = LN[Math.max(0, LN.findIndex((l, i) => t < (LN[i + 1] ? LN[i + 1].start : 1e9)))].sec;
+  [...$('chap').children].forEach((d, k2) => d.classList.toggle('on', k2 + 1 === sec));
+  $('chap').style.opacity = sec >= 1 && sec <= 4 ? 1 : 0;
+  const cp = CAPS.find(c2 => t >= c2[0] && t < c2[1]), ce = $('cap');
+  if (cp) { if (ce.textContent !== cp[2]) ce.textContent = cp[2]; ce.style.opacity = 1; } else ce.style.opacity = 0;
+  if (full) { ce.style.opacity = 0; }
+  setQuote(t); setNotes(t);
+};
+window.ready = Promise.all([fetch('timing.json').then(r => r.json()).then(j => D = j), document.fonts.load('700 30px Cinzel'), document.fonts.load('70px Bebas'), document.fonts.load('700 80px Amiri', 'الآخرة برزخ تقوى منكر نكير يوم القيامة ﷺ')])
+  .then(() => { build(); renderAt(0); });
+}
+</script></body></html>

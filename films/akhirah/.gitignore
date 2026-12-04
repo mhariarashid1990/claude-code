@@ -1,0 +1,5 @@
+__pycache__/
+audio/narration.wav
+audio/sfx.wav
+out/*
+!out/akhirah.mp4
