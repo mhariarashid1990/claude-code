@@ -3,3 +3,4 @@ audio/narration.wav
 audio/sfx.wav
 out/*
 !out/akhirah.mp4
+audio/lines/
