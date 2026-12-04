@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Style D - Illuminated manuscript</title>
+<style>
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+@font-face{font-family:Amiri;src:url(vendor/amiri-arabic-700-normal.woff2)}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#13285e}
+#tag{position:absolute;left:18px;top:18px;font:700 14px Cinzel;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px;letter-spacing:2px}
+</style></head><body><canvas id="c" width="1080" height="1920" style="width:540px;height:960px"></canvas>
+<div id="tag">D · ILLUMINATED MANUSCRIPT</div>
+<script>
+{
+const c = document.getElementById('c'), x = c.getContext('2d'), W = 1080, H = 1920;
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = v => { v = cl(v); return v * v * (3 - 2 * v); };
+const GOLD = '#e2b84f', LAPIS = '#1b3a86', CREAM = '#f4ead2', VERM = '#c8402a', EMER = '#1b7a5a';
+function star(cx, cy, r) {                              // 8-point star (two squares) as one path
+  x.beginPath();
+  for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 + Math.PI / 8, rr = i % 2 ? r * .62 : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+  x.closePath();
+}
+function arch(w, h) {                                    // pointed (mihrab) arch, centred on 0,0 bottom
+  x.beginPath(); x.moveTo(-w / 2, 0); x.lineTo(-w / 2, -h + w * .45);
+  x.quadraticCurveTo(-w / 2, -h, 0, -h - w * .18); x.quadraticCurveTo(w / 2, -h, w / 2, -h + w * .45); x.lineTo(w / 2, 0); x.closePath();
+}
+window.renderAt = t => {
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  const bg = x.createRadialGradient(W / 2, H * .45, 100, W / 2, H / 2, H * .8); bg.addColorStop(0, '#2a4fa8'); bg.addColorStop(1, '#0d1d4a');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  // gold geometric lattice draws itself outward from the centre, slowly turning
+  const p = ease(t / 1.6);
+  x.save(); x.translate(W / 2, H / 2); x.rotate(t * .03); x.strokeStyle = GOLD; x.lineWidth = 3;
+  for (let gy = -9; gy <= 9; gy++) for (let gx = -6; gx <= 6; gx++) {
+    const d = Math.hypot(gx, gy * .9) / 10, k = cl((p - d * .8) / .25); if (k <= 0) continue;
+    x.globalAlpha = .55 * k; star(gx * 180, gy * 180, 70 * k); x.stroke();
+    x.globalAlpha = .25 * k; x.strokeRect(gx * 180 + 70, gy * 180 + 70, 40, 40);
+  }
+  x.restore(); x.globalAlpha = 1;
+  // the arch panel rises and grows; slight 3D tilt via skew
+  const a = ease((t - .5) / 1.0), tilt = Math.sin(t * .8) * .03;
+  x.save(); x.translate(W / 2, H * .86 + (1 - a) * 400); x.transform(1, 0, tilt, 1, 0, 0); x.scale(.85 + .15 * a, .85 + .15 * a);
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 50; arch(820, 1250); x.fillStyle = CREAM; x.fill(); x.shadowBlur = 0;
+  x.lineWidth = 16; x.strokeStyle = GOLD; x.stroke(); x.lineWidth = 4; arch(760, 1190); x.stroke();
+  x.save(); arch(760, 1190); x.clip();
+  // inside: an illuminated map: coast, the Red Sea, routes in vermilion and emerald
+  x.fillStyle = '#9fc4c0'; x.beginPath(); x.moveTo(-380, -1400);
+  for (let yy = -1400; yy <= 0; yy += 40) x.lineTo(-260 + Math.sin(yy * .006) * 70 + yy * -.08, yy);
+  x.lineTo(-380, 0); x.closePath(); x.fill();
+  x.font = '700 30px Cinzel'; x.fillStyle = '#4a6e6a'; x.textAlign = 'center'; x.fillText('RED SEA', -300, -500);
+  const route = (pts, k, col) => { x.strokeStyle = col; x.lineWidth = 12; x.lineCap = 'round'; x.setLineDash([2400]); x.lineDashOffset = 2400 * (1 - k);
+    x.beginPath(); pts.forEach((q, i) => i ? x.lineTo(...q) : x.moveTo(...q)); x.stroke(); x.setLineDash([]); };
+  const badr = [-60, -620], medina = [210, -960], mecca = [150, -160];
+  route([medina, [90, -800], badr], ease((t - 1.5) / 1.0), EMER);
+  route([mecca, [20, -380], badr], ease((t - 1.9) / 1.0), VERM);
+  for (const [q, n] of [[medina, 'MEDINA'], [mecca, 'MECCA']]) { x.fillStyle = GOLD; star(q[0], q[1], 22); x.fill(); x.fillStyle = '#3a2a18'; x.font = '700 34px Cinzel'; x.fillText(n, q[0] + 20, q[1] + 60); }
+  const pulse = 1 + .25 * Math.sin(t * 6) * cl(t - 2.6);
+  x.fillStyle = VERM; star(badr[0], badr[1], 40 * pulse * ease((t - 2.6) / .3)); x.fill();
+  x.restore();
+  // calligraphic title over the arch's head
+  const ta = ease((t - 2.3) / .8);
+  x.globalAlpha = ta; x.fillStyle = GOLD; x.font = '700 230px Amiri'; x.direction = 'rtl'; x.textAlign = 'center';
+  x.shadowColor = 'rgba(80,40,0,.5)'; x.shadowBlur = 20; x.fillText('بدر', 0, -1110 + (1 - ta) * 40); x.shadowBlur = 0;
+  x.direction = 'ltr'; x.font = '700 44px Cinzel'; x.fillStyle = '#5a3a18'; x.fillText('THE BATTLE OF BADR', 0, -1010);
+  x.font = '700 30px Cinzel'; x.fillStyle = VERM; x.fillText('17 RAMADAN · 2 AH', 0, -960);
+  x.restore(); x.globalAlpha = 1;
+};
+window.ready = Promise.all([document.fonts.load('700 44px Cinzel'), document.fonts.load('700 230px Amiri', 'بدر')]).then(() => renderAt(0));
+}
+</script></body></html>

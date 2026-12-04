@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Style A - 3D desert diorama</title>
+<style>
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#000}
+canvas{display:block}
+#t{position:absolute;left:0;right:0;top:118px;text-align:center;font:700 54px Cinzel;color:#f6d58a;letter-spacing:4px;
+   text-shadow:0 4px 24px rgba(60,20,0,.7);opacity:0}
+#s{position:absolute;left:0;right:0;top:186px;text-align:center;font:700 18px Cinzel;color:#fff4dc;letter-spacing:6px;opacity:0}
+#tag{position:absolute;left:18px;top:18px;font:700 14px Cinzel;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px;letter-spacing:2px}
+</style></head><body>
+<div id="t">BADR</div><div id="s">17 RAMADAN · 2 AH</div><div id="tag">A · 3D DESERT DIORAMA</div>
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+const W = 540, H = 960;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(2); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+document.body.prepend(R.domElement);
+const S = new THREE.Scene();
+S.background = new THREE.Color('#f0a55c'); S.fog = new THREE.Fog('#f2b070', 40, 150);
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 500);
+S.add(new THREE.HemisphereLight('#ffd9a0', '#7a4a2a', 0.9));
+const sun = new THREE.DirectionalLight('#ffcf8a', 2.6); sun.position.set(-40, 22, -30); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 200 });
+S.add(sun);
+// sky dome with a warm gradient and a low sun disk
+const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, fog: false,
+  uniforms: {}, vertexShader: 'varying vec3 p; void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `varying vec3 p; void main(){float h=clamp(p.y*1.6,0.,1.);
+    vec3 c=mix(vec3(1.,.62,.32),vec3(.36,.18,.42),h);
+    float s=max(0.,dot(p,normalize(vec3(-.8,.12,-.6)))); c+=vec3(1.,.8,.5)*pow(s,180.)*3.+vec3(1.,.55,.25)*pow(s,8.)*.5;
+    gl_FragColor=vec4(c,1.);}` }));
+S.add(sky);
+// dunes: low-poly displaced plane
+const dune = (x, z) => 2.2 * Math.sin(x * 0.07 + z * 0.03) + 1.4 * Math.sin(z * 0.11 - x * 0.05) + 0.5 * Math.sin(x * 0.3 + z * 0.21);
+const g = new THREE.PlaneGeometry(400, 400, 160, 160); g.rotateX(-Math.PI / 2);
+const pos = g.attributes.position;
+for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); const flat = Math.min(1, Math.hypot(x, z) / 40); pos.setY(i, dune(x, z) * (0.15 + 0.85 * flat)); }
+g.computeVertexNormals();
+const ground = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#d99a5b', roughness: 1, flatShading: true }));
+ground.receiveShadow = true; S.add(ground);
+const hAt = (x, z) => dune(x, z) * (0.15 + 0.85 * Math.min(1, Math.hypot(x, z) / 40));
+// faceless figure: robe cone + plain head + head wrap + spear; banner every few
+const robeG = new THREE.ConeGeometry(0.38, 1.35, 7), headG = new THREE.SphereGeometry(0.17, 10, 8), wrapG = new THREE.SphereGeometry(0.2, 10, 6, 0, 6.3, 0, 1.4);
+const spearG = new THREE.CylinderGeometry(0.02, 0.02, 2.4, 5), tipG = new THREE.ConeGeometry(0.06, 0.2, 5), flagG = new THREE.PlaneGeometry(0.9, 0.55, 8, 2);
+function army(cloth, flagC, rows, cols, x0, dir) {
+  const grp = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: cloth, roughness: .9, flatShading: true }),
+    skin = new THREE.MeshStandardMaterial({ color: '#8a6040', roughness: 1 }), wood = new THREE.MeshStandardMaterial({ color: '#3a2a1c' }),
+    fm = new THREE.MeshStandardMaterial({ color: flagC, side: THREE.DoubleSide, flatShading: true }), flags = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const f = new THREE.Group(), z = (c - (cols - 1) / 2) * 1.15 + (r % 2) * 0.5, x = x0 - dir * r * 1.3;
+    const robe = new THREE.Mesh(robeG, m); robe.position.y = 0.68; const head = new THREE.Mesh(headG, skin); head.position.y = 1.5;
+    const wrap = new THREE.Mesh(wrapG, m); wrap.position.y = 1.55;
+    const sp = new THREE.Mesh(spearG, wood); sp.position.set(0.32 * dir, 1.2, 0.18); const tip = new THREE.Mesh(tipG, wood); tip.position.set(0.32 * dir, 2.5, 0.18);
+    for (const o of [robe, head, wrap, sp, tip]) { o.castShadow = true; f.add(o); }
+    if ((c + r * 3) % 7 === 0) { const fl = new THREE.Mesh(flagG.clone(), fm); fl.position.set(0.32 * dir + 0.45 * dir, 2.2, 0.18); fl.castShadow = true; f.add(fl); flags.push(fl); }
+    f.position.set(x, 0, z); f.userData = { x, z, ph: Math.random() * 6 }; grp.add(f);
+  }
+  S.add(grp); return { grp, flags, dir };
+}
+const A = army('#1f7a54', '#f2f2ea', 3, 12, -9, 1), B = army('#a8302a', '#1a1a1a', 4, 18, 9, -1);
+// tents and palms at the wells
+const tentG = new THREE.ConeGeometry(1.6, 1.8, 4), tm = new THREE.MeshStandardMaterial({ color: '#efe3c8', flatShading: true });
+for (let i = 0; i < 6; i++) { const t = new THREE.Mesh(tentG, tm); t.position.set(-26 - (i % 3) * 3.5, hAt(-26, i) + 0.9, -10 + i * 3.2); t.rotation.y = i; t.castShadow = true; S.add(t); }
+const well = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.2, 0.7, 12), new THREE.MeshStandardMaterial({ color: '#9b7a58', flatShading: true }));
+well.position.set(-20, hAt(-20, 6) + 0.3, 6); well.castShadow = true; S.add(well);
+// drifting dust
+const N = 900, dg = new THREE.BufferGeometry(), dp = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) dp[i] = (Math.random() - .5) * 60;
+dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: '#ffe2b0', size: 0.12, transparent: true, opacity: .55 })); S.add(dust);
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const tE = document.getElementById('t'), sE = document.getElementById('s');
+window.renderAt = t => {
+  for (const a of [A, B]) {
+    const adv = a.dir * ease((t - 0.4) / 3.2) * 6.5;
+    a.grp.children.forEach(f => { const u = f.userData; const x = u.x + adv; f.position.set(x, hAt(x, u.z) + Math.abs(Math.sin(t * 7 + u.ph)) * 0.06, u.z); f.rotation.y = a.dir > 0 ? 0 : Math.PI; f.rotation.y = 0; });
+    a.flags.forEach((fl, i) => { const p = fl.geometry.attributes.position; for (let k = 0; k < p.count; k++) { const xx = (k % 9) / 8; p.setZ(k, Math.sin(t * 9 + xx * 5 + i) * 0.12 * xx); } p.needsUpdate = true; });
+  }
+  dust.position.set(t * 1.5, 1 + Math.sin(t) * .2, 0); dust.rotation.y = t * 0.05;
+  // camera: crane down from high and wide, then sweep low between the lines
+  const u = ease(t / 4), ang = -0.9 + u * 1.25, rad = 34 - u * 10, ht = 22 - u * 14;
+  cam.position.set(Math.sin(ang) * rad, ht, Math.cos(ang) * rad); cam.lookAt(0, 1.2 - u * 0.2, 0); cam.fov = 42 - u * 6; cam.updateProjectionMatrix();
+  tE.style.opacity = ease((t - 1.6) / 0.6); tE.style.transform = `translateY(${(1 - ease((t - 1.6) / 0.6)) * 20}px)`;
+  sE.style.opacity = ease((t - 2.1) / 0.6);
+  R.render(S, cam);
+};
+window.ready = document.fonts.load('700 54px Cinzel').then(() => renderAt(0));
+</script></body></html>

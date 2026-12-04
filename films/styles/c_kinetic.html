@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Style C - Kinetic 3D type</title>
+<style>
+@font-face{font-family:Bebas;src:url(vendor/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#0b0b0b}
+#stage{position:absolute;inset:0;perspective:900px;overflow:hidden}
+.bg{position:absolute;inset:0}
+.w{position:absolute;left:50%;top:50%;font:400 220px/0.85 Bebas;color:#fff;white-space:nowrap;transform-style:preserve-3d;will-change:transform}
+#tag{position:absolute;left:18px;top:18px;font:700 14px Cinzel;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px;letter-spacing:2px;z-index:9}
+</style></head><body>
+<div id="stage">
+  <div class="bg" id="bgA" style="background:#0f7a55"></div>
+  <div class="bg" id="bgB" style="background:#c1272d"></div>
+  <div class="bg" id="bgC" style="background:#111"></div>
+  <div class="w" id="n313">313</div>
+  <div class="w" id="lab1" style="font-size:34px;letter-spacing:5px">MEN · 2 HORSES · 70 CAMELS</div>
+  <div class="w" id="n1000" style="color:#ffe7a6">1,000</div>
+  <div class="w" id="lab2" style="font-size:44px;letter-spacing:8px;color:#ffe7a6">THE ARMY OF MECCA</div>
+  <div class="w" id="vs" style="font-size:120px;color:#e8b33c">VS</div>
+  <div class="w" id="badr" style="font-size:250px;color:#e8b33c"></div>
+  <svg id="ring" class="bg" viewBox="0 0 540 960" style="position:absolute"></svg>
+</div>
+<div id="tag">C · KINETIC 3D TYPE</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const out = v => 1 - Math.pow(1 - cl(v), 3);
+const back = v => { v = cl(v); const s = 1.9; return 1 + (s + 1) * Math.pow(v - 1, 3) + s * Math.pow(v - 1, 2); };
+const badr = $('badr'); badr.innerHTML = 'BADR'.split('').map(l => `<span style="display:inline-block">${l}</span>`).join('');
+const ring = $('ring'); ring.innerHTML = Array.from({ length: 36 }, (_, i) => `<circle r="5" fill="#e8b33c"/>`).join('');
+const set = (el, o, tr) => { el.style.opacity = o; el.style.transform = 'translate(-50%,-50%) ' + tr; };
+window.renderAt = t => {
+  // 0.0-1.2  green: 313 slams in from deep space, tilts, shakes
+  const a = back((t - 0.05) / 0.55), sh = t > 0.55 && t < 0.8 ? Math.sin(t * 90) * 8 * (0.8 - t) * 4 : 0;
+  set($('n313'), t < 1.35 ? 1 : 0, `translate3d(${sh}px,${-60 + sh}px,${(1 - a) * -2600}px) rotateX(${(1 - a) * 70}deg) rotateY(${Math.sin(t * 2) * 12}deg)`);
+  set($('lab1'), t < 1.35 ? out((t - .55) / .4) : 0, `translate3d(0,${120 + (1 - out((t - .55) / .4)) * 60}px,0)`);
+  // 1.2-1.9  the page flips like a card to red: 1,000 rises
+  const f = out((t - 1.15) / 0.5);
+  $('bgA').style.transform = `rotateY(${f * -90}deg)`; $('bgA').style.transformOrigin = 'left center';
+  $('bgB').style.opacity = t > 1.15 ? 1 : 0; $('bgB').style.clipPath = `inset(0 0 0 ${100 - f * 100}%)`;
+  const b = back((t - 1.35) / 0.5);
+  set($('n1000'), t > 1.3 && t < 2.55 ? 1 : 0, `translate3d(0,${-60 + (1 - b) * 500}px,0) rotateZ(${(1 - b) * -12}deg) scale(${0.8 + b * 0.2})`);
+  set($('lab2'), t > 1.3 && t < 2.55 ? out((t - 1.7) / .4) : 0, `translate3d(0,120px,0)`);
+  // 2.4-3.0  diagonal wipe to black, VS spins inside a ring of 36 dots
+  const w = out((t - 2.4) / 0.4);
+  $('bgC').style.clipPath = `polygon(0 0, ${w * 200}% 0, 0 ${w * 200}%)`;
+  const v = back((t - 2.5) / 0.4);
+  set($('vs'), t > 2.45 && t < 3.15 ? 1 : 0, `scale(${v}) rotateY(${(1 - v) * 180}deg)`);
+  [...ring.children].forEach((d, i) => { const ang = i / 36 * Math.PI * 2 + t * 2.2, r = 150 * out((t - 2.5) / .5) * (t < 3.15 ? 1 : 1 + (t - 3.15) * 8);
+    d.setAttribute('cx', 270 + Math.cos(ang) * r); d.setAttribute('cy', 480 + Math.sin(ang) * r); d.setAttribute('opacity', t > 2.5 ? 1 : 0); });
+  // 3.1-4.0  zoom through the ring: BADR letters drop in with a 3D flip
+  [...badr.children].forEach((s, i) => { const k = back((t - 3.1 - i * 0.08) / 0.4); s.style.transform = `translateY(${(1 - k) * -300}px) rotateX(${(1 - k) * 90}deg)`; s.style.opacity = cl((t - 3.1 - i * .08) / .1); });
+  set(badr, t > 3.05 ? 1 : 0, `translate3d(0,0,${Math.max(0, t - 3.4) * 120}px)`);
+};
+window.ready = Promise.all([document.fonts.load('220px Bebas'), document.fonts.load('700 14px Cinzel')]).then(() => renderAt(0));
+}
+</script></body></html>
