@@ -3,7 +3,9 @@ import json
 D = json.load(open("timing.json")); LN = D["lines"]; cues = []
 def wt(i, sub):
     l = LN[i]; k = l["text"].find(sub)
-    return l["start"] if k < 0 else l["start"] + (l["end"] - l["start"]) * k / len(l["text"])
+    if k < 0: return l["start"]
+    if "wts" not in l: return l["start"] + (l["end"] - l["start"]) * k / len(l["text"])
+    return [w[1] for w in l["wts"] if w[0] <= k][-1]
 def ix(scene, n=0): return [l["i"] for l in LN if l["scene"] == scene][n]
 def c(type, t, gain=1.0, **kw): cues.append(dict(type=type, t=round(max(0, t), 3), gain=gain, **kw))
 prev = None

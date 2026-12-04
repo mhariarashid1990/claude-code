@@ -20,11 +20,12 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--n
 #chap{position:absolute;left:28px;top:22px;display:flex;gap:10px}
 #chap div{font:700 15px Cinzel;letter-spacing:2px;padding:7px 16px;border-radius:20px;background:rgba(8,18,50,.55);color:var(--c)}
 #chap .on{background:var(--g);color:var(--n)}
-#cap{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(4,8,24,.72);padding:12px 26px;border-radius:8px;font:30px/1.3 Georgia;white-space:nowrap;opacity:0}
+#cap{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(4,8,24,.78);padding:12px 22px;border-radius:10px;border-bottom:3px solid #e2b84f;font:31px/1.3 Georgia;white-space:nowrap;opacity:0;z-index:2}
 #quote{position:absolute;left:50%;top:50%;width:1120px;transform:translate(-50%,-50%);background:var(--c);color:var(--n);border:7px solid var(--g);border-radius:18px;padding:34px 50px 38px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0;text-align:center}
 #quote .h{font:700 22px Cinzel;letter-spacing:4px;color:var(--v);margin-bottom:16px}
 #quote .q{font-family:Georgia;line-height:1.42}
-#quote .q span{opacity:.28}
+#cap span{display:inline-block;padding:0 4px;border-radius:5px;background:linear-gradient(#e2b84f,#e2b84f) no-repeat;background-size:0% 100%}
+#quote .q span{opacity:.28;background:linear-gradient(transparent 60%,rgba(226,184,79,.6) 60%) no-repeat;background-size:0% 100%}
 #quote .q span.on{opacity:1}
 #quote .q span.hl{color:var(--v);font-weight:bold}
 #notes{position:absolute;right:0;top:75px;width:580px;height:953px;background:var(--c);color:var(--n);box-sizing:border-box;border-left:6px solid var(--g);overflow:hidden}
@@ -62,7 +63,10 @@ const STARS = Array.from({ length: 260 }, () => [rnd(), rnd(), .6 + rnd() * 2.2,
 const PTS = Array.from({ length: 500 }, () => [rnd(), rnd(), rnd(), rnd()]);
 let D, LN, SC = {}, GROUPS = [];
 const S = i => LN[i].start, En = i => LN[i].end;
-const wt = (i, sub) => { const l = LN[i], k = l.text.indexOf(sub); return k < 0 ? l.start : l.start + (l.end - l.start) * k / l.text.length; };
+let REC = null;                                    // while set, every word-time lookup is recorded as a visual beat
+const tc = (i, k) => { const l = LN[i]; if (!l.wts) return l.start + (l.end - l.start) * k / l.text.length;
+  let w = l.wts[0]; for (const v of l.wts) { if (v[0] <= k) w = v; else break; } return w[1]; };   // time the word at char k is spoken
+const wt = (i, sub) => { const l = LN[i], k = l.text.indexOf(sub), r = k < 0 ? l.start : tc(i, k); if (REC) REC.push(r); return r; };
 const li = (scene, n = 0) => SC[scene][n];
 const FULL = new Set(['welcome', 'title', 'hook', 'years', 'pp', 'end']);
 
@@ -148,6 +152,9 @@ function dunes(c, W, H, base, amp, col, shift = 0) { c.fillStyle = col; c.beginP
 const SCN = {
  welcome(c, W, H, t, l) {
   bg(c, W, H, '#22449a', '#0a1638'); lattice(c, W, H, ease(l / 1.8), t * .02, .35);
+  [[G, -.3, 0], [V, -.1, .1], [E, .12, .2], [C, .3, .3]].forEach(([col, yo, d]) => {   // spy-title bars slash across, then clear
+    const p = ease((l - d) / .5), q = ease((l - 1.4 - d) / .45); if (p <= 0 || q >= 1) return; const w = W * 1.5;
+    c.save(); c.translate(W / 2, H * (.45 + yo)); c.rotate(-.2); c.fillStyle = col; c.globalAlpha = .9; c.fillRect(-w / 2 - (1 - p) * w * 1.2 + q * w * 1.2, -30, w, 60); c.restore(); });
   const a = back((l - .2) / .8); c.save(); c.translate(W / 2, H * .43); c.scale(a, a);
   c.strokeStyle = G; c.lineWidth = 8; c.beginPath(); c.arc(0, 0, 210, 0, 7); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 186, 0, 7); c.stroke(); c.restore();
   T(c, 'LEARN WITH', W / 2, H * .43 - 40, 40, C, ease((l - .5) / .5)); T(c, 'HARIS', W / 2, H * .43 + 40, 96, G, ease((l - .7) / .5));
@@ -461,6 +468,79 @@ const SCN = {
  },
 };
 
+// ---------- style layer: watercolour paper, impasto peaks, ink-brush wipes, Vox-style camera on every beat ----------
+const mk = (w, h) => { const e = document.createElement('canvas'); e.width = w; e.height = h; return e; };
+function paperTex(W, H) {                              // watercolour paper: grain, fibres, soft pigment pools, deckled edge
+  const e = mk(W, H), c = e.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  const im = c.getImageData(0, 0, W, H), d = im.data; for (let p = 0; p < d.length; p += 4) { const v = 238 + rnd() * 17; d[p] = v; d[p + 1] = v - 2; d[p + 2] = v - 7; } c.putImageData(im, 0, 0);
+  for (let k = 0; k < 26; k++) { const px = rnd() * W, py = rnd() * H, r = 90 + rnd() * 300, g = c.createRadialGradient(px, py, r * .2, px, py, r);
+    g.addColorStop(0, `rgba(${150 + rnd() * 60},${130 + rnd() * 50},${100 + rnd() * 60},.10)`); g.addColorStop(.85, 'rgba(120,100,80,.16)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(px - r, py - r, r * 2, r * 2); }
+  c.strokeStyle = 'rgba(120,100,80,.07)'; c.lineWidth = 1; for (let k = 0; k < 500; k++) { const px = rnd() * W, py = rnd() * H, a = rnd() * 7; c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + 10, py + 6, px + Math.cos(a) * 26, py + Math.sin(a) * 26); c.stroke(); }
+  const v = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .42, W / 2, H / 2, Math.max(W, H) * .72); v.addColorStop(0, 'rgba(255,255,255,0)'); v.addColorStop(1, 'rgba(90,70,50,.55)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  return e;
+}
+function impastoTex(W, H) {                            // thick oil strokes: light ridges and dark troughs, used with 'overlay'
+  const e = mk(W, H), c = e.getContext('2d'); c.fillStyle = 'rgb(128,128,128)'; c.fillRect(0, 0, W, H); c.lineCap = 'round';
+  for (let k = 0; k < 2600; k++) { const px = rnd() * W, py = rnd() * H, a = -.5 + rnd() * .5 + (py / H - .5) * .6, len = 24 + rnd() * 60, w = 6 + rnd() * 14;
+    c.lineWidth = w; c.strokeStyle = `rgba(${rnd() < .5 ? '255,255,255' : '0,0,0'},${.10 + rnd() * .12})`; c.beginPath(); c.moveTo(px, py); c.lineTo(px + Math.cos(a) * len, py + Math.sin(a) * len); c.stroke();
+    c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.moveTo(px, py - w * .3); c.lineTo(px + Math.cos(a) * len, py + Math.sin(a) * len - w * .3); c.stroke(); }
+  return e;
+}
+let PAPER, PAPERF, IMP, IMPF, TMP, TMPF, MSK, MSKF;
+const IMPASTO = new Set(['trumpet1', 'cosmos', 'void', 'siraat', 'ph']);
+const DUST = Array.from({ length: 70 }, () => [rnd(), rnd(), rnd(), rnd()]);
+function finish(c, W, H, g, t) {                       // texture + drifting dust, drawn over a finished scene
+  const im = IMPASTO.has(g.scene), wide = W > 1500;
+  c.save();
+  for (const p of DUST) { const yy = ((p[1] - (t * (.012 + p[2] * .02))) % 1 + 1) % 1, xx = p[0] + Math.sin(t * .5 + p[3] * 9) * .01;
+    c.globalAlpha = .18 + .22 * Math.abs(Math.sin(t * .8 + p[3] * 7)); c.fillStyle = im ? '#ffcf8a' : '#f6e3a8'; c.beginPath(); c.arc(xx * W, yy * H, 1.2 + p[2] * 2.6, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+  // two pigment blooms that drift slowly across the paper
+  c.globalCompositeOperation = 'soft-light';
+  for (let k = 0; k < 2; k++) { const px = W * (.3 + .4 * k + .12 * Math.sin(t * .11 + k * 2)), py = H * (.4 + .2 * Math.cos(t * .09 + k)), r = 420;
+    const gg = c.createRadialGradient(px, py, 0, px, py, r); gg.addColorStop(0, k ? 'rgba(200,64,42,.35)' : 'rgba(226,184,79,.38)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gg; c.fillRect(px - r, py - r, 2 * r, 2 * r); }
+  c.globalCompositeOperation = 'multiply'; c.globalAlpha = .62; c.drawImage(wide ? PAPERF : PAPER, 0, 0);
+  if (im) { c.globalCompositeOperation = 'overlay'; c.globalAlpha = .55; c.drawImage(wide ? IMPF : IMP, 0, 0); }
+  c.restore();
+}
+function brush(m, W, H, p) {                           // ink-wash brush wipe mask: seven ragged strokes sweeping left to right
+  const c = m.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.fillStyle = '#000';
+  const n = 7, bh = H / n;
+  for (let b = 0; b < n; b++) {
+    const xe = (p * 1.45 - (b % 2 ? .1 : 0) - Math.abs(b - 3) * .04) * W, y0 = b * bh - bh * .35, y1 = (b + 1) * bh + bh * .35;
+    if (xe <= 0) continue; c.beginPath(); c.moveTo(-20, y0);
+    for (let s = 0; s <= 14; s++) { const yy = lerp(y0, y1, s / 14); c.lineTo(xe + Math.sin(b * 7.3 + s * 1.9) * 38 + Math.sin(s * 5.1 + b) * 16, yy); }
+    c.lineTo(-20, y1); c.closePath(); c.fill();
+    for (let s = 0; s < 5; s++) { const yy = lerp(y0 + 10, y1 - 10, (s + .5) / 5); c.fillRect(xe - 60, yy, 60 + 70 * Math.abs(Math.sin(b * 3 + s * 2.3)), 3); }   // bristle streaks
+  }
+}
+// camera: each beat eases to a new framing (punch-in / drift left / drift right), with a slow push between beats
+const SHOTS = [[1.0, 0, 0], [1.06, -.02, .022], [1.045, .018, .016], [1.065, 0, .028], [1.04, -.016, .014], [1.055, .02, .02]];   // offsets lean down so top titles stay clear of the chapter pills
+function cam(g, t, W, H) {
+  const b = g.beats || []; let n = 0; while (n < b.length && t >= b[n]) n++;
+  const sh = k => SHOTS[(k * 2 + g.li) % SHOTS.length], from = sh(Math.max(0, n - 1)), to = sh(n), t0 = n ? b[n - 1] : g.start, e = ease((t - t0) / .7);
+  const amp = W > 1500 ? .45 : 1, push = 1 + .004 * Math.min(4, t - t0);
+  const s = (1 + (lerp(from[0], to[0], e) - 1) * amp) * push, ox = lerp(from[1], to[1], e) * amp, oy = lerp(from[2], to[2], e) * amp;
+  return [s, ox * W, oy * H];
+}
+function computeBeats() {                              // every timed reveal in a scene is a beat; gaps over 2.6 s get a camera beat on a spoken word
+  const oc = mk(1920, 953).getContext('2d'), words = LN.flatMap(l => (l.wts || []).map(w => w[1]));
+  GROUPS.forEach(g => {
+    REC = []; const W = FULL.has(g.scene) ? 1920 : 1340;
+    try { SCN[g.scene](oc, W, 953, g.end - .05, g.end - .05 - g.start); } catch (e) { }
+    LN.forEach((l, i) => { if (i >= g.li && l.scene === g.scene && LN.slice(g.li, i + 1).every(m => m.scene === g.scene)) { REC.push(l.start); if (l.q) REC.push(wt(i, l.q.slice(0, 12))); } });
+    let b = [...new Set(REC.map(v => +v.toFixed(2)))].filter(v => v > g.start + .4 && v < g.end - .4).sort((p, q) => p - q);
+    const m = []; b.forEach(v => { if (!m.length || v - m[m.length - 1] > .9) m.push(v); });
+    const out = []; let prev = g.start;
+    for (const v of [...m, g.end]) {
+      while (v - prev > 2.6) { const cand = words.filter(w => w > prev + 1.3 && w < v - 1.1); const pick = cand.length ? cand.reduce((p, q) => Math.abs(q - prev - 2) < Math.abs(p - prev - 2) ? q : p) : prev + 2.2; out.push(pick); prev = pick; }
+      if (v < g.end) out.push(v); prev = v;
+    }
+    g.beats = out;
+  });
+  REC = null;
+}
+
 // ---------- timeline ----------
 let QSPANS = [], CAPS = [], NOTEAT = [], NOFF = [];
 function build() {
@@ -468,11 +548,17 @@ function build() {
   LN.forEach((l, i) => { if (!i || LN[i - 1].scene !== l.scene) GROUPS.push({ scene: l.scene, start: i ? (LN[i - 1].end + l.start) / 2 : 0, li: i }); });
   GROUPS.forEach((g, k) => g.end = k + 1 < GROUPS.length ? GROUPS[k + 1].start : D.duration + 5);
   // captions: words before any quote, chunked
+  // captions: words before any quote, chunked; each word keeps the time it is spoken (karaoke + marker)
   LN.forEach((l, i) => {
     const qi = l.text.indexOf('"'), sp = qi < 0 ? l.text : l.text.slice(0, qi).trim(); if (!sp) return;
-    const words = sp.split(' '); let chunk = [], from = 0;
-    const flush = () => { if (!chunk.length) return; const s = chunk.join(' '), a = l.text.indexOf(s, from); CAPS.push([l.start + (l.end - l.start) * a / l.text.length, l.start + (l.end - l.start) * (a + s.length) / l.text.length + .25, s]); from = a + s.length; chunk = []; };
-    words.forEach(w => { chunk.push(w); if (chunk.join(' ').length > 46 || /[.,:;?!]$/.test(w) && chunk.join(' ').length > 22) flush(); }); flush();
+    let chunk = [], pos = 0;
+    const flush = () => { if (!chunk.length) return; const last = chunk[chunk.length - 1]; CAPS.push([chunk[0].at - .08, last.at + .9, chunk]); chunk = []; };
+    sp.split(' ').forEach((w, n, arr) => {
+      const k = l.text.indexOf(w, pos); pos = k + w.length;
+      const bare = w.replace(/[^A-Za-z'-]/g, ''), key = bare.length >= 9 || (n > 0 && /^[A-Z]/.test(bare) && !/[.?!:]$/.test(arr[n - 1]));
+      chunk.push({ w, at: tc(i, k), key }); const len = chunk.map(c2 => c2.w).join(' ').length;
+      if (len > 40 || /[.,:;?!]$/.test(w) && len > 20) flush();
+    }); flush();
   });
   for (let k = 0; k < CAPS.length - 1; k++) CAPS[k][1] = Math.min(CAPS[k][1], CAPS[k + 1][0]);
   // quotes
@@ -502,7 +588,10 @@ function setQuote(t) {
     qq.innerHTML = html;
   }
   const l = LN[Q.i], qs = l.text.indexOf(Q.q.slice(0, 12));
-  qe.querySelectorAll('.q span').forEach(s => { const at = l.start + (l.end - l.start) * (qs + +s.dataset.p) / l.text.length; s.classList.toggle('on', t >= at - .05); if (s.classList.contains('k')) s.classList.toggle('hl', t >= at - .05); });
+  let cur = null;
+  qe.querySelectorAll('.q span').forEach(s => { const at = tc(Q.i, qs + +s.dataset.p), on = t >= at - .05; s.classList.toggle('on', on); if (s.classList.contains('k')) s.classList.toggle('hl', on); if (on) cur = [s, at]; s.style.backgroundSize = '0% 100%'; });
+  if (cur && a > .5) cur[0].style.backgroundSize = `${100 * ease((t - cur[1] + .05) / .2)}% 100%`;   // marker swipe under the word being said
+  qe.style.transform = `translate(-50%,-50%) scale(${(.94 + .06 * a) * (1 + .025 * ease((t - Q.from) / Math.max(1, Q.to - Q.from)))}) rotate(${-.4 + .4 * a}deg)`;
 }
 function setNotes(t) {
   let cur = -1; NOTEAT.forEach((a, k) => { if (t >= a) cur = k; });
@@ -511,27 +600,50 @@ function setNotes(t) {
   const prev = cur > 0 ? NOFF[cur - 1] : 0, off = cur >= 0 ? lerp(prev, NOFF[cur], ease((t - NOTEAT[cur]) / .6)) : 0;
   $('nlist').style.transform = `translateY(${-off}px)`;
 }
-function drawGroup(c, W, H, g, t, alpha) { c.save(); c.globalAlpha = alpha; SCN[g.scene](c, W, H, t, t - g.start); c.restore(); }
+function drawGroup(c, W, H, g, t) {
+  const [s, ox, oy] = cam(g, t, W, H);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  c.translate(W / 2 + ox, H / 2 + oy); c.scale(s, s); c.translate(-W / 2, -H / 2); SCN[g.scene](c, W, H, t, t - g.start); c.restore();
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); finish(c, W, H, g, t); c.restore();
+}
+function paint(c, W, H, g, pg, t, tmp, msk) {          // scene, or an ink-brush wipe from the previous scene into this one
+  const k = (t - g.start) / .8;
+  if (!pg || k >= 1) { drawGroup(c, W, H, g, t); return; }
+  drawGroup(c, W, H, pg, t);
+  const p = ease(k), tc2 = tmp.getContext('2d'); tc2.setTransform(1, 0, 0, 1, 0, 0); tc2.globalCompositeOperation = 'source-over'; tc2.clearRect(0, 0, W, H);
+  drawGroup(tc2, W, H, g, t);
+  brush(msk, W, H, Math.min(1, p + .04)); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = .8; c.drawImage(msk, 0, 0); c.restore();   // wet ink ahead of the stroke
+  brush(msk, W, H, p); tc2.save(); tc2.globalCompositeOperation = 'destination-in'; tc2.drawImage(msk, 0, 0); tc2.restore();
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tmp, 0, 0); c.restore();
+}
 window.renderAt = t => {
   const gi = Math.max(0, GROUPS.findIndex(g => t >= g.start && t < g.end)), g = GROUPS[gi], pg = GROUPS[gi - 1];
-  const full = FULL.has(g.scene), k = ease((t - g.start) / .5);
-  const ctxW = full ? [y, 1920, 953] : [x, 1340, 953];
-  if (full) { y.setTransform(1, 0, 0, 1, 0, 0); if (pg && FULL.has(pg.scene) && k < 1) drawGroup(y, 1920, 953, pg, t, 1); drawGroup(y, 1920, 953, g, t, pg && FULL.has(pg.scene) ? k : 1); }
-  else { x.setTransform(1, 0, 0, 1, 0, 0); if (pg && !FULL.has(pg.scene) && k < 1) drawGroup(x, 1340, 953, pg, t, 1); drawGroup(x, 1340, 953, g, t, pg && !FULL.has(pg.scene) ? k : 1); }
+  const full = FULL.has(g.scene), same = pg && FULL.has(pg.scene) === full, k = ease((t - g.start) / .5);
+  if (full) { paint(y, 1920, 953, g, same ? pg : null, t, TMPF, MSKF); if (pg && !same && k < 1) drawGroup(x, 1340, 953, pg, t); }
+  else { paint(x, 1340, 953, g, same ? pg : null, t, TMP, MSK); if (pg && !same && k < 1) drawGroup(y, 1920, 953, pg, t); }
   // full-frame layer fades in/out at the boundaries between full and story scenes
-  let fo = full ? 1 : 0; if (pg && FULL.has(pg.scene) !== full) fo = full ? k : 1 - k;
-  if (!full && pg && FULL.has(pg.scene) && k < 1) { y.setTransform(1, 0, 0, 1, 0, 0); drawGroup(y, 1920, 953, pg, t, 1); }
-  if (full && pg && !FULL.has(pg.scene) && k < 1) { x.setTransform(1, 0, 0, 1, 0, 0); drawGroup(x, 1340, 953, pg, t, 1); }
+  let fo = full ? 1 : 0; if (pg && !same) fo = full ? k : 1 - k;
   fc.style.opacity = fo;
   const sec = LN[Math.max(0, LN.findIndex((l, i) => t < (LN[i + 1] ? LN[i + 1].start : 1e9)))].sec;
   [...$('chap').children].forEach((d, k2) => d.classList.toggle('on', k2 + 1 === sec));
   $('chap').style.opacity = sec >= 1 && sec <= 4 ? 1 : 0;
   const cp = CAPS.find(c2 => t >= c2[0] && t < c2[1]), ce = $('cap');
-  if (cp) { if (ce.textContent !== cp[2]) ce.textContent = cp[2]; ce.style.opacity = 1; } else ce.style.opacity = 0;
+  if (cp) {
+    if (ce.dataset.c !== String(cp[0])) { ce.dataset.c = cp[0]; ce.innerHTML = cp[2].map(w => `<span>${w.w}</span>`).join(' '); }
+    const sp = ce.children; let cur = -1; cp[2].forEach((w, n) => { if (t >= w.at - .04) cur = n; });
+    cp[2].forEach((w, n) => { const s = sp[n], said = n <= cur, m = n === cur ? ease((t - w.at + .04) / .16) : 0;
+      s.style.opacity = said ? 1 : .42; s.style.color = n === cur ? '#0e1d4a' : said && w.key ? '#e2b84f' : '#f4ead2';
+      s.style.backgroundSize = `${m * 100}% 100%`; });
+    const a = ease((t - cp[0]) / .18) * (1 - ease((t - cp[1] + .15) / .15));
+    ce.style.opacity = a; ce.style.transform = `translateX(-50%) translateY(${(1 - a) * 18}px)`;
+  } else ce.style.opacity = 0;
   if (full) { ce.style.opacity = 0; }
   setQuote(t); setNotes(t);
 };
 window.ready = Promise.all([fetch('timing.json').then(r => r.json()).then(j => D = j), document.fonts.load('700 30px Cinzel'), document.fonts.load('70px Bebas'), document.fonts.load('700 80px Amiri', 'الآخرة برزخ تقوى منكر نكير يوم القيامة ﷺ')])
-  .then(() => { build(); renderAt(0); });
+  .then(() => {
+    build(); PAPER = paperTex(1340, 953); PAPERF = paperTex(1920, 953); IMP = impastoTex(1340, 953); IMPF = impastoTex(1920, 953);
+    TMP = mk(1340, 953); TMPF = mk(1920, 953); MSK = mk(1340, 953); MSKF = mk(1920, 953); computeBeats(); window.GROUPS = GROUPS; renderAt(0);
+  });
 }
 </script></body></html>
