@@ -71,7 +71,8 @@ window.renderAt = function (t) {
   const cx = CX + dx, cy = CY + dy;
   wd.style.transform = `translate(${(CX - cx * sc + ox).toFixed(2)}px,${(CY - cy * sc + oy).toFixed(2)}px) scale(${sc.toFixed(5)})`;
   const vx = Math.abs((ox - pox) - (dx - pdx) * sc), vy = Math.abs((oy - poy) - (dy - pdy) * sc), bx = Math.min(vx * .4, 40), by = Math.min(vy * .4, 40);
-  if (bx > .8 || by > .8) { document.getElementById('mbg').setAttribute('stdDeviation', `${bx.toFixed(1)} ${by.toFixed(1)}`); wd.style.filter = 'url(#mb)'; } else wd.style.filter = 'none';
+  if (bx > 4 || by > 4) {   // motion blur only on whips, never on gentle in-scene reframes
+    document.getElementById('mbg').setAttribute('stdDeviation', `${bx.toFixed(1)} ${by.toFixed(1)}`); wd.style.filter = 'url(#mb)'; } else wd.style.filter = 'none';
   document.getElementById('cap').innerHTML = caption(t, !!q);
   notes(t); grain(t);
 };
