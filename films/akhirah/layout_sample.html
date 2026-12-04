@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Akhirah layout sample</title>
+<style>
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+@font-face{font-family:Amiri;src:url(vendor/amiri-arabic-700-normal.woff2)}
+@font-face{font-family:Bebas;src:url(vendor/bebas-neue-latin-400-normal.woff2)}
+:root{--n:#0e1d4a;--l:#1b3a86;--g:#e2b84f;--c:#f4ead2;--e:#1b7a5a;--v:#c8402a}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--n);font-family:Georgia,serif;color:var(--c)}
+#top{position:absolute;left:0;right:0;top:0;height:72px;background:#081232;display:flex;align-items:center;justify-content:space-between;padding:0 36px;box-sizing:border-box;border-bottom:3px solid var(--g)}
+#top .l{font:700 24px Cinzel;letter-spacing:3px;color:var(--g)}
+#top .l span{color:var(--c)}
+#top .r{display:flex;gap:12px}
+#top .r div{font:700 18px Cinzel;letter-spacing:2px;padding:8px 16px;border-radius:8px}
+#stage{position:absolute;left:0;top:75px;width:1340px;height:957px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#22449a,#0b1840)}
+#chap{position:absolute;left:28px;top:22px;display:flex;gap:10px}
+#chap div{font:700 15px Cinzel;letter-spacing:2px;padding:7px 16px;border-radius:20px;background:rgba(244,234,210,.15)}
+#chap .on{background:var(--g);color:var(--n)}
+#cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:12px 26px;border-radius:8px;font:30px Georgia;white-space:nowrap}
+#cap b{color:var(--g);font-weight:normal}
+#notes{position:absolute;right:0;top:75px;width:580px;height:957px;background:var(--c);color:var(--n);box-sizing:border-box;padding:30px 34px;border-left:6px solid var(--g)}
+#notes h2{margin:0;font:700 22px Cinzel;letter-spacing:3px;color:var(--v)}
+#notes h3{margin:2px 0 18px;font:700 26px/1.25 Cinzel;color:var(--n)}
+.sec{font:700 19px Cinzel;letter-spacing:1.5px;margin:16px 0 6px;color:var(--l)}
+.pt{font:22px/1.35 Georgia;padding:5px 12px 5px 30px;position:relative;border-radius:6px}
+.pt:before{content:"";position:absolute;left:12px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--g)}
+.pt.now{background:var(--g);font-weight:bold}
+.pt.now:before{background:var(--n)}
+.pt.next{opacity:.0}
+#brand{position:absolute;left:0;right:0;bottom:0;height:48px;background:#081232;display:flex;align-items:center;gap:46px;padding:0 36px;font:700 19px Cinzel;letter-spacing:1.5px;border-top:2px solid var(--g)}
+#brand i{font-style:normal;color:var(--g);margin-right:8px}
+</style></head><body>
+<div id="top"><div class="l">ISLAMIYAT <span>· PAPER 2 ·</span> ARTICLES OF FAITH</div>
+<div class="r"><div style="background:var(--e)">O LEVEL 2058</div><div style="background:var(--v)">IGCSE 0493</div></div></div>
+
+<div id="stage">
+  <div id="chap"><div>1 INTRODUCTION</div><div class="on">2 BARZAKH</div><div>3 RESURRECTION</div><div>4 LAST DAY</div></div>
+  <svg width="1340" height="957" style="position:absolute;left:0;top:0">
+    <defs><linearGradient id="veil" x1="0" x2="1"><stop offset="0" stop-color="rgba(244,234,210,0)"/><stop offset=".5" stop-color="rgba(244,234,210,.28)"/><stop offset="1" stop-color="rgba(244,234,210,0)"/></linearGradient></defs>
+    <rect x="0" y="120" width="1340" height="300" fill="url(#veil)"/>
+    <text x="400" y="290" fill="#e2b84f" font-family="Amiri" font-size="130" text-anchor="middle">منكر</text>
+    <text x="940" y="290" fill="#e2b84f" font-family="Amiri" font-size="130" text-anchor="middle">نكير</text>
+    <text x="400" y="345" fill="#f4ead2" font-family="Cinzel" font-size="34" text-anchor="middle" letter-spacing="6">MUNKAR</text>
+    <text x="940" y="345" fill="#f4ead2" font-family="Cinzel" font-size="34" text-anchor="middle" letter-spacing="6">NAKIR</text>
+    <g font-family="Cinzel" font-size="30" text-anchor="middle" fill="#f4ead2">
+      <rect x="80" y="470" width="370" height="170" rx="18" fill="#1b7a5a"/><text x="265" y="545">WHO IS</text><text x="265" y="585">YOUR LORD?</text>
+      <rect x="485" y="470" width="370" height="170" rx="18" fill="#0e1d4a" stroke="#e2b84f" stroke-width="4" transform="rotate(2 670 555)"/><text x="670" y="545">WHAT IS YOUR</text><text x="670" y="585">RELIGION?</text>
+      <rect x="890" y="470" width="370" height="170" rx="18" fill="#c8402a" transform="rotate(-2 1075 555)"/><text x="1075" y="545">WHO IS THIS</text><text x="1075" y="585">MAN? <tspan font-family="Amiri">ﷺ</tspan></text>
+    </g>
+    <g fill="#2a2a48"><ellipse cx="200" cy="790" rx="120" ry="26"/><ellipse cx="520" cy="805" rx="120" ry="26"/><ellipse cx="840" cy="795" rx="120" ry="26"/><ellipse cx="1160" cy="808" rx="120" ry="26"/></g>
+  </svg>
+  <div id="cap">Two angels, <b>Munkar and Nakir</b>, will question the dead.</div>
+</div>
+
+<div id="notes">
+  <h2>NOTES OUTLINE</h2>
+  <h3>Life after Death &amp; the Day of Judgement</h3>
+  <div class="sec">1 · INTRODUCTION</div>
+  <div class="pt">Article of faith: Yawm al-Qiyamah &amp; al-Akhirah</div>
+  <div class="pt">Iman-e-Mufassal: faith incomplete without it</div>
+  <div class="pt">Belief is an act of piety (taqwa)</div>
+  <div class="pt">World temporary, a test; account to Allah</div>
+  <div class="sec">2 · LESSER JUDGEMENT</div>
+  <div class="pt">Death → Barzakh (2nd phase of life)</div>
+  <div class="pt now">Munkar &amp; Nakir ask 3 questions</div>
+  <div class="pt next">Souls wait in Barzakh till Judgement</div>
+</div>
+
+<div id="brand"><span><i>▶</i>Learn with Haris</span><span style="font:bold 21px Georgia;letter-spacing:.5px"><i>◉</i>@learnwithHY</span><span><i>✆</i>0327 505 9815</span></div>
+</body></html>
