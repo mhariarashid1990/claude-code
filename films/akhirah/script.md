@@ -182,9 +182,10 @@ No people, faces, prophets or angels are shown, and nothing represents Allah. Th
 
 ## Branding (confirmed by the teacher)
 
-- YouTube: Learn with Haris
-- Instagram: @learnwithHY (H and Y capital, no spaces, no full stop)
-- WhatsApp: 0327 505 9815
+- YouTube: Learn with Haris (@learnwithHY) — bottom-left corner
+- Instagram: @MuhammadHarisRashid — bottom-right corner
+- WhatsApp: 0327 505 9815 — top-right corner
+- Topic header with O Level 2058 / IGCSE 0493 badges — top-left corner
 - Rule: everything inside inverted commas (Quran verses, Ahadith, Iman-e-Mufassal) stays word for word as the teacher wrote it.
 
 ## On-screen layout (every frame of the story)
@@ -192,7 +193,7 @@ No people, faces, prophets or angels are shown, and nothing represents Allah. Th
 - Top header: ISLAMIYAT · PAPER 2 · ARTICLES OF FAITH, with badges O LEVEL 2058 and IGCSE 0493.
 - Left (about 70%): the animated scene, chapter tracker, captions.
 - Right (about 30%): NOTES OUTLINE panel. Each point appears as it is spoken; the current point is highlighted in gold; earlier points stay for copying.
-- Bottom bar: Learn with Haris · @learnwithHY · 0327 505 9815.
+- Branding in separate corners: YouTube bottom-left, Instagram bottom-right, WhatsApp top-right.
 
 ## Notes outline (appears point by point in the right panel)
 
