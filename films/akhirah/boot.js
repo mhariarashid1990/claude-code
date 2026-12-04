@@ -1,5 +1,5 @@
 // Akhirah v2 boot: loads timing, builds scene windows, Vox camera, quote cards, captions, notes; exposes ready/renderAt.
-let BND = [], BEATS = [], SHOTS = [[1.0, 0, 0], [1.05, -22, 18], [1.035, 20, 12], [1.06, 0, 24], [1.03, -16, 10], [1.05, 18, 20]];
+let BND = [], BEATS = [], SHOTS = [[1.0, 0, 0], [1.035, -14, 12], [1.025, 14, 8], [1.04, 0, 14], [1.02, -10, 6], [1.035, 12, 12]];
 function sceneAt(t) { let k = 0; for (let i = 0; i < BND.length; i++) if (t >= BND[i]) k = i; return k; }
 function drawScene(k, t) {
   const id = SCENES[k][0]; HT = []; UID = 0; srand(1000 + k * 77);
@@ -49,7 +49,7 @@ function shotAt(t, k) { const bs = BEATS[k]; let j = -1; for (let q = 0; q < bs.
   return [lerp(P[0], A[0], u), lerp(P[1], A[1], u), lerp(P[2], A[2], u)]; }
 function camAt(t) {
   const k = sceneAt(t), a = BND[k], b = k + 1 < BND.length ? BND[k + 1] : DUR;
-  let [sc, dx, dy] = shotAt(t, k); sc *= 1 + .035 * cl((t - a) / Math.max(1, b - a));            // slow push through the scene
+  let [sc, dx, dy] = shotAt(t, k); sc *= 1 + .025 * cl((t - a) / Math.max(1, b - a));            // slow push through the scene
   for (const ti of IMPS) { const d = t - ti; if (d > -.06 && d < 1.2) sc *= 1 + .04 * (d < 0 ? (d + .06) / .06 : Math.exp(-d * 4.5)); }
   dx += Math.sin(t * .7) * 4; dy += Math.cos(t * .5) * 3;                                          // hand-held drift
   // whip between scenes: out over .22 s, in over .3 s, direction alternates (every third is vertical)

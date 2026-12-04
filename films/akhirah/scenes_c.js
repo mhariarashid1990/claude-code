@@ -90,7 +90,7 @@ DRAW.atom = t => {
   o += SCL(cx, cy, tilt, su);
   const drop = (a, side, col, grad, lab, lx) => { if (t < a - .1) return ''; const [px, py] = pan(cx, cy, tilt, side); const k = io(cl((t - a) / .45)), y = lerp(110, py - 12, k);
     return `<circle cx="${px}" cy="${y}" r="34" fill="url(#${grad})"/><circle cx="${px}" cy="${y}" r="9" fill="${col}" filter="url(#glow)"/>` + (k >= 1 ? CALL(t, a + .45, px, py - 12, lx, 170, lab, 'start', 24) : ''); };
-  o += drop(sg, -1, '#3fbf8a', 'gg', 'SLIGHTEST GOOD', 470) + drop(sb, 1, '#ff4040', 'rg', 'SLIGHTEST BAD', 1000);
+  o += drop(sg, -1, '#3fbf8a', 'gg', 'SLIGHTEST GOOD', 470) + drop(sb, 1, '#ff4040', 'rg', 'SLIGHTEST BAD', 900);
   o += G(pr(t, me, .35), `<g filter="url(#rglow)">${T(CX, 820, 'MEASURED', 74, 900)}</g>`, { pop: 1, y: 0 });
   return o;
 };
@@ -141,14 +141,14 @@ DRAW.siraat = t => {
   o += AR(t, si, CX, 210, 'الصراط', 140) + TX(t, si + .3, CX, 280, 'SIRAAT', 28, 800, '#fff', 'middle', 'letter-spacing="10"');
   // the line becomes a hair-thin bridge
   const bu = pr(t, br, .8), thin = lerp(5, 1.1, pr(t, th, .8));
-  if (bu) o += `<path d="M40 470 L${40 + 1260 * bu} 470" stroke="#fff" stroke-width="${thin}" filter="url(#glow)"/>` + NODE(40, 470, 8);
+  if (bu) o += `<rect x="40" y="${470 - 14 - thin / 2}" width="${1260 * bu}" height="28" fill="url(#wg)" opacity=".35"/><rect x="40" y="${470 - thin / 2}" width="${1260 * bu}" height="${thin}" fill="#fff"/>` + NODE(40, 470, 8);
   o += G(hu, T(130, 800, 'HELL', 30, 900, '#ff6a6a', 'middle', 'letter-spacing="6"')) + G(pu, T(1200, 420, 'PARADISE', 26, 900, '#3fbf8a', 'middle', 'letter-spacing="5"'));
   o += CALL(t, th, 420, 470, 250, 610, 'THINNER THAN A HAIR', 'start', 24) + CALL(t, sh, 880, 470, 760, 610, 'SHARPER THAN A SWORD', 'start', 24);
   // line 38: the pious cross; lightning streak; sinners slip and fall
   if (t > pi) { srand(99); for (let i = 0; i < 6; i++) { const q = ((t - pi) * (.12 + rnd() * .1) + i / 6) % 1; o += DOT(40 + q * 1260, 470, 3.5); } }
-  o += SX(t, pi, CX, 380, 'the pious cross', 44, '#fff');
-  if (t > li - .05 && t < li + .7) { const k = cl((t - li) / .35); o += `<line x1="${40 + 1260 * Math.max(0, k - .35)}" y1="470" x2="${40 + 1260 * k}" y2="470" stroke="#fff" stroke-width="7" filter="url(#glow)" opacity="${1 - cl((t - li - .35) / .35)}"/>`; }
-  o += G(pr(t, li, .35), T(CX, 330, 'AS FAST AS LIGHTNING', 34, 900, '#fff', 'middle', 'letter-spacing="4"'), { pop: 1 });
+  o += DIM(1 - pr(t, li - .2, .3), SX(t, pi, CX, 380, 'the pious cross', 44, '#fff'));
+  if (t > li - .05 && t < li + .7) { const k = cl((t - li) / .35); const x0 = 40 + 1260 * Math.max(0, k - .35), op = 1 - cl((t - li - .35) / .35); o += `<rect x="${x0}" y="452" width="${1260 * k + 40 - x0}" height="36" rx="18" fill="url(#wg)" opacity="${op}"/><rect x="${x0}" y="466" width="${1260 * k + 40 - x0}" height="8" rx="4" fill="#fff" opacity="${op}"/>`; }
+  o += G(pr(t, li, .35), T(CX, 385, 'AS FAST AS LIGHTNING', 38, 900, '#fff', 'middle', 'letter-spacing="4"'), { pop: 1 });
   if (t > sl - .1) { srand(17); for (let i = 0; i < 8; i++) { const x = 300 + rnd() * 700, d = t - sl - i * .12; if (d > 0) { const y = 470 + 400 * d * d; if (y < 860) o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#ff6a3a" filter="url(#glow)"/>`; } } }
   o += G(pr(t, fa, .4), T(CX, 720, 'THE SINNERS SLIP AND FALL', 28, 800, '#ff6a6a', 'middle', 'letter-spacing="4"'));
   snd('pop', sl, .5);
@@ -180,10 +180,10 @@ DRAW.pp = t => {
   const a0 = s(42), hr = w(42, 'Here they are'), c43 = s(43), c44 = s(44), c45 = s(45), wr = w(46, 'Write this one answer'), cv = w(46, 'covered');
   imp(cv);
   let o = '';
-  const chips = ['M/J 2018 · 2058/22 · Q4a', 'O/N 2018 · 2058/21 · Q5a', 'O/N 2022 · 0493/22 · Q5a', 'M/J 2018 · 2058/22 · SIX ARTICLES'];
+  const chips = ['M/J 2018 · 2058/22 · Q4a', 'O/N 2018 · 2058/21 · Q5a', 'O/N 2022 · 0493/22 · Q5a', 'M/J 2018 · 2058/22 · SIX ARTICLES OF FAITH'];
   const done = [0, c44 + 1.5, s(45), w(45, 'teach') + .4];
-  chips.forEach((c, i) => { const x = 50 + i * 315; o += CHIP(x, 90, 300, c, pr(t, hr + i * .25, .4), t > wr ? pr(t, wr + i * .15, .3) : 0); snd('pop', hr + i * .25, .4); });
-  o += TX(t, a0, CX, 190, 'ONE ANSWER COVERS THEM ALL', 22, 800, '#8d8890', 'middle', 'letter-spacing="6"');
+  chips.forEach((c, i) => { const x = 160 + (i % 2) * 530, y = 86 + Math.floor(i / 2) * 56; o += CHIP(x, y, 490, c, pr(t, hr + i * .25, .4), t > wr ? pr(t, wr + i * .15, .3) : 0); snd('pop', hr + i * .25, .4); });
+  o += TX(t, a0, CX, 232, 'ONE ANSWER COVERS THEM ALL', 22, 800, '#8d8890', 'middle', 'letter-spacing="6"');
   // typed wording cards: the active one is big; earlier ones shrink aside with a tick
   const cards = [[43, 'ALSO ASKED AS', '', 'Write in detail about Muslim belief in Life after Death and the Day of Judgement.'],
     [44, 'OCT/NOV 2022 · <span>0493/22</span> · Q5a', '', 'Give a descriptive account of Muslim belief in life after death and the Day of Judgement.'],
@@ -193,13 +193,13 @@ DRAW.pp = t => {
     const start = s(i) - .2, next = k < 2 ? s(cards[k + 1][0]) - .2 : wr - .2; if (t < start) return;
     const inU = pr(t, start, .45), outU = t > next ? pr(t, next, .5) : 0;
     // big position → small slot at the bottom row
-    const bx = 150, by = 260, sx = 60 + k * 410, sy = 560 + 60 * (1 - fin), sc = lerp(1, .36, outU);
+    const bx = 150, by = 280, sx = 73 + k * 410, sy = 560 + 60 * (1 - fin), sc = lerp(1, .36, outU);
     const x = lerp(bx, sx, outU), y = lerp(by + (1 - inU) * 80, sy, outU);
     const tick = outU > .9 ? `<div style="position:absolute;right:18px;bottom:12px;font:900 54px Inter;color:#3fbf8a">✓</div>` : '';
     PCARD(t, x, y, 1040, [hd, ''], qwords(i, q), 38, tick, `opacity:${inU};transform:scale(${sc.toFixed(4)});transform-origin:0 0`);
   });
   // line 46: link everything into ONE ANSWER
-  if (t > wr - .3) { [195, 605, 1015].forEach((x, k) => { o += LINE(t, wr + k * .15, [[x, 640], [x, 700], [670, 700], [670, 740]], .6); }); }
+  if (t > wr - .3) { [260, 670, 1080].forEach((x, k) => { o += LINE(t, wr + k * .15, [[x, 640], [x, 700], [670, 700], [670, 740]], .6); }); }
   o += BOX(t, wr + .4, 420, 740, 500, 100) + G(pr(t, wr + .5, .4), T(CX, 808, 'ONE ANSWER', 56, 900), { pop: 1 });
   return o;
 };
@@ -217,7 +217,7 @@ DRAW.comment = t => {
   const typed = 'DAY'.slice(0, Math.max(0, Math.min(3, Math.floor((t - da) / .12) + 1)));
   if (t > da - .05) o += T(560, 712, typed, 30, 900, '#111', 'start');
   if (Math.floor(t * 2) % 2 == 0 || t < da) o += `<rect x="${562 + typed.length * 21}" y="684" width="3" height="36" fill="#C00000"/>`;
-  o += SX(t, a0, CX, 110, 'Want this full answer?', 48, '#fff');
+  o += SX(t, a0, 260, 420, 'Want this', 52, '#fff') + SX(t, a0 + .2, 260, 480, 'full answer?', 52, '#fff');
   o += G(pr(t, cd, .4), T(CX, 840, 'COMMENT “DAY”', 44, 900, '#fff', 'middle', 'letter-spacing="4"'), { pop: 1 });
   o += G(pr(t, se, .4), T(1100, 450, "I'll send it", 30, 800, '#fff', 'middle') + T(1100, 490, 'to you', 30, 800, '#fff', 'middle') + `<path d="M1000 470 L870 470" stroke="#fff" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>`);
   return o;

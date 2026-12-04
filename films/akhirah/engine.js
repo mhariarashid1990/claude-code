@@ -63,7 +63,7 @@ function LINE(t, a, pts, d = .7) {
   let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const q = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(q); L += q; }
   const at = k => { let r = k * L; for (let i = 0; i < seg.length; i++) { if (r <= seg[i]) return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r / seg[i], pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r / seg[i]]; r -= seg[i]; } return pts[pts.length - 1]; };
   const dp = u < 1 ? u : ((t - a - d) * .45) % 1, p = at(dp);
-  return `<path d="M${pts.map(p => p.join(',')).join(' L')}" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${(1 - u).toFixed(3)}" filter="url(#glow)"/>` + DOT(p[0], p[1], 5);
+  return `<path d="M${pts.map(p => p.join(',')).join(' L')}" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${(1 - u).toFixed(3)}" filter="url(#glowL)"/>` + DOT(p[0], p[1], 5);
 }
 // dotted callout from (x1,y1) to (x2,y2) with a label at the end
 function CALL(t, a, x1, y1, x2, y2, lab, an = 'start', z = 26) {
@@ -114,6 +114,7 @@ function qwords(i, q) { const tx = LN[i].text, k0 = tx.indexOf(q); const out = [
 const DEFS = `<defs>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="rglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feFlood flood-color="#C00000" flood-opacity=".9"/><feComposite operator="in" in2="SourceAlpha"/><feGaussianBlur stdDeviation="10" result="r"/><feMerge><feMergeNode in="r"/><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glowL" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2140" height="1753"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="soft"><feGaussianBlur stdDeviation="30"/></filter>
 <filter id="brush" x="-20%" y="-30%" width="140%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".6" result="d"/><feGaussianBlur in="d" stdDeviation="16" result="g"/><feColorMatrix in="g" values="1 0 0 0 0  0 .8 0 0 0  0 0 .3 0 0  0 0 0 .55 0" result="g2"/><feMerge><feMergeNode in="g2"/><feMergeNode in="d"/></feMerge></filter>
 <radialGradient id="rg"><stop offset="0" stop-color="#C00000" stop-opacity=".55"/><stop offset="1" stop-color="#C00000" stop-opacity="0"/></radialGradient>
