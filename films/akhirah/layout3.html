@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Akhirah: YouTube layout sample (opener, story mode with slim rail, Pause and write)</title>
+<style>
+@font-face{font-family:Amiri;src:url(vendor/amiri-arabic-700-normal.woff2)}
+@font-face{font-family:ISerif;font-style:italic;src:url(vendor/instrument-serif-latin-400-italic.woff2)}
+:root{--red:#C00000;--w:#f4f1ec;--m:#8d8890;--gold:#e2b84f}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b0a0c;font-family:Inter,sans-serif;color:var(--w)}
+/* story mode: the film stage scaled up to full height (80% of the width), slim notes rail on the right */
+#stage{position:absolute;left:0;top:0;width:1340px;height:953px;overflow:hidden;background:#0b0a0c;transform:scale(1.13326);transform-origin:0 0}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(192,0,0,.13),transparent 60%),radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px) 0 0/26px 26px}
+#world{position:absolute;left:0;top:0;width:1340px;height:953px;transform-origin:0 0}
+#world>svg{position:absolute;left:0;top:0;overflow:visible}
+#grain,#vig{position:absolute;inset:0;pointer-events:none}
+#grain{width:1340px;height:953px;opacity:.08;mix-blend-mode:screen}
+#vig{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+#cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font:700 31px Inter;white-space:nowrap;text-shadow:0 2px 12px #000,0 0 3px #000;z-index:3}
+#cap span{padding:0 5px;border-radius:5px;margin:0 1px} #cap .k{background:var(--red)} #cap .f{opacity:.45}
+.card{position:absolute;background:#f1ece3;border-radius:16px;color:#141217;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.card .hd{height:54px;background:#1a181d;border-radius:16px 16px 0 0;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:800 18px Inter;letter-spacing:3px}
+.card .q{padding:30px 36px 24px;font:600 38px/1.5 Inter}
+.wd{display:inline-block;margin-right:10px;padding:0 3px;border-radius:4px;background-repeat:no-repeat}
+.qc{position:absolute;left:670px;top:450px;width:1060px;transform:translate(-50%,-50%);background:#141217;border:2px solid rgba(255,255,255,.22);border-radius:18px}
+.qc .qh{font:800 18px Inter;letter-spacing:5px;color:var(--m);padding:30px 44px 0}
+.qc .qt{padding:16px 44px 34px;font:400 42px/1.38 ISerif;font-style:italic;color:#fff}
+/* small corner tag + watermark replace the header and bottom bar */
+#tag{position:absolute;left:30px;top:26px;font:800 17px Inter;letter-spacing:3px;color:#fff;z-index:6;display:flex;gap:10px;align-items:center}
+#tag b{background:var(--red);padding:5px 10px;border-radius:5px;font-weight:800} #tag span{color:var(--m)}
+#wm{position:absolute;left:1380px;bottom:28px;transform:translateX(-100%);font:800 18px Inter;letter-spacing:2px;color:rgba(255,255,255,.55);z-index:6;white-space:nowrap}
+#wm em{font:400 24px ISerif;font-style:italic;color:#fff}
+/* slim rail: only the current chapter, big type */
+#rail{position:absolute;left:1519px;top:0;width:401px;height:1080px;background:#111014;border-left:1px solid #2a2730;box-sizing:border-box;padding:54px 30px}
+#rail .k{font:800 15px Inter;letter-spacing:4px;color:var(--red)}
+#rail .c{font:900 34px/1.12 Inter;margin:12px 0 6px} #rail .c em{font:400 38px ISerif;font-style:italic}
+#rail .n{font:700 15px Inter;letter-spacing:3px;color:var(--m);margin-bottom:26px}
+#rail .p{font:600 25px/1.35 Inter;padding:14px 14px 14px 34px;border-radius:10px;position:relative;margin-bottom:10px;color:#e8e4de}
+#rail .p:before{content:"";position:absolute;left:13px;top:25px;width:9px;height:9px;border-radius:50%;background:#55505a}
+#rail .p.now{background:rgba(192,0,0,.2);box-shadow:inset 4px 0 0 var(--red);color:#fff;font-weight:800}
+#rail .p.now:before{background:var(--red);box-shadow:0 0 10px var(--red)}
+#rail .p.todo{color:transparent} #rail .p.todo:after{content:"";position:absolute;left:34px;right:30px;top:24px;height:10px;border-radius:5px;background:#24212a}
+#rail .ft{position:absolute;left:30px;right:30px;bottom:34px;font:600 15px/1.5 Inter;color:#6d6870}
+/* full-screen layers */
+#open,#pause{position:absolute;inset:0;z-index:10;opacity:0}
+#lbc{position:absolute;inset:0}
+#open .tt{position:absolute;left:0;right:0;top:640px;text-align:center}
+#open .ch{font:800 22px Inter;letter-spacing:10px;color:#ffd98a}
+#open .nm{font:900 120px/1 Inter;letter-spacing:-2px;margin-top:10px;text-shadow:0 6px 40px #000}
+#open .sb{font:400 54px ISerif;font-style:italic;color:#fff;margin-top:6px;text-shadow:0 4px 30px #000}
+#open .ar{position:absolute;left:0;right:0;top:300px;text-align:center;font:700 150px Amiri;color:#ffd98a;text-shadow:0 0 40px rgba(255,200,100,.6)}
+#pause{background:radial-gradient(circle at 30% 30%,rgba(192,0,0,.18),transparent 55%),#0b0a0c}
+#pause .k{position:absolute;left:150px;top:120px;font:800 24px Inter;letter-spacing:8px;color:var(--red)}
+#pause .h{position:absolute;left:150px;top:160px;font:900 86px/1 Inter;letter-spacing:-1px}
+#pause .h em{font:400 96px ISerif;font-style:italic}
+#pause .ls{position:absolute;left:150px;top:330px;width:1150px}
+#pause .ls div{font:700 44px/1.3 Inter;padding:22px 0 22px 70px;border-bottom:1px solid #2a2730;position:relative}
+#pause .ls div b{position:absolute;left:0;top:22px;font:900 40px Inter;color:var(--red)}
+#pause .ring{position:absolute;left:1430px;top:330px;width:300px;height:300px}
+#pause .ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font:900 120px Inter}
+#pause .ring div span{font:800 20px Inter;letter-spacing:6px;color:var(--m);margin-top:6px}
+#pause .ft{position:absolute;left:150px;bottom:90px;font:400 40px ISerif;font-style:italic;color:#cfcac4}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage"><div id="bg"></div><div id="world"></div><canvas id="grain" width="335" height="238"></canvas><div id="vig"></div><div id="cap"></div></div>
+<div id="tag"><b>ISLAMIYAT P2</b><span>2058 · 0493</span></div>
+<div id="wm">Learn with <em>Haris</em></div>
+<div id="rail"><div class="k">NOTES · CHAPTER 2 OF 4</div><div class="c">The <em>lesser</em> Judgement</div><div class="n">BARZAKH</div><div id="pts"></div>
+ <div class="ft">Full outline appears at the end of each chapter: pause and write.</div></div>
+<div id="notes" style="display:none"></div>
+<div id="open"><canvas id="lbc" width="1920" height="1080"></canvas><div class="ar">برزخ</div>
+ <div class="tt"><div class="ch">CHAPTER 2</div><div class="nm">BARZAKH</div><div class="sb">the lesser judgement</div></div></div>
+<div id="pause"><div class="k">PAUSE &amp; WRITE · CHAPTER 2</div><div class="h">The <em>lesser</em> Judgement</div>
+ <div class="ls"><div><b>1</b>Death → Barzakh (2nd phase of life)</div><div><b>2</b>Munkar &amp; Nakir ask 3 questions</div><div><b>3</b>Souls wait in Barzakh till Judgement</div></div>
+ <svg class="ring" viewBox="0 0 300 300"><circle cx="150" cy="150" r="130" fill="none" stroke="#2a2730" stroke-width="14"/><circle id="arc" cx="150" cy="150" r="130" fill="none" stroke="#C00000" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" transform="rotate(-90 150 150)"/></svg>
+ <div class="ring"><div><b id="cnt">4</b><span>SECONDS</span></div></div>
+ <div class="ft">Pause the video and copy these three points.</div></div>
+<script src="engine.js"></script><script src="scenes_a.js"></script><script src="scenes_b.js"></script><script src="scenes_c.js"></script><script src="boot.js"></script>
+<script src="lightbox.js"></script>
+<script>
+// chapter rail: only chapter 2's points; upcoming ones are blank placeholders (structure without spoilers)
+function notes(t) { let o = -1; LN.forEach(l => { if ('o' in l && t >= l.start - .2) o = l.o; });
+  document.getElementById('pts').innerHTML = [4, 5, 6].map(k => `<div class="p ${k == o ? 'now' : k > o ? 'todo' : ''}">${esc(OUTLINE[k][1])}</div>`).join(''); }
+const film = window.renderAt; let LB = null, A = 0, TS = 0, TP = 0;
+window.ready = window.ready.then(() => { LB = makeLightbox(document.getElementById('lbc'), LB_PAL.B, false);
+  A = s(15) - .5; TS = 3.2; TP = e(16) + .35 - A; window.SAMPLE = { A, TS, TP, end: TP + 4.6 }; return true; });
+window.renderAt = function (tau) {
+  const ft = Math.min(A + tau, A + TP);
+  film(ft); notes(ft);
+  // opener: a full-screen paper-cut lightbox, calm (lamp low), slow drift; the camera pushes into its window, then cuts to the story
+  const op = document.getElementById('open'); const ou = tau < TS ? 1 : Math.max(0, 1 - (tau - TS) / .22);
+  op.style.opacity = ou; if (ou > 0) { LB(w(22, 'angel') - 6 + tau * .6);
+    const z = 1 + .05 * tau / TS + (tau > TS ? (tau - TS) * 2.2 : 0); op.style.transform = `scale(${z})`;
+    const tu = Math.min(1, Math.max(0, (tau - .5) / .6)); op.querySelector('.tt').style.cssText = `opacity:${tu};transform:translateY(${(1 - tu) * 30}px)`;
+    const au = Math.min(1, Math.max(0, (tau - .2) / 1)); op.querySelector('.ar').style.cssText = `opacity:${au};clip-path:inset(0 0 0 ${(1 - au) * 100}%)`; }
+  // pause and write: full-screen chapter notes with a countdown
+  const pa = document.getElementById('pause'), pu = Math.max(0, Math.min(1, (tau - TP) / .35)); pa.style.opacity = pu;
+  if (pu > 0) { const left = Math.max(0, 4 - (tau - TP - .4)); document.getElementById('cnt').textContent = Math.ceil(left);
+    document.getElementById('arc').setAttribute('stroke-dashoffset', (1 - left / 4).toFixed(3));
+    [...pa.querySelectorAll('.ls div')].forEach((d, k) => { const u = Math.max(0, Math.min(1, (tau - TP - .2 - k * .25) / .35)); d.style.opacity = u; d.style.transform = `translateX(${(1 - u) * 40}px)`; }); }
+};
+</script></body></html>
