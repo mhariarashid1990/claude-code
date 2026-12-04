@@ -5,10 +5,10 @@ extras: q = the quoted words shown on the quote card (verbatim), o = notes-outli
 L = [
  ("welcome", 0, "Assalamu alaikum, and welcome back!", dict(say="As-salaamu alaykum, and welcome back!")),
  ("title", 0, "In today's episode, we're covering one of the most important topics in Paper 2: Muslim belief in Life after Death and the Day of Judgement.", {}),
- ("hook", 0, "October, November 2022 asked:", dict(say="October, November, twenty twenty-two, asked:")),
+ ("hook", 0, "October November 2022 asked:", dict(say="October November, twenty twenty-two, asked:")),
  ("hook", 0, "\"Give a descriptive account of Muslim belief in life after death and the Day of Judgement.\"", {}),
  ("hook", 0, "Ten marks.", {}),
- ("years", 0, "Learn this one answer, and you've also solved the questions from May, June 2018 and October, November 2018.", dict(say="Learn this one answer, and you've also solved the questions from May, June, twenty eighteen, and October, November, twenty eighteen.")),
+ ("years", 0, "Learn this one answer, and you've also solved the questions from May June 2018 and October November 2018.", dict(say="Learn this one answer, and you've also solved the questions from May June, twenty eighteen, and October, November, twenty eighteen.")),
  ("years", 0, "So let's learn it as a story.", {}),
  # 1 introduction
  ("arch", 1, "Belief in the Day of Resurrection, Yawm al-Qiyamah, and in life after death, al-Akhirah, is an article of faith.", dict(o=0, say="Belief in the Day of Resurrection, Yowm al-Kiyaamah, and in life after death, al-Aakhirah, is an article of faith.")),

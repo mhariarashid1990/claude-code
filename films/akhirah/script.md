@@ -10,7 +10,7 @@ Rule followed: every point of the teacher's answer is kept, in the same order. Q
 
 > Assalamu alaikum, and welcome back! In today's episode, we're covering one of the most important topics in Paper 2: Muslim belief in Life after Death and the Day of Judgement.
 >
-> October, November 2022 asked: "Give a descriptive account of Muslim belief in life after death and the Day of Judgement." Ten marks. Learn this one answer, and you've also solved the questions from May, June 2018 and October, November 2018. So let's learn it as a story.
+> October November 2022 asked: "Give a descriptive account of Muslim belief in life after death and the Day of Judgement." Ten marks. Learn this one answer, and you've also solved the questions from May June 2018 and October November 2018. So let's learn it as a story.
 
 (The separate tracker section is dropped: the hook now names the years.)
 
