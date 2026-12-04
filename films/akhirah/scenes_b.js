@@ -31,7 +31,6 @@
     o += G(pr(t, tr, .5), T(670, 800, 'RESURRECTED', 30, 800, '#cfcac4', 'middle', 'letter-spacing="10"'));
     o += book(670, 430, pr(t, td, .6), cl((t - td) / 2.2));
     o += SX(t, tw, 1040, 520, 'deeds in this world', 40, '#cfcac4');
-    o += CALL(t, tw, 830, 480, 920, 520, '', 'start', 1);
     o += LINE(t, ta, [[670, 425], [670, 300]], .5);
     o += TX(t, tm, 670, 190, 'MASTER OF THE', 60, 900);
     o += SX(t, tj, 670, 275, 'Day of Judgement', 84);
@@ -144,12 +143,11 @@
     if (hot) snd('pop', ta, .5);
     let o = G(cu, `<g style="transform-box:fill-box;transform-origin:center;transform:scale(${br.toFixed(4)})">${cal}</g>`, { pop: 1 });
     o += CALL(t, ta + .2, 840, 380, 1000, 300, 'THE APPOINTED HOUR', 'start', 24);
-    o += SX(t, th, 670, 680, 'and that hour is…', 44, '#cfcac4');
-    o += DIM(1 - pr(t, tk, .25), '');
+    o += DIM(1 - pr(t, tk, .25), SX(t, th, 670, 690, 'and that hour is…', 44, '#cfcac4'));
     o += BOX(t, tk, 320, 640, 700, 110);
     o += TX(t, tk + .1, 670, 715, 'KNOWN ONLY TO ALLAH', 48, 900);
     imp(tk); snd('hit', tk, .6);
-    return o.replace(SX(t, th, 670, 680, 'and that hour is…', 44, '#cfcac4'), t < tk ? SX(t, th, 670, 680, 'and that hour is…', 44, '#cfcac4') : '');
+    return o;
   };
 
   DRAW.israfil = t => {
@@ -203,7 +201,6 @@
         const x = (bx + Math.sin(t * sp * 2 + ph) * 40 + (t - tq) * 12 * sp) % W, y = by + Math.cos(t * sp * 3 + ph) * 25, fl2 = .5 + .5 * Math.sin(t * 9 + ph);
         m += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(4 + fl2 * 3).toFixed(1)}" ry="2.5" fill="#ffe8c0" opacity="${(qu * (.35 + rnd() * .4)).toFixed(2)}"/>`; }
       o += m;
-      if (t > tmo - .5) o += G(pr(t, tmo, .6), '');
       const wu = pr(t, tw, 1); if (wu) for (let i = 0; i < 9; i++) { const y = 650 + i * 22, sh = Math.sin(t * .6 + i) * 60;
         o += `<path d="M0 ${y} C 300 ${y - 40 + sh} 700 ${y + 40 - sh} 1340 ${y - 10}" stroke="#fff" stroke-opacity="${(wu * .12).toFixed(2)}" stroke-width="${10 + i % 3 * 6}" fill="none" filter="url(#soft)"/>`; }
     }
@@ -226,7 +223,6 @@
       o += `<g opacity="${sunU}"><circle cx="670" cy="300" r="${(240 * shr * dim).toFixed(1)}" fill="url(#au)"/><circle cx="670" cy="300" r="${r.toFixed(1)}" fill="#e2b84f" opacity="${dim.toFixed(2)}"/>` +
         `<circle cx="${(670 + 320 * (1 - ec)).toFixed(1)}" cy="292" r="${(r + 2).toFixed(1)}" fill="#0b0a0c" stroke="#e2b84f" stroke-opacity=".5" stroke-width="2"/></g>`; }
     o += TX(t, tcb, 670, 560, 'EVEN THE CELESTIAL BODIES', 30, 800, '#cfcac4', 'middle', 'letter-spacing="6"');
-    o += DIM(1 - pr(t, tst, .3), '') ;
     o += TX(t, tel, 670, 620, 'WILL BE ELIMINATED', 40, 900);
     // crack of light across the sky
     const cu = pr(t, tsk, .5);

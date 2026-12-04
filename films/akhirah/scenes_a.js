@@ -33,8 +33,8 @@ DRAW.hook = t => {
     const pop = (a, inner) => G(pr(t, a - .05, .3), inner, { pop: 1, y: 40, b: 10 });
     date = `<g style="opacity:${dateK.toFixed(3)};transform:translateY(${(-320 * ko).toFixed(1)}px);${ko > .01 ? `filter:blur(${(ko * 12).toFixed(1)}px)` : ''}">` +
       TX(t, d[0] - .3, CX, 175, 'PAST PAPER', 22, 800, '#C00000', 'middle', 'letter-spacing="10"') +
-      pop(d[0], T(CX - 20, 320, 'OCTOBER', 100, 900, '#f4f1ec', 'end')) + pop(d[1], T(CX + 10, 320, 'NOVEMBER', 100, 900, '#f4f1ec', 'start')) +
-      pop(d[2], S(CX, 530, '2022', 210)) + BAR(t, d[2] + .15, 545, 548, 250, 16) +
+      pop(d[0], T(CX - 20, 320, 'OCTOBER', 100, 900, '#f4f1ec', 'end')) + pop(d[0], T(CX + 10, 320, 'NOVEMBER', 100, 900, '#f4f1ec', 'start')) +
+      pop(d[2], S(CX, 530, '2022', 210)) + BAR(t, d[2] + .15, 515, 548, 310, 16) +
       pop(d[3], T(CX, 640, 'ASKED:', 30, 700, '#8d8890', 'middle', 'letter-spacing="8"')) + '</g>';
   }
   // the typed question card
