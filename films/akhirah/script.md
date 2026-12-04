@@ -6,17 +6,17 @@ Rule followed: every point of the teacher's answer is kept, in the same order. Q
 
 ---
 
-## 1. Hook
+## 1. Hook (recommended: option B; A and C below as alternatives)
 
-> When everything you know comes to an end — the sun, the stars, the mountains — what happens to you?
->
-> Today: Muslim belief in Life after Death and the Day of Judgement.
+> If this question comes in your exam tomorrow, can you write ten marks on it? Examiners have asked it three times already, and once more mixed with the other articles of faith. Today, I'll tell you the whole answer as a story: what happens after death, the two trumpets, the Siraat, and the final judgement. And at the end, I'll show you every past paper question it covers.
 
-## 2. Past paper tracker (years only, questions hidden)
+Option A: "This one question has come in your Paper 2 three times, in 2018, again in 2018, and in 2022, and it's worth ten marks every time. In the next few minutes, I'll give you one answer that covers all of them: Muslim belief in Life after Death and the Day of Judgement. Learn it as a story, and you'll never forget it."
 
-> This topic has come up in Paper 2 again and again. On its own, it has been asked three times: May/June 2018, October/November 2018, and October/November 2022 in the IGCSE paper. And it appeared once more, combined with the other articles of faith, in May/June 2018.
->
-> So learn this answer as a story, and you will never forget it.
+Option C: "Three times in Paper 2. Ten marks each time. One answer covers them all. Life after Death and the Day of Judgement. Let's learn it as a story."
+
+## 2. Past paper tracker (years light up on screen; questions hidden)
+
+> Asked in May/June 2018, October/November 2018, October/November 2022, and once more with the other articles in May/June 2018.
 
 ## 3. The answer, as a story
 
