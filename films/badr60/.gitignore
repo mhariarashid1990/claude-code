@@ -1,0 +1,12 @@
+# regenerable render outputs and caches
+__pycache__/
+out/*
+!out/badr_1min.mp4
+!out/badr_1min.srt
+assets/data/
+assets/prep/
+audio/takes/
+audio/lines/
+audio/sfx.wav
+audio/trimmed/
+audio/trimmed/
