@@ -179,3 +179,10 @@ No people, faces, prophets or angels are shown, and nothing represents Allah. Th
 | Siraat | One thin line of light over a dark, red-glowing depth; a lightning streak crosses it |
 | Paradise and Hell | A distant garden with rivers in soft light; a distant fierce red glow. Nothing graphic |
 | Final verse | Gold balance tipping heavier and lighter, then the verse in calligraphy style |
+
+## Branding (confirmed by the teacher)
+
+- YouTube: Learn with Haris
+- Instagram: @learnwithHY (H and Y capital, no spaces, no full stop)
+- WhatsApp: 0327 505 9815
+- Rule: everything inside inverted commas (Quran verses, Ahadith, Iman-e-Mufassal) stays word for word as the teacher wrote it.
