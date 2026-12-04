@@ -6,19 +6,13 @@ Rule followed: every point of the teacher's answer is kept, in the same order. Q
 
 ---
 
-## 1. Hook (recommended: option B; A and C below as alternatives)
+## 1. Hook (quotes the latest past paper question; the 2018 years stamp in beside it)
 
-> If this question comes in your exam tomorrow, can you write ten marks on it? Examiners have asked it three times already, and once more mixed with the other articles of faith. Today, I'll tell you the whole answer as a story: what happens after death, the two trumpets, the Siraat, and the final judgement. And at the end, I'll show you every past paper question it covers.
+> October/November 2022: "Give a descriptive account of Muslim belief in life after death and the Day of Judgement." Ten marks. Learn this one answer, and you've also solved the questions from May/June 2018 and October/November 2018. Let's learn it as a story.
 
-Option A: "This one question has come in your Paper 2 three times, in 2018, again in 2018, and in 2022, and it's worth ten marks every time. In the next few minutes, I'll give you one answer that covers all of them: Muslim belief in Life after Death and the Day of Judgement. Learn it as a story, and you'll never forget it."
+(The separate tracker section is dropped: the hook now names the years.)
 
-Option C: "Three times in Paper 2. Ten marks each time. One answer covers them all. Life after Death and the Day of Judgement. Let's learn it as a story."
-
-## 2. Past paper tracker (years light up on screen; questions hidden)
-
-> Asked in May/June 2018, October/November 2018, October/November 2022, and once more with the other articles in May/June 2018.
-
-## 3. The answer, as a story
+## 2. The answer, as a story
 
 ### Part 1 – Introduction
 
@@ -76,7 +70,7 @@ Option C: "Three times in Paper 2. Ten marks each time. One answer covers them a
 >
 > Paradise and Hell will be the final resting places. The Holy Quran mentions this in the following words: "So the one whose scale of good deeds will be heavier; he will be in a safe life of permanent pleasure; and the one whose scale of good deeds will be lighter; he will be thrown in a bottomless pit; And what do you know what it is! It is a fire blazing fiercely."
 
-## 4. Past paper reveal (each question appears on screen as it is read)
+## 3. Past paper reveal (each question appears on screen as it is read)
 
 > So which questions does this one answer cover?
 >
@@ -90,7 +84,7 @@ Option C: "Three times in Paper 2. Ten marks each time. One answer covers them a
 >
 > Write this one answer well, and you have covered every one of these questions.
 
-## 5. Call to action and end card
+## 4. Call to action and end card
 
 > Want this full answer written out? Comment AKHIRAH, and I'll send it to you.
 >
