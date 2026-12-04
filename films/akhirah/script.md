@@ -10,7 +10,7 @@ Rule followed: every point of the teacher's answer is kept, in the same order. Q
 
 > Assalamu alaikum, and welcome back! In today's episode, we're covering one of the most important topics in Paper 2: Muslim belief in Life after Death and the Day of Judgement.
 >
-> October/November 2022 asked: "Give a descriptive account of Muslim belief in life after death and the Day of Judgement." Ten marks. Learn this one answer, and you've also solved the questions from May/June 2018 and October/November 2018. So let's learn it as a story.
+> October, November 2022 asked: "Give a descriptive account of Muslim belief in life after death and the Day of Judgement." Ten marks. Learn this one answer, and you've also solved the questions from May, June 2018 and October, November 2018. So let's learn it as a story.
 
 (The separate tracker section is dropped: the hook now names the years.)
 
@@ -72,27 +72,27 @@ Rule followed: every point of the teacher's answer is kept, in the same order. Q
 >
 > Paradise and Hell will be the final resting places. The Holy Quran mentions this in the following words: "So the one whose scale of good deeds will be heavier; he will be in a safe life of permanent pleasure; and the one whose scale of good deeds will be lighter; he will be thrown in a bottomless pit; And what do you know what it is! It is a fire blazing fiercely."
 
-## 3. Past paper reveal (each question appears on screen as it is read)
+## 3. Past paper reveal (all four questions shown on screen with their years; only the unique wordings are read)
 
-> So which questions does this one answer cover?
+On screen: M/J 2018 2058/22 Q4a · O/N 2018 2058/21 Q5a · O/N 2022 IGCSE 0493/22 Q5a · M/J 2018 2058/22 (Six Articles of Faith).
+
+> So which questions does this one answer cover? Here they are on your screen.
 >
-> May/June 2018, Paper 22, Question 4a: "Write in detail about Muslim belief in Life after Death and the Day of Judgement."
+> It has been asked as: "Write in detail about Muslim belief in Life after Death and the Day of Judgement."
 >
-> October/November 2018, Paper 21, Question 5a: the very same question — "Write in detail about Muslim belief in Life after Death and the Day of Judgement."
+> And as: "Give a descriptive account of Muslim belief in life after death and the Day of Judgement."
 >
-> October/November 2022, IGCSE Paper 22, Question 5a: "Give a descriptive account of Muslim belief in life after death and the Day of Judgement."
->
-> And May/June 2018, Paper 22: "List the Six Articles of Faith and give an account of what any two of them teach." This answer gives you one of those two, in full.
+> And it also covers one of the two articles in: "List the Six Articles of Faith and give an account of what any two of them teach."
 >
 > Write this one answer well, and you have covered every one of these questions.
 
 ## 4. Call to action and end card
 
-> Want this full answer written out? Comment AKHIRAH, and I'll send it to you.
+> Want this full answer? Comment DAY, and I'll send it to you.
 >
 > Follow for more, and I'll see you in the next one.
 
-(End card shows the YouTube channel, Instagram handle and WhatsApp number. The comment keyword is a placeholder until the teacher confirms it.)
+(End card shows the YouTube channel, Instagram handle and WhatsApp number. Month pairs are always spoken "October, November" and "May, June", never with a slash.)
 
 ---
 
