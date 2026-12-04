@@ -21,11 +21,11 @@ for c in C["snd"]:
     elif ty == "hit": put(t, hit(), -20 + 3 * (g - .8))
     elif ty == "thump": put(t, thump(), -29)
 sf.write("audio/sfx2.wav", o, sr)
-mix = "[0]aresample=48000,apad[v];[1]aresample=48000[x];[v][x]amix=inputs=2:normalize=0:duration=longest"
-m = subprocess.run(["ffmpeg", "-hide_banner", "-i", "audio/narration105.wav", "-i", "audio/sfx2.wav", "-filter_complex",
-    mix + ",loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
-ln = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/narration105.wav", "-i", "audio/sfx2.wav", "-filter_complex", mix + "," + ln,
-    "-ar", "48000", "-t", str(dur), "-c:a", "aac", "-b:a", "192k", "audio/mix2.m4a"], check=True)
+# voice: gentle compression + limiter; then bus compression and a final limiter -> about -14 LUFS, true peak -1.5 dB
+mix = ("[0]aresample=48000,acompressor=threshold=0.06:ratio=4:attack=3:release=90:makeup=2,volume=5dB,"
+       "alimiter=limit=0.6:attack=2:release=40:level=false[v];[1]aresample=48000,volume=5dB[x];"
+       "[v][x]amix=inputs=2:normalize=0:duration=longest,acompressor=threshold=0.25:ratio=2.5:attack=5:release=120,"
+       "volume=9dB,alimiter=limit=0.77:attack=1:release=50:level=false")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/narration105.wav", "-i", "audio/sfx2.wav", "-filter_complex", mix,
+    "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "audio/mix2.m4a"], check=True)
 print("mixed", len(C["snd"]), "cues")
