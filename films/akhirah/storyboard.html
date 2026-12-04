@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Akhirah storyboard</title>
+<style>
+@font-face{font-family:Cinzel;src:url(vendor/cinzel-latin-700-normal.woff2)}
+@font-face{font-family:Amiri;src:url(vendor/amiri-arabic-700-normal.woff2)}
+@font-face{font-family:Bebas;src:url(vendor/bebas-neue-latin-400-normal.woff2)}
+body{margin:0;background:#0a1330;font-family:Cinzel;color:#f4ead2;padding:28px;width:2000px}
+h1{margin:0 0 4px;font-size:34px;color:#e2b84f;letter-spacing:3px}
+.sub{font-size:15px;margin-bottom:20px;opacity:.85;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(4,480px);gap:22px 26px}
+.p svg{display:block;width:480px;height:270px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.cap{font:600 13px/1.35 Georgia,serif;margin-top:7px;color:#f4ead2}
+.cap b{font-family:Cinzel;color:#e2b84f;font-size:13px}
+.cap i{color:#9fc4c0}
+.legend{margin-top:22px;font:15px/1.5 Georgia,serif;width:1990px}
+.legend b{color:#e2b84f;font-family:Cinzel}
+</style></head><body>
+<h1>LIFE AFTER DEATH &amp; THE DAY OF JUDGEMENT · STORYBOARD</h1>
+<div class="sub">16:9 horizontal · 1920×1080 · one video for YouTube and Instagram · teacher's own voice · palette: navy, lapis, gold, cream, emerald, vermilion · no people, angels or prophets shown</div>
+<div class="grid" id="g"></div>
+<div class="legend">
+<b>On every frame:</b> brand bar along the bottom-left (YouTube · Instagram · WhatsApp, placeholders until you send them); chapter tracker top-left during the story (1 Introduction · 2 Barzakh · 3 Resurrection · 4 Last Day); burned-in captions bottom-centre; Quran quotes appear as gold-framed cards with the surah reference in small text.<br>
+<b>Pace:</b> calm for introduction, Barzakh, Arafat and Paradise; fast for the hook, the trumpets, the universe ending and the Siraat; still and quiet for every Quran quote so students can read it.
+</div>
+<script>
+const N='#0e1d4a',L='#1b3a86',G='#e2b84f',C='#f4ead2',E='#1b7a5a',V='#c8402a';
+const bg=(a,b)=>`<defs><linearGradient id="g${++gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="480" height="270" fill="url(#g${gid})"/>`;
+let gid=0;
+const T=(x,y,s,txt,col=C,size=16,font='Cinzel',anchor='middle',extra='')=>`<text x="${x}" y="${y}" fill="${col}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" ${extra}>${txt}</text>`;
+const star=(cx,cy,r,col=G,fill='none')=>{let p='';for(let i=0;i<16;i++){const a=i*Math.PI/8+Math.PI/8,rr=i%2?r*.62:r;p+=`${cx+Math.cos(a)*rr},${cy+Math.sin(a)*rr} `}return `<polygon points="${p}" fill="${fill}" stroke="${col}" stroke-width="1.2"/>`};
+const lattice=(op=.25)=>{let s='';for(let y=-10;y<300;y+=46)for(let x=-10;x<500;x+=46)s+=star(x,y,14,G);return `<g opacity="${op}">${s}</g>`};
+const brand=`<g><rect x="0" y="252" width="480" height="18" fill="rgba(6,10,30,.75)"/>${T(8,264,0,'▶ YouTube: @yourchannel   ◉ Instagram: @yourhandle   ✆ WhatsApp: +00 000 0000000',C,8.5,'Georgia','start')}</g>`;
+const chap=n=>{const names=['INTRO','BARZAKH','RESURRECTION','LAST DAY'];let s='';names.forEach((t,i)=>{s+=`<rect x="${8+i*72}" y="8" width="68" height="13" rx="6" fill="${i+1==n?G:'rgba(244,234,210,.18)'}"/>`+T(42+i*72,17.5,0,t,i+1==n?N:C,6.5)});return s};
+const capt=t=>`<rect x="90" y="226" width="300" height="20" rx="4" fill="rgba(0,0,0,.55)"/>${T(240,240,0,t,C,8.5,'Georgia')}`;
+const quote=(q,ref,y=70)=>`<rect x="70" y="${y}" width="340" height="96" rx="8" fill="${C}" stroke="${G}" stroke-width="4"/>${q.map((l,i)=>T(240,y+30+i*18,0,l,N,11.5,'Georgia')).join('')}${T(240,y+84,0,ref,V,9)}`;
+const mounds=(y,n=6,col='#5a3e2a')=>{let s='';for(let i=0;i<n;i++)s+=`<ellipse cx="${50+i*75}" cy="${y}" rx="28" ry="9" fill="${col}"/>`;return s};
+const desert=(top,bot)=>`<path d="M0 ${top} Q120 ${top-25} 240 ${top} T480 ${top} V270 H0Z" fill="${bot}"/>`;
+const P=[];
+// 1 welcome
+P.push([bg(L,N)+lattice(.3)+`<circle cx="240" cy="110" r="62" fill="none" stroke="${G}" stroke-width="3"/>`+T(240,104,0,'ISLAMIYAT',G,20)+T(240,126,0,'PAPER 2',C,12)+T(240,205,0,'Assalamu alaikum · welcome back',C,13,'Georgia')+brand,
+ '0:00 · Welcome','Gold lattice draws outward; your logo / channel name lands in the ring with a soft shimmer.','"Assalamu alaikum, and welcome back! In today\'s episode…"']);
+// 2 hook question card
+P.push([bg('#14286a',N)+`<rect x="40" y="50" width="400" height="120" rx="10" fill="${C}"/>`+T(60,76,0,'OCTOBER, NOVEMBER 2022 · IGCSE 0493/22 Q5a',V,10,'Cinzel','start')+T(60,106,0,'Give a descriptive account of Muslim belief',N,14,'Georgia','start')+T(60,126,0,'in life after death and the Day of Judgement.',N,14,'Georgia','start')+`<g transform="rotate(-8 380 150)"><rect x="330" y="132" width="100" height="36" rx="6" fill="${V}"/>${T(380,157,0,'10 MARKS',C,18,'Bebas')}</g>`+capt('"…Ten marks."')+brand,
+ '0:10 · Hook','Kinetic type: the latest question types itself onto a cream card; a vermilion 10 MARKS stamp slams on with a shake.','"October, November 2022 asked: …"']);
+// 3 hook stamps
+P.push([bg(V,'#8a2a1c')+T(240,70,0,'ONE ANSWER',C,40,'Bebas')+[['MAY, JUNE 2018',90],['OCT, NOV 2018',240],['OCT, NOV 2022',390]].map(([t,x],i)=>`<g transform="rotate(${[-6,3,-3][i]} ${x} 135)"><rect x="${x-70}" y="110" width="140" height="50" rx="8" fill="${[E,N,C][i]}"/>${T(x,142,0,t,[C,G,V][i],14,'Bebas')}</g>`).join('')+T(240,205,0,"LET'S LEARN IT AS A STORY",G,18)+brand,
+ '0:20 · Hook payoff','Fast: each year stamps in on its word, cards flip in 3D, then everything whooshes away.','"…solved the questions from May, June 2018 and October, November 2018."']);
+// 4 title
+P.push([bg(L,N)+lattice(.22)+`<path d="M150 230 V95 Q150 40 240 28 Q330 40 330 95 V230Z" fill="${C}" stroke="${G}" stroke-width="5"/>`+T(240,95,0,'الآخرة',G,40,'Amiri')+T(240,128,0,'LIFE AFTER DEATH',N,15)+T(240,146,0,'&amp; THE DAY OF JUDGEMENT',V,12)+T(240,190,0,'يوم القيامة',G,24,'Amiri')+brand,
+ '0:28 · Title','Manuscript style: the mihrab arch rises; Arabic calligraphy writes on; calm.','"Belief in the Day of Resurrection — Yawm al-Qiyamah…"']);
+// 5 iman-e-mufassal
+P.push([bg(N,'#0a1438')+chap(1)+`<rect x="60" y="40" width="360" height="170" rx="8" fill="${C}" stroke="${G}" stroke-width="3"/>`+T(240,64,0,'IMAN-E-MUFASSAL',V,13)+['I believe in God, in His angels,','in His books, in His prophets,','<tspan fill="#c8402a" font-weight="bold">in the last day</tspan> and in the fact that','everything good or bad, is decided by','God Almighty <tspan fill="#c8402a" font-weight="bold">and in the life after death.</tspan>'].map((l,i)=>T(240,90+i*21,0,l,N,12,'Georgia')).join('')+brand,
+ '0:40 · Introduction','The declaration writes line by line; "the last day" and "life after death" glow vermilion as they are read.','"Iman-e-Mufassal says: I believe in God…"']);
+// 6 world as a test
+P.push([bg('#f0a55c','#7a3a2a')+chap(1)+`<circle cx="360" cy="120" r="34" fill="#ffe7b0"/>`+desert(170,'#3d2448')+desert(195,'#1a1535')+`<g transform="translate(150 70)"><path d="M0 0 H50 L28 50 L50 100 H0 L22 50Z" fill="none" stroke="${C}" stroke-width="4"/><path d="M8 10 H42 L25 45Z" fill="${G}"/><path d="M12 96 H38 L25 72Z" fill="${G}"/></g>`+T(330,60,0,'TEMPORARY · A TEST · A PREPARATION',C,11)+capt('"…this world is temporary. It is a test…"')+brand,
+ '1:20 · Introduction','Silhouette style at sunset: an hourglass over the desert runs down; three words land one by one.','"Muslims believe that this world is temporary…"']);
+// 7 quote card
+P.push([bg(L,N)+chap(1)+lattice(.15)+quote(['"Every soul must taste of death,','then to Us you shall be brought back."'],'AL-ANKABUT 29:57')+brand,
+ 'Every Quran quote','The scene behind dims and slows; the gold-framed card holds still so students can read it. Same card design for all nine quotes.','"As the Holy Quran says: …"']);
+// 8 barzakh
+P.push([bg('#0a1438','#1b2a5a')+chap(2)+`<rect x="0" y="40" width="480" height="150" fill="url(#v)"/><defs><linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="rgba(244,234,210,0)"/><stop offset=".5" stop-color="rgba(244,234,210,.5)"/><stop offset="1" stop-color="rgba(244,234,210,0)"/></linearGradient></defs>`+T(240,90,0,'برزخ',G,46,'Amiri')+T(240,122,0,'BARZAKH · THE BARRIER',C,15)+T(240,140,0,'2nd phase: between death and resurrection',C,10,'Georgia')+mounds(205,6,'#2a2a48')+brand,
+ '1:45 · Barzakh','Calm: a soft veil of light across the night; graves only as quiet mounds of earth; the word Barzakh in calligraphy.','"The soul enters Barzakh — a barrier…"']);
+// 9 munkar nakir
+P.push([bg(N,'#0a1438')+chap(2)+T(130,70,0,'منكر',G,34,'Amiri')+T(350,70,0,'نكير',G,34,'Amiri')+T(130,90,0,'MUNKAR',C,10)+T(350,90,0,'NAKIR',C,10)+[['WHO IS YOUR LORD?',E],['WHAT IS YOUR RELIGION?',L],['WHO IS THIS MAN ﷺ?',V]].map(([t,c],i)=>`<rect x="${30+i*145}" y="125" width="130" height="58" rx="8" fill="${c}"/>${T(95+i*145,159,0,t,C,10)}`).join('')+brand,
+ '2:05 · The Lesser Judgement','Names in calligraphy only (no figures). The three questions flip in as cards, one per question, on the words.','"…Who is your Lord? What is your religion?…"']);
+// 10 trumpet 1
+P.push([bg('#2a1240','#9c2a3c')+chap(3)+[1,2,3,4].map(i=>`<ellipse cx="240" cy="150" rx="${i*55}" ry="${i*18}" fill="none" stroke="${C}" stroke-opacity="${.6-i*.12}" stroke-width="3"/>`).join('')+`<path d="M60 200 L130 120 L170 160 L230 90 L300 170 L360 130 L420 200Z" fill="#1a0812"/>`+Array.from({length:30},(_,i)=>`<circle cx="${120+((i*53)%260)}" cy="${40+((i*37)%80)}" r="${2+i%4}" fill="${C}" opacity=".7"/>`).join('')+T(240,40,0,'THE FIRST TRUMPET',G,18)+brand,
+ '2:30 · Resurrection','Fast: a sound ripple (no figure) sweeps the land; the screen shakes; mountains lift and break apart into drifting wool-like particles.','"At the first trumpet, all living things will die…"']);
+// 11 cosmos ends
+P.push([bg('#050b24',N)+chap(3)+`<circle cx="150" cy="105" r="40" fill="${G}" opacity=".9"/><rect x="110" y="65" width="80" height="80" fill="#050b24" opacity=".6" transform="rotate(20 150 105)"/>`+Array.from({length:12},(_,i)=>`<line x1="${250+i*18}" y1="${30+i*7}" x2="${265+i*18}" y2="${60+i*7}" stroke="${C}" stroke-width="2"/>`).join('')+`<path d="M0 210 Q80 170 160 205 T320 200 T480 190 V270 H0Z" fill="${L}"/>`+T(360,150,0,'SUN FOLDED · STARS FALL',C,11)+T(360,166,0,'SEAS BURST FORTH',C,11)+brand,
+ '3:00 · Resurrection','The sun folds to dark, stars streak down, the seas surge. 3D camera pulls back as the universe ends.','"When the sun is folded up; when the stars fall…"']);
+// 12 second trumpet / phases
+P.push([bg('#ffcf8a','#d9a066')+chap(3)+mounds(200,6,'#a8744a')+`<circle cx="240" cy="190" r="120" fill="rgba(255,255,255,.25)"/>`+T(240,60,0,'THE SECOND TRUMPET',N,18)+[['1 THIS LIFE',E],['2 BARZAKH',L],['3 AKHIRAH',V]].map(([t,c],i)=>`<rect x="${70+i*120}" y="85" width="105" height="30" rx="15" fill="${c}"/>${T(122+i*120,105,0,t,C,10)}`).join('')+T(240,145,0,'humans and jinn · raised in their original bodies',N,11,'Georgia')+brand,
+ '3:35 · Resurrection','Dawn light rises over the mounds (nobody shown). A phase tracker 1 → 2 → 3 lights up "third and final phase".','"Then the angel Israfil will blow the second trumpet…"']);
+// 13 arafat
+P.push([bg('#f6d590','#d9a066')+chap(4)+desert(170,'#c98a50')+desert(200,'#b0703c')+`<path d="M240 95 c-14 0 -22 10 -22 22 c0 16 22 36 22 36 s22 -20 22 -36 c0 -12 -8 -22 -22 -22z" fill="${V}"/><circle cx="240" cy="117" r="8" fill="${C}"/>`+T(240,70,0,'THE PLAIN OF ARAFAT',N,18)+brand,
+ '4:10 · The Last Day','3D: a slow aerial glide over a vast, empty plain in strong light; a map pin drops on Arafat. Calm.','"Now the people will gather in the court of Allah…"']);
+// 14 records & atom
+P.push([bg(L,N)+chap(4)+`<rect x="60" y="70" width="90" height="110" rx="6" fill="${E}"/>${T(105,130,0,'RIGHT',C,12)}<rect x="330" y="70" width="90" height="110" rx="6" fill="${V}"/>${T(375,130,0,'LEFT',C,12)}`+`<line x1="190" y1="110" x2="290" y2="110" stroke="${G}" stroke-width="4"/><line x1="240" y1="110" x2="240" y2="190" stroke="${G}" stroke-width="4"/><circle cx="200" cy="130" r="5" fill="#fff"/><path d="M180 112 Q200 140 220 112" fill="none" stroke="${G}" stroke-width="3"/><path d="M260 112 Q280 140 300 112" fill="none" stroke="${G}" stroke-width="3"/>`+T(240,60,0,"AN ATOM'S WEIGHT",G,16)+brand,
+ '4:30 · The Last Day','Closed books as icons: emerald for the right hand, vermilion for the left. A single glowing atom tips a gold balance.','"…an atom\'s weight of good shall see it…"']);
+// 15 siraat
+P.push([bg('#050b24','#4a0e0e')+chap(4)+`<rect x="0" y="180" width="480" height="90" fill="url(#h)"/><defs><radialGradient id="h" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="rgba(80,10,10,0)"/></radialGradient></defs><line x1="20" y1="140" x2="460" y2="120" stroke="${C}" stroke-width="1.5"/><path d="M120 128 L170 134 L160 128 L215 131" stroke="#fff6c0" stroke-width="3" fill="none"/>`+T(240,60,0,'SIRAAT',G,26)+T(240,82,0,'thinner than a hair · sharper than a sword',C,11,'Georgia')+T(445,108,0,'PARADISE',E,9,'Cinzel','end')+brand,
+ '5:15 · The Last Day','Fast then still: one hair-thin line of light over a red, glowing depth; a lightning streak crosses it. No figures.','"Then a bridge called Siraat will be set up…"']);
+// 16 paradise / hell
+P.push([`<defs><linearGradient id="pa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9fd6c0"/><stop offset="1" stop-color="${E}"/></linearGradient><linearGradient id="he" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1a0808"/><stop offset="1" stop-color="${V}"/></linearGradient></defs><rect width="240" height="270" fill="url(#pa)"/><rect x="240" width="240" height="270" fill="url(#he)"/>`+chap(4)+`<path d="M0 200 Q60 180 120 200 T240 195 V270 H0Z" fill="#2a8a5a"/><path d="M30 215 Q120 205 210 225" stroke="#bfe8ff" stroke-width="5" fill="none"/>`+T(120,70,0,'PARADISE',N,18)+T(120,90,0,'permanent bliss',N,10,'Georgia')+T(360,70,0,'HELL',C,18)+T(360,90,0,'torture · pain · misery',C,10,'Georgia')+brand,
+ '5:45 · The Last Day','Split screen: a distant garden with rivers in soft light; a distant, fierce red glow. Nothing graphic, nobody shown. Then the final verse with the balance tipping.','"The righteous will be blessed with Paradise…"']);
+// 17 past papers
+P.push([bg(N,'#0a1438')+T(240,36,0,'PAST PAPER QUESTIONS',G,16)+[['M/J 2018 · 2058/22 Q4a','Write in detail about Muslim belief…',E],['O/N 2018 · 2058/21 Q5a','Write in detail about Muslim belief…',L],['O/N 2022 · 0493/22 Q5a','Give a descriptive account of…',V],['M/J 2018 · 2058/22','List the Six Articles of Faith…',G]].map(([y,q,c],i)=>`<rect x="${20+(i%2)*225}" y="${50+Math.floor(i/2)*95}" width="215" height="85" rx="8" fill="${c}"/>${T(127+(i%2)*225,76+Math.floor(i/2)*95,0,y,i==3?N:C,10)}${T(127+(i%2)*225,100+Math.floor(i/2)*95,0,q,i==3?N:C,9,'Georgia')}`).join('')+brand,
+ '6:30 · Past papers','All four questions appear on screen with years; you read only the unique wordings. Each card stamps in; ticks appear as you say "covered".','"So which questions does this one answer cover?…"']);
+// 18 end card
+P.push([bg(V,'#8a2a1c')+T(240,70,0,'COMMENT',C,22)+`<rect x="160" y="85" width="160" height="62" rx="10" fill="${C}"/>`+T(240,134,0,'DAY',V,52,'Bebas')+T(240,172,0,"and I'll send you the full answer",C,12,'Georgia')+`<rect x="40" y="190" width="400" height="50" rx="8" fill="rgba(14,29,74,.85)"/>`+T(240,210,0,'▶ @yourchannel     ◉ @yourhandle',G,12)+T(240,230,0,'✆ +00 000 0000000',C,11)+'',
+ '7:00 · End card','Big "Comment DAY" with a pulsing cursor; all three handles large. Same card on YouTube and Instagram.','"Want this full answer? Comment DAY…"']);
+document.getElementById('g').innerHTML=P.map(([svg,head,how,said],i)=>`<div class="p"><svg viewBox="0 0 480 270">${svg}</svg><div class="cap"><b>${i+1} · ${head}</b><br>${how}<br><i>${said}</i></div></div>`).join('');
+window.ready=document.fonts.ready;
+</script></body></html>
