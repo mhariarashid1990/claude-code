@@ -2,7 +2,7 @@
 import sys, re, numpy as np, soundfile as sf
 from faster_whisper import WhisperModel
 src, dst = sys.argv[1], sys.argv[2]
-KEY = ["day of judgement", "appointed hour", "only to allah", "isra", "two times", "first trumpet", "die",
+KEY = [k.strip() for k in open(sys.argv[3]).read().split("\n") if k.strip()] if len(sys.argv) > 3 else ["day of judgement", "appointed hour", "only to allah", "isra", "two times", "first trumpet", "die",
        "landmarks", "vanish", "mountains", "flying"]
 a, sr = sf.read(src, dtype="float32")
 m = WhisperModel("base.en", device="cpu", compute_type="int8")
