@@ -5,7 +5,12 @@ import os, re, sys, glob, difflib, numpy as np, soundfile as sf
 from faster_whisper import WhisperModel
 sys.path.insert(0, ".."); from lines import L
 SR = 48000; D = "full"
-tok = lambda s: [x for x in re.findall(r"[a-z0-9']+", s.lower().replace("-", " ")) if not re.match(r"isra|rafa|feel|fil$", x)]
+NUM = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty".split())
+CON = {"we're": "we are", "you've": "you have", "it's": "it is", "they'll": "they will", "i'll": "i will", "let's": "let us"}
+def tok(s):   # ignore numbers (digits vs words), contractions, and the Arabic names whisper spells its own way
+    s = s.lower().replace("-", " ")
+    for k, v in CON.items(): s = s.replace(k, v)
+    return [x for x in re.findall(r"[a-z0-9']+", s) if not (x.isdigit() or x in NUM or re.match(r"isra|rafa|feel|fil$|salaam|alay|alaik|asala|yowm|yawm|yom|kiyaa|qiya|aakhir|akhir|mufass|mufaz|imani|iman|barzakh|munkar|nakir|siraat|taqwa", x))]
 m = WhisperModel("base.en", device="cpu", compute_type="int8")
 def gaps(a):
     env = np.convolve(np.abs(a), np.ones(480) / 480, "same") > .015; nz = np.nonzero(env)[0]
