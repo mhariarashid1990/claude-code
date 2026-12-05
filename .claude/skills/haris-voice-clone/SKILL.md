@@ -5,7 +5,8 @@ description: Narrate a Learn with Haris script in Haris's own cloned voice, loca
 
 # Haris voice clone: the approved pipeline (December 2026)
 
-Haris approved this exact chain on the Akhirah test ("Now that's a good one"). Keep to it; change one thing at a time.
+Haris approved this chain on the 20 s Akhirah test ("Now that's a good one"), but did NOT like the full 6-minute
+narration made with it (5 December 2026); ask him what to change before the next full voiceover. Keep to it; change one thing at a time.
 Scripts live in `films/akhirah/voiceclone/` (README.md has the history of what failed and why).
 
 ## Hard rules from Haris
@@ -18,6 +19,9 @@ Scripts live in `films/akhirah/voiceclone/` (README.md has the history of what f
 - Ask before spending paid credits (Descript agent costs a few AI credits per job).
 
 ## 1. Reference voice
+- Kept in Haris's own Google Drive (private), folder "Learn with Haris - Voice clone sample (private)":
+  `haris_voice_sample_full.mp3` (the original recording) and `haris_voice_ref_15s.wav` (the prepared 15 s reference).
+  Fetch them with the Google Drive connector. Never commit his voice to this repository: it is public.
 - Haris's sample: a phone recording of a lesson (`time_management_geo.mp3`, 2 min 15 s). Clean, no music.
 - Use 15 s of continuous, energetic teaching speech: 45.3-60.3 s ("But here is the biggest trap, panic. ... that
   time is gone."). `highpass=f=70, loudnorm=I=-20:TP=-2`, 44.1 kHz mono -> `ref.wav`.
