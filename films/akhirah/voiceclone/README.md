@@ -7,3 +7,8 @@
    then each phrase is placed on the original word time on the film clock (rubberband, formants kept, at most 18% faster
    / 8% slower). The animation is unchanged because the word times are unchanged.
 4. Mix with audio/sfx2.wav using the sfx2.py chain and mux onto the rendered video.
+
+## v2 (after feedback: stutters, a word cut and repeated, "Israel")
+Splitting a take into phrases (warp.py) cut inside words, so it is retired. gen2.py makes 6 takes per line (continuation
+and reference-only modes, 20 steps) with Israfil spelled "Israafeel"; pick.py scores each take (missing / repeated words,
+stops longer than 0.55 s, pace) and lays the best take of each line whole, with one gentle tempo change (at most 10%).
