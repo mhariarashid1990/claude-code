@@ -15,3 +15,6 @@ stops longer than 0.55 s, pace) and lays the best take of each line whole, with 
 
 ## v3 teaching style
 gen3.py: an instruction for a warm, thoughtful teacher, pauses written into the script with "..." and "—" (same words), two reference clips. pick3.py: the most expressive clean take per line (pitch movement), pauses lengthened only inside silence (clause 0.32 s+, sentence 0.5 s+), the voice sets the pace.
+
+## v4/v5 (approved sound)
+gen4.py forces float32 (bf16 on CPU made a "burping" glitch). pick4.py keeps whole takes, tight 0.24 s pauses with fades. Cleaned with Descript Studio Sound 100% (or DeepFilterNet3 locally). emph.py lifts key words +3.5 dB with smooth ramps for slight emphasis.
