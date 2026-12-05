@@ -12,3 +12,6 @@
 Splitting a take into phrases (warp.py) cut inside words, so it is retired. gen2.py makes 6 takes per line (continuation
 and reference-only modes, 20 steps) with Israfil spelled "Israafeel"; pick.py scores each take (missing / repeated words,
 stops longer than 0.55 s, pace) and lays the best take of each line whole, with one gentle tempo change (at most 10%).
+
+## v3 teaching style
+gen3.py: an instruction for a warm, thoughtful teacher, pauses written into the script with "..." and "—" (same words), two reference clips. pick3.py: the most expressive clean take per line (pitch movement), pauses lengthened only inside silence (clause 0.32 s+, sentence 0.5 s+), the voice sets the pace.
